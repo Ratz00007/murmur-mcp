@@ -12,6 +12,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   createMacroGraphState,
   injectSemanticShockwave,
+  MAX_MACRO_EDGES,
   saveMacroSnapshot,
   stepMacroGraph,
   type SemanticShockwave,
@@ -100,6 +101,14 @@ export function registerMacroTools(server: McpServer, ctx: ServerContext): void 
         const nodeCount = args.node_count ?? DEFAULT_NODE_COUNT;
         const averageDegree = args.average_degree ?? DEFAULT_AVERAGE_DEGREE;
         const rounds = args.rounds ?? DEFAULT_ROUNDS;
+
+        if (nodeCount * averageDegree > MAX_MACRO_EDGES) {
+          return ctx.fail(
+            new Error(
+              `node_count × average_degree = ${nodeCount * averageDegree} exceeds the ${MAX_MACRO_EDGES}-edge cap; lower node_count or average_degree`,
+            ),
+          );
+        }
 
         const state = createMacroGraphState({ nodeCount, averageDegree });
 

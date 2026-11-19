@@ -16,6 +16,15 @@
 import type Database from "better-sqlite3";
 import { nowIso } from "../util/text.js";
 
+/**
+ * Hard ceiling on total edges (nodeCount × averageDegree). The two input caps
+ * (100k nodes, 1024 degree) are independent; their PRODUCT is unbounded and a
+ * single call at both maximums would allocate ~820 MB of CSR buffers and block
+ * the event loop for seconds. Cap the product to keep one request from OOMing
+ * the whole process. ~2M edges ≈ 16 MB of CSR buffers.
+ */
+export const MAX_MACRO_EDGES = 2_000_000;
+
 // ==========================================
 // 1. Core State & Interface Contracts
 // ==========================================
@@ -116,6 +125,11 @@ export function createMacroGraphState(
   }
 
   const edgeCount = nodeCount * averageDegree;
+  if (edgeCount > MAX_MACRO_EDGES) {
+    throw new Error(
+      `macro graph edge count ${edgeCount} (nodeCount ${nodeCount} × averageDegree ${averageDegree}) exceeds cap ${MAX_MACRO_EDGES}; lower node_count or average_degree`,
+    );
+  }
 
   const stances = new Float32Array(nodeCount);
   const outrage = new Float32Array(nodeCount);

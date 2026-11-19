@@ -179,6 +179,7 @@ export {
   type MacroStepOptions,
   type MacroSnapshotRow,
   createMacroGraphState,
+  MAX_MACRO_EDGES,
   stepMacroGraph,
   serializeMacroGraph,
   deserializeMacroGraph,

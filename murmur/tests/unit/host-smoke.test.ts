@@ -77,20 +77,20 @@ describe("murmur-mcp-host (smoke)", () => {
         expect(init.status).toBe(200);
         const sid = init.headers.get("mcp-session-id");
         expect(sid).toBeTruthy();
-        const initBody = await init.json();
+        const initBody = (await init.json()) as { result?: { serverInfo?: { name?: string } } };
         expect(initBody.result?.serverInfo?.name).toBe("murmur-mcp");
 
         const h2 = { ...h, "mcp-session-id": sid! };
         await fetch(base, { method: "POST", headers: h2, body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) });
 
         const toolsRes = await fetch(base, { method: "POST", headers: h2, body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }) });
-        const toolsBody = await toolsRes.json();
+        const toolsBody = (await toolsRes.json()) as { result?: { tools?: { name: string }[] } };
         const names = (toolsBody.result?.tools ?? []).map((t: { name: string }) => t.name);
         expect(names).toContain("world_init");
         expect(names).toContain("macro_sim");
 
         const wRes = await fetch(base, { method: "POST", headers: h2, body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "world_init", arguments: { name: "smoke-world" } } }) });
-        const wBody = await wRes.json();
+        const wBody = (await wRes.json()) as { result?: { structuredContent?: { ok?: boolean }; content?: { text?: string }[] } };
         expect(wBody.result?.structuredContent?.ok ?? wBody.result?.content?.[0]?.text).toBeTruthy();
 
         // per-user isolation: alice's world exists under users/alice

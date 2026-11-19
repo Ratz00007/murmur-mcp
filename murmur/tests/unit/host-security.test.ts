@@ -9,7 +9,7 @@ import * as path from "node:path";
 import * as fs from "node:fs";
 import { once } from "node:events";
 import type { AddressInfo } from "node:net";
-import { createHostApp, parseTokens, type HostApp } from "../../packages/host/src/app.js";
+import { createHostApp, parseTokens } from "../../packages/host/src/app.js";
 
 const TOK_A = "tok_alice";
 const TOK_B = "tok_bob";
