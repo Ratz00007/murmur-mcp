@@ -209,6 +209,8 @@ export function registerWorldTools(
         }
         const w = ctx.resolveWorld(world);
         if (mode === "open") {
+          // Explicit activation (resolveWorld is now a pure lookup — P1-3).
+          ctx.activeWorldId = w.id;
           return ctx.reply(
             {
               ok: true,

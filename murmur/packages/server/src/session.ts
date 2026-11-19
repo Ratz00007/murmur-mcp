@@ -66,12 +66,14 @@ export class ServerContext {
     return this.storage.listWorlds();
   }
 
-  /** Resolve the target world: explicit id/slug → active world → latest world. */
+  /** Resolve the target world: explicit id/slug → active world → latest world.
+   *  An explicit id is a PURE lookup — it does not mutate the shared active
+   *  pointer (P1-3), so concurrent/interleaved resolves cannot contaminate each
+   *  other. Activation is an explicit action: world_init / world_list detail:'open'. */
   resolveWorld(idOrSlug?: string): World {
     if (idOrSlug?.trim()) {
       const w = this.storage.getWorld(idOrSlug.trim());
       if (!w) throw new Error(`world not found: ${idOrSlug} (see world_list)`);
-      this.activeWorldId = w.id;
       return w;
     }
     if (this.activeWorldId) {
