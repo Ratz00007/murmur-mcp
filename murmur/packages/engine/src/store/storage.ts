@@ -299,34 +299,29 @@ export class Storage {
     if (!TABLE_WHITELIST.has(table)) {
       throw new Error(`unsafe table name for mintId: '${table}'`);
     }
-    const row = this.db
+    // Atomic increment of an existing counter (single statement, race-free
+    // across processes sharing the DB file). RETURNING yields the allocated n.
+    const upd = this.db
       .prepare(
-        "SELECT next_id FROM id_counters WHERE world_id=? AND table_name=?",
+        "UPDATE id_counters SET next_id = next_id + 1 WHERE world_id=? AND table_name=? RETURNING next_id - 1 AS n",
       )
-      .get(worldId, table) as { next_id: number } | undefined;
-    if (!row) {
-      // Seed the counter from MAX(n)+1 so the very first mint matches what
-      // the legacy SELECT MAX(...) derivation would have produced.
-      const maxRow = this.db
-        .prepare(
-          `SELECT MAX(CAST(substr(id, ${prefix.length + 2}) AS INTEGER)) AS m FROM ${table} WHERE world_id = ?`,
-        )
-        .get(worldId) as { m: number | null } | undefined;
-      const n = (maxRow?.m ?? 0) + 1;
-      this.db
-        .prepare(
-          "INSERT INTO id_counters (world_id, table_name, next_id) VALUES (?,?,?)",
-        )
-        .run(worldId, table, n + 1);
-      return `${prefix}_${n}`;
-    }
-    const n = row.next_id;
-    this.db
+      .get(worldId, table) as { n: number } | undefined;
+    if (upd) return `${prefix}_${upd.n}`;
+    // No counter yet: seed from MAX(existing)+1 so the first mint matches the
+    // legacy derivation, then insert atomically. If another process seeded the
+    // counter concurrently, ON CONFLICT increments instead of colliding.
+    const maxRow = this.db
       .prepare(
-        "UPDATE id_counters SET next_id=? WHERE world_id=? AND table_name=?",
+        `SELECT MAX(CAST(substr(id, ${prefix.length + 2}) AS INTEGER)) AS m FROM ${table} WHERE world_id = ?`,
       )
-      .run(n + 1, worldId, table);
-    return `${prefix}_${n}`;
+      .get(worldId) as { m: number | null } | undefined;
+    const n = (maxRow?.m ?? 0) + 1;
+    const ins = this.db
+      .prepare(
+        "INSERT INTO id_counters (world_id, table_name, next_id) VALUES (?,?,?) ON CONFLICT(world_id, table_name) DO UPDATE SET next_id = next_id + 1 RETURNING next_id - 1 AS n",
+      )
+      .get(worldId, table, n + 1) as { n: number };
+    return `${prefix}_${ins.n}`;
   }
 
   /** Public id mint for generation tasks (t_1, t_2, … within each world). */
@@ -360,28 +355,40 @@ export class Storage {
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")
         .slice(0, 48) || "world";
-    const taken = new Set(
-      (this.db.prepare("SELECT slug FROM worlds").all() as Row[]).map((r) =>
-        S(r.slug),
-      ),
+    // Targeted existence checks (no full-table slug load) + retry on the UNIQUE
+    // constraint so two processes racing on the same base slug cannot collide.
+    const exists = this.db.prepare("SELECT 1 FROM worlds WHERE slug=?");
+    const insert = this.db.prepare(
+      "INSERT INTO worlds (id, name, slug, description, stage, round, seed, config, created_at, updated_at) VALUES (?,?,?,?, 'created', 0, ?,?,?,?)",
     );
     let candidate = slug;
-    for (let i = 2; taken.has(candidate); i++) candidate = `${slug}-${i}`;
+    let suffix = 2;
+    for (;;) {
+      if (exists.get(candidate)) {
+        candidate = `${slug}-${suffix++}`;
+        continue;
+      }
+      try {
+        insert.run(
+          id,
+          input.name,
+          candidate,
+          input.description ?? "",
+          seed ?? `auto-${id}`,
+          JSON.stringify(DEFAULT_CONFIG),
+          now,
+          now,
+        );
+        break;
+      } catch (e) {
+        if ((e as { code?: string }).code === "SQLITE_CONSTRAINT_UNIQUE") {
+          candidate = `${slug}-${suffix++}`;
+          continue;
+        }
+        throw e;
+      }
+    }
     slug = candidate;
-    this.db
-      .prepare(
-        "INSERT INTO worlds (id, name, slug, description, stage, round, seed, config, created_at, updated_at) VALUES (?,?,?,?, 'created', 0, ?,?,?,?)",
-      )
-      .run(
-        id,
-        input.name,
-        slug,
-        input.description ?? "",
-        seed ?? `auto-${id}`,
-        JSON.stringify(DEFAULT_CONFIG),
-        now,
-        now,
-      );
     const created = this.getWorld(id);
     if (created === null)
       throw new Error(`world ${id} vanished right after insert`);
