@@ -148,13 +148,25 @@ export class Workspace {
 
   appendJsonl(file: string, obj: unknown): void {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.appendFileSync(file, `${JSON.stringify(obj)}\n`, "utf8");
+    const fd = fs.openSync(file, "a");
+    try {
+      fs.writeFileSync(fd, `${JSON.stringify(obj)}\n`, "utf8");
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
   }
 
   writeAtomic(file: string, content: string): void {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const tmp = `${file}.tmp-${process.pid}-${Math.floor(Math.random() * 1e9).toString(36)}`;
-    fs.writeFileSync(tmp, content, "utf8");
+    const fd = fs.openSync(tmp, "w");
+    try {
+      fs.writeFileSync(fd, content, "utf8");
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
     fs.renameSync(tmp, file);
   }
 

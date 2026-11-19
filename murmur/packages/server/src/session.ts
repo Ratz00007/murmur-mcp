@@ -89,15 +89,14 @@ export class ServerContext {
   }
 
   audit(world: World, entry: Record<string, unknown>): void {
-    try {
-      this.workspace.appendJsonl(this.workspace.auditPath(world.slug), {
-        ts: nowIso(),
-        world: world.id,
-        ...entry,
-      });
-    } catch (e) {
-      log.warn(`audit write failed: ${String(e)}`);
-    }
+    // Fail loud (P1-5): a hole in the audit trail must not be silently swallowed
+    // while the tool reports success. appendJsonl now fsyncs; let errors propagate
+    // to the tool's error handler.
+    this.workspace.appendJsonl(this.workspace.auditPath(world.slug), {
+      ts: nowIso(),
+      world: world.id,
+      ...entry,
+    });
   }
 
   /**

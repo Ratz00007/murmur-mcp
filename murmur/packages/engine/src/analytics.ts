@@ -24,6 +24,13 @@ import {
   truncate,
 } from "./util/text.js";
 
+/** Single-load posts helper (P1-4): callers that already loaded the full post
+ *  set pass it as `preloaded` to avoid re-querying + re-parsing per analytics
+ *  function. Omitting it preserves the original behavior exactly. */
+function readPosts(storage: Storage, world: World, preloaded?: Post[]): Post[] {
+  return preloaded ?? storage.listPosts(world.id, { limit: FETCH_ALL });
+}
+
 export interface ReportQuote {
   id: string;
   by: string;
@@ -155,11 +162,10 @@ export function factionAnalysis(
   world: World,
   focus: Entity | null,
   exclude?: Set<string>,
+  preloaded?: Post[],
 ): FactionAnalysis {
   const personas = storage.listPersonas(world.id);
-  const posts = storage
-    .listPosts(world.id, { limit: FETCH_ALL })
-    .filter((p) => p.kind !== "repost");
+  const posts = readPosts(storage, world, preloaded).filter((p) => p.kind !== "repost");
   const handles = new Map(personas.map((p) => [p.id, p.handle]));
   const names = new Map(personas.map((p) => [p.id, p.name]));
   const focusName = focus?.name ?? "the scenario";
@@ -332,8 +338,9 @@ export function crossPlatform(
   storage: Storage,
   world: World,
   entities: Entity[],
+  preloaded?: Post[],
 ): CrossPlatformAnalysis {
-  const posts = storage.listPosts(world.id, { limit: FETCH_ALL });
+  const posts = readPosts(storage, world, preloaded);
   const byPlat = {
     twitter: posts.filter((p) => p.platform === "twitter"),
     reddit: posts.filter((p) => p.platform === "reddit"),
@@ -410,10 +417,9 @@ export function controversyIndex(
   storage: Storage,
   world: World,
   factions: FactionAnalysis,
+  preloaded?: Post[],
 ): ControversyAnalysis {
-  const posts = storage
-    .listPosts(world.id, { limit: FETCH_ALL })
-    .filter((p) => p.kind !== "repost");
+  const posts = readPosts(storage, world, preloaded).filter((p) => p.kind !== "repost");
   const totalEng = posts.reduce((a, p) => a + engagementOf(p), 0);
   const negEng = posts
     .filter((p) => postSentiment(p) <= -0.2)
@@ -508,11 +514,10 @@ export function personaArcs(
   focus: Entity | null,
   limit = 3,
   exclude?: Set<string>,
+  preloaded?: Post[],
 ): PersonaArc[] {
   const personas = storage.listPersonas(world.id);
-  const posts = storage
-    .listPosts(world.id, { limit: FETCH_ALL })
-    .filter((p) => p.kind !== "repost");
+  const posts = readPosts(storage, world, preloaded).filter((p) => p.kind !== "repost");
   const handles = new Map(personas.map((p) => [p.id, p.handle]));
   const names = new Map(personas.map((p) => [p.id, p.name]));
   const focusName = focus?.name ?? "";
@@ -621,13 +626,13 @@ export function quoteBank(
   focus: Entity | null,
   perBucket = 3,
   exclude?: Set<string>,
+  preloaded?: Post[],
 ): QuoteBank {
   const personas = storage.listPersonas(world.id);
   const handles = new Map(personas.map((p) => [p.id, p.handle]));
   const names = new Map(personas.map((p) => [p.id, p.name]));
   const others = otherEntityNames(storage, world, focus);
-  const posts = storage
-    .listPosts(world.id, { limit: FETCH_ALL })
+  const posts = readPosts(storage, world, preloaded)
     .filter((p) => p.kind !== "repost" && p.body.length > 0)
     .filter((p) => !focus || p.mentions.some((x) => x.entityId === focus.id))
     .map((p) => ({
@@ -682,11 +687,11 @@ export function narrativeTimeline(
   storage: Storage,
   world: World,
   limit = 8,
+  preloaded?: Post[],
 ): TimelineMoment[] {
   const personas = storage.listPersonas(world.id);
   const handles = new Map(personas.map((p) => [p.id, p.handle]));
-  const posts = storage
-    .listPosts(world.id, { limit: FETCH_ALL })
+  const posts = readPosts(storage, world, preloaded)
     .filter((p) => p.kind !== "repost")
     .sort(
       (a, b) =>
@@ -889,10 +894,11 @@ export interface AmplificationInfo {
 export function amplification(
   storage: Storage,
   world: World,
+  preloaded?: Post[],
 ): AmplificationInfo {
   const personas = storage.listPersonas(world.id);
   const handles = new Map(personas.map((p) => [p.id, p.handle]));
-  const posts = storage.listPosts(world.id, { limit: FETCH_ALL });
+  const posts = readPosts(storage, world, preloaded);
   const threshold =
     world.config.engagement.viralityThreshold *
     Math.max(1, personas.length / 24);
@@ -982,8 +988,9 @@ export function entityTrends(
   entities: Entity[],
   curve: (e: Entity) => { round: number; value: number }[],
   limit = 6,
+  preloaded?: Post[],
 ): EntityTrend[] {
-  const posts = storage.listPosts(world.id, { limit: FETCH_ALL });
+  const posts = readPosts(storage, world, preloaded);
   return (
     entities
       .map((e): EntityTrend => {

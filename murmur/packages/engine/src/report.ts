@@ -220,15 +220,16 @@ export function buildReportTask(
   const posts = storage.listPosts(world.id, { limit: FETCH_ALL });
   const focusEntity = resolveFocusEntity(entities, posts, focus);
 
-  const factions = factionAnalysis(storage, world, focusEntity);
-  const controversy = controversyIndex(storage, world, factions);
-  const cross = crossPlatform(storage, world, entities);
+  const factions = factionAnalysis(storage, world, focusEntity, undefined, posts);
+  const controversy = controversyIndex(storage, world, factions, posts);
+  const cross = crossPlatform(storage, world, entities, posts);
   const trends = entityTrends(
     storage,
     world,
     topEntities,
     (e) => sentimentCurve(storage, world, e),
     6,
+    posts,
   );
   const focusCurve = focusEntity
     ? sentimentCurve(storage, world, focusEntity)
@@ -246,9 +247,9 @@ export function buildReportTask(
       )
     : null;
   const mom = momentum(rows);
-  const moments = narrativeTimeline(storage, world, 8);
-  const quotes = quoteBank(storage, world, focusEntity, 3);
-  const amp = amplification(storage, world);
+  const moments = narrativeTimeline(storage, world, 8, posts);
+  const quotes = quoteBank(storage, world, focusEntity, 3, undefined, posts);
+  const amp = amplification(storage, world, posts);
   const chains = allEscalations(storage, world).sort(
     (a, b) => b.severity - a.severity || a.rootId.localeCompare(b.rootId),
   );
@@ -778,27 +779,28 @@ export function collectReportData(
   const focusEntity = resolveFocusEntity(entities, posts, report.focus);
   const countMentions = (id: string) => mentionCount(posts, id);
   const mom = momentum(rows);
-  const moments = narrativeTimeline(storage, world, 8);
+  const moments = narrativeTimeline(storage, world, 8, posts);
   // quote ownership: the flagship "crowd said" section claims its quotes
   // first, faction cards draw next, and the spotlight takes what is left —
   // every section shows fresh voices, and every crowd-said quote provably
   // names the focus entity
-  const quotes = quoteBank(storage, world, focusEntity, 3);
+  const quotes = quoteBank(storage, world, focusEntity, 3, undefined, posts);
   const quotedIds = new Set<string>();
   for (const bucket of [quotes.positive, quotes.negative, quotes.mixed])
     for (const q of bucket) quotedIds.add(q.id);
-  const factions = factionAnalysis(storage, world, focusEntity, quotedIds);
+  const factions = factionAnalysis(storage, world, focusEntity, quotedIds, posts);
   for (const f of factions.factions)
     for (const q of f.quotes) quotedIds.add(q.id);
-  const arcs = personaArcs(storage, world, focusEntity, 3, quotedIds);
-  const controversy = controversyIndex(storage, world, factions);
-  const cross = crossPlatform(storage, world, entities);
+  const arcs = personaArcs(storage, world, focusEntity, 3, quotedIds, posts);
+  const controversy = controversyIndex(storage, world, factions, posts);
+  const cross = crossPlatform(storage, world, entities, posts);
   const trends = entityTrends(
     storage,
     world,
     entities,
     (e) => sentimentCurve(storage, world, e),
     6,
+    posts,
   );
   const focusCurve = focusEntity
     ? sentimentCurve(storage, world, focusEntity)
@@ -815,7 +817,7 @@ export function collectReportData(
         ),
       )
     : null;
-  const amp = amplification(storage, world);
+  const amp = amplification(storage, world, posts);
   const chains = allEscalations(storage, world).sort(
     (a, b) => b.severity - a.severity || a.rootId.localeCompare(b.rootId),
   );
