@@ -29,6 +29,7 @@
     "test:all": "npm run build && vitest run",
     "cleanroom": "npm run build && node tests/cleanroom/gate.mjs",
     "demo": "npm run build && node tests/cleanroom/demo-run.mjs",
+    "demo:check": "npm run build && node tests/cleanroom/demo-check.mjs",
     "clean": "node -e \"require('node:fs').rmSync('packages/engine/dist',{recursive:true,force:true});require('node:fs').rmSync('packages/prompts/dist',{recursive:true,force:true});require('node:fs').rmSync('packages/adapters/dist',{recursive:true,force:true});require('node:fs').rmSync('packages/templates/dist',{recursive:true,force:true});require('node:fs').rmSync('packages/server/dist',{recursive:true,force:true})\""
   },
   "devDependencies": {

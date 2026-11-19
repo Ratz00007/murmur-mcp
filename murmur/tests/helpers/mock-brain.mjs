@@ -1024,17 +1024,35 @@ export function completeReportTask(task) {
           : (p ? [p.id] : []).concat(fallbackIds(1)),
     });
   }
+  const allEvidencePosts = evidence.flatMap((e) => e.posts || []);
+  const usedAnchors = new Set();
   while (risks.length < 3) {
-    const p = topPosts[risks.length] || topPosts[0];
-    if (!p) break;
-    // the anchor plus what else was hot in its round — a cohort, not random top posts
-    const sameRound = topPosts
-      .filter((x) => x.round === p.round && x.id !== p.id)
-      .slice(0, 2)
-      .map((x) => x.id);
-    const ids = [p.id, ...sameRound, ...fallbackIds(3)]
+    const candidates = topPosts.filter((x) => !usedAnchors.has(x.id));
+    if (!candidates.length) break;
+    // Prefer an anchor that has a round-mate among topPosts so the cited
+    // cohort is round-coherent (on-topic) and has >= 2 posts.
+    let p = candidates[0];
+    let mates = [];
+    for (const cand of candidates) {
+      const m = topPosts
+        .filter((x) => x.round === cand.round && x.id !== cand.id)
+        .map((x) => x.id);
+      if (m.length) {
+        p = cand;
+        mates = m;
+        break;
+      }
+    }
+    // Guarantee a second round-coherent post from the broader evidence pool.
+    if (!mates.length) {
+      mates = allEvidencePosts
+        .filter((x) => x.round === p.round && x.id !== p.id)
+        .map((x) => x.id);
+    }
+    const ids = [p.id, ...mates]
       .filter((x, i, a) => a.indexOf(x) === i)
       .slice(0, 3);
+    usedAnchors.add(p.id);
     risks.push({
       title: `Unmuted cluster around ${p.by}'s ${p.plat === "tw" ? "tweet" : "post"}`,
       rationale: `Post ${p.id} (round ${p.round}, sentiment ${n2(p.sentiment)}, engagement ${p.engagement}) keeps resurfacing in feeds across the run. High-salience anchors like this survive their news cycle and quietly set baselines for every later conversation about the same topic.`,
