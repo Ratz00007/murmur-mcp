@@ -1,0 +1,43 @@
+{
+  "case": "unity-runtime-fee",
+  "announcementUrl": "https://web.archive.org/web/20230914001707/https://blog.unity.com/news/plan-pricing-and-packaging-updates",
+  "originalAnnouncementUrl": "https://unity.com/blog/unity-plans-pricing-and-packaging-updates",
+  "originalAnnouncementFetchable": false,
+  "officialForumMirror": "https://discussions.unity.com/t/unity-plan-pricing-and-packaging-updates/927079",
+  "announcementFetchable": true,
+  "announcementTitle": "Unity plan pricing and packaging updates | Unity Blog",
+  "retrieved": "2026-11-19",
+  "themes": [
+    {
+      "id": "retroactive-terms",
+      "label": "Retroactive change to already-agreed terms",
+      "citations": [
+        { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "Unity should not be able to retroactively change the terms & conditions on products or sales you’ve already made" },
+        { "url": "https://gameworldobserver.com/2023/09/14/unity-license-terms-github-repo-removed-retroactive-changes", "source": "Game World Observer", "quote": "retroactive pricing structure of Runtime Fees is not only harmful in a myriad of ways to developers — especially indies — it is also a violation of trust." },
+        { "url": "https://www.theverge.com/2023/9/15/23875396/unity-mobile-developers-ad-monetization-tos-changes", "source": "The Verge", "quote": "anyone using a current version of Unity has seemingly agreed to these Runtime fees before they were even announced." }
+      ]
+    },
+    {
+      "id": "unauditable-installs",
+      "label": "Per-install fee on installs the developer cannot audit (install-bombing / piracy)",
+      "citations": [
+        { "url": "https://gameworldobserver.com/2023/09/13/unity-runtime-fee-devs-reaction-switching-to-other-engines", "source": "Game World Observer", "quote": "How can we even trust the numbers they provide? How can they discard false positives like piracy?" },
+        { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "Groups of gamers who are already liable to “review bomb” games they don’t like could theoretically start “install bombing” Unity games by repeatedly installing and deleting a game, costing the developer money with each new install. Pirated copies could also be included in the fee calculations, imposing a direct cost for illicit downloads that don’t provide any revenue for the developer." },
+        { "url": "https://www.rockpapershotgun.com/unitys-per-install-fee-will-be-based-on-estimates-and-unity-may-not-spot-fraudulent-installs-in-advance", "source": "Rock Paper Shotgun", "quote": "So in other words, there's no way to stop people doing this at first? Developers have to ask for the money back after the fact?" },
+        { "url": "https://kotaku.com/unity-engine-subscription-cost-unreal-godot-indie-dev-1850831032", "source": "Kotaku", "quote": "Unity can just start charging us a tax per install? They can do this unilaterally? They can charge whatever they want? They can add install tracking to our game? We have to trust their tracking?" }
+      ]
+    },
+    {
+      "id": "fee-exceeds-revenue",
+      "label": "Fee can exceed gross revenue for low-ARPU free-to-play games",
+      "citations": [
+        { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "How do you propose this will work? I’d owe you more money than I’ve made in my life." },
+        { "url": "https://www.theverge.com/2023/9/14/23872330/unity-developers-react-new-pricing-model", "source": "The Verge", "quote": "Unity’s new model could theoretically result in situations where developers would be on the hook for hundreds of thousands of dollars in fees without the revenue to pay for it." },
+        { "url": "https://www.digitaltrends.com/gaming/unity-runtime-fee-reaction/", "source": "Digital Trends", "quote": "For indie titles that have cheaper price tags and don’t make that much more than $200,000 but are installed a lot, the financial risk is clear." },
+        { "url": "https://kotaku.com/unity-engine-subscription-cost-unreal-godot-indie-dev-1850831032", "source": "Kotaku", "quote": "The announcement was met with widespread confusion, as devs of free-to-play games scrambled to figure out if they’d end up owing hundreds of thousands of dollars" }
+      ]
+    }
+  ],
+  "dropped": [],
+  "notes": "Live announcement 404; verified via Wayback snapshot 20230914001707 + official Unity Discussions mirror. All 12 citations fetched 2026-11-19, quotes machine-verified verbatim (ledger: cache/scratch/backtest5-unity-ledger.json). Reflects original Sept 12 2023 policy; Unity revised Sept 22 2023 and cancelled Sept 2024."
+}

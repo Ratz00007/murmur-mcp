@@ -1,0 +1,43 @@
+ORIGINAL Docker Free Team sunset announcement (March 14, 2023), comprising the announcement email and its linked FAQ PDF.
+Provenance: email text transcribed from the email screenshot published in https://blog.alexellis.io/docker-is-deleting-open-source-images/ (image https://pbs.twimg.com/media/FrMZQgIXwAEg3Dr?format=jpg&name=large), cross-verified word-for-word against the verbatim email quote in https://forums.docker.com/t/docker-team-organization-sunsetting/135089 (post 7) and the DevClass report https://www.devclass.com/containers/2023/03/15/docker-to-users-of-free-team-orgs-one-month-to-pay-up-or-we-freeze-account-and-images-go-updated/1623631 . FAQ text transcribed (OCR) from the ORIGINAL 'privatereposfaq.pdf' via Wayback capture 20230314162531 (https://web.archive.org/web/20230314162531/https://web.docker.com/rs/790-SSB-375/images/privatereposfaq.pdf), the announcement-day version before the PDF was silently edited later that day.
+
+=== ANNOUNCEMENT EMAIL ===
+
+Docker is sunsetting Free Team organizations
+
+Free Team organizations are a legacy subscription tier that no longer exists. This tier included many of the same features, rates, and functionality as a paid Docker Team subscription.
+
+After reviewing the list of accounts that are members of legacy Free Team organizations, we’ve identified yours as potentially being one of them.
+
+If you own a legacy Free Team organization, access to paid features — including private repositories — will be suspended on April 14, 2023 (11:59 pm UTC). Upgrade your subscription before April 14, 2023 to continue accessing your organization.
+
+If you don’t upgrade to a paid subscription, Docker will retain your organization data for 30 days, after which it will be subject to deletion. During that time, you will maintain access to any images in your public repositories, though rate limitations will apply. At any point during the 30-day period, you can restore access to your organization account if you upgrade to a paid subscription. Visit our FAQ for more information.
+
+=== LINKED FAQ (ORIGINAL PDF) ===
+
+Private Repos FAQ
+
+I use a repository outside of Docker. Can I export the data from my account?
+
+Yes. At any point before April 13, 2023, you may pull images from your private repositories on the Docker registry and push those images to another registry of your choosing.
+
+How much does a Docker subscription cost?
+
+We offer three paid subscription tiers, starting with the Docker Pro plan. Visit our pricing page for more information.
+
+What are the benefits of a paid Docker subscription?
+
+Docker Pro is ideal for individual developers looking to accelerate productivity.
+Docker Team is ideal for small teams looking to collaborate productively.
+Docker Business is ideal for businesses looking for centralized management and advanced security capabilities. Visit our pricing page to learn more.
+
+How do I upgrade to a paid Docker subscription?
+
+1. Sign in to your account at docker.com.
+2. Select Upgrade in the banner.
+3. Select the paid subscription tier you’d like to upgrade to and number of seats.
+4. Proceed to payment.
+
+Will my images automatically transfer to my paid subscription?
+
+Yes. Once you upgrade to a Docker paid subscription, your account and all associated configurations, images, and repositories remain 100% intact under the same name and settings.

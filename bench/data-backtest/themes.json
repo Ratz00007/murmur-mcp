@@ -1,0 +1,208 @@
+{
+  "protocol": "BACKTEST-5",
+  "frozen": "2026-11-19",
+  "status": "FROZEN — answer key sealed before any arm output exists",
+  "standard": "Each theme admitted only with >=2 independent citations (distinct publishers), real reachable URL + source + verbatim quote, retrieved 2026-11-19. Quotes machine-verified against fetched page text by the research agents.",
+  "cases": [
+    {
+      "case": "unity-runtime-fee",
+      "announcementUrl": "https://web.archive.org/web/20230914001707/https://blog.unity.com/news/plan-pricing-and-packaging-updates",
+      "announcementTitle": "Unity plan pricing and packaging updates | Unity Blog",
+      "announcementFetchable": true,
+      "announcementNote": "Live unity.com URL 404; verified via Wayback snapshot 20230914001707 + official mirror https://discussions.unity.com/t/unity-plan-pricing-and-packaging-updates/927079. Reflects original Sept 12 2023 policy (revised Sept 22 2023, cancelled Sept 2024).",
+      "themes": [
+        { "id": "retroactive-terms", "label": "Retroactive change to already-agreed terms", "citations": [
+          { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "Unity should not be able to retroactively change the terms & conditions on products or sales you’ve already made" },
+          { "url": "https://gameworldobserver.com/2023/09/14/unity-license-terms-github-repo-removed-retroactive-changes", "source": "Game World Observer", "quote": "retroactive pricing structure of Runtime Fees is not only harmful in a myriad of ways to developers — especially indies — it is also a violation of trust." },
+          { "url": "https://www.theverge.com/2023/9/15/23875396/unity-mobile-developers-ad-monetization-tos-changes", "source": "The Verge", "quote": "anyone using a current version of Unity has seemingly agreed to these Runtime fees before they were even announced." }
+        ]},
+        { "id": "unauditable-installs", "label": "Per-install fee on installs the developer cannot audit (install-bombing / piracy)", "citations": [
+          { "url": "https://gameworldobserver.com/2023/09/13/unity-runtime-fee-devs-reaction-switching-to-other-engines", "source": "Game World Observer", "quote": "How can we even trust the numbers they provide? How can they discard false positives like piracy?" },
+          { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "Groups of gamers who are already liable to “review bomb” games they don’t like could theoretically start “install bombing” Unity games by repeatedly installing and deleting a game, costing the developer money with each new install. Pirated copies could also be included in the fee calculations, imposing a direct cost for illicit downloads that don’t provide any revenue for the developer." },
+          { "url": "https://www.rockpapershotgun.com/unitys-per-install-fee-will-be-based-on-estimates-and-unity-may-not-spot-fraudulent-installs-in-advance", "source": "Rock Paper Shotgun", "quote": "So in other words, there's no way to stop people doing this at first? Developers have to ask for the money back after the fact?" }
+        ]},
+        { "id": "fee-exceeds-revenue", "label": "Fee can exceed gross revenue for low-ARPU free-to-play games", "citations": [
+          { "url": "https://arstechnica.com/gaming/2023/09/game-developers-unite-against-unitys-new-per-install-pricing-structure/", "source": "Ars Technica", "quote": "How do you propose this will work? I’d owe you more money than I’ve made in my life." },
+          { "url": "https://www.theverge.com/2023/9/14/23872330/unity-developers-react-new-pricing-model", "source": "The Verge", "quote": "Unity’s new model could theoretically result in situations where developers would be on the hook for hundreds of thousands of dollars in fees without the revenue to pay for it." },
+          { "url": "https://www.digitaltrends.com/gaming/unity-runtime-fee-reaction/", "source": "Digital Trends", "quote": "For indie titles that have cheaper price tags and don’t make that much more than $200,000 but are installed a lot, the financial risk is clear." }
+        ]}
+      ]
+    },
+    {
+      "case": "docker-hub-free-team",
+      "announcementUrl": "https://www.docker.com/blog/we-apologize-we-did-a-terrible-job-announcing-the-end-of-docker-free-teams/",
+      "announcementTitle": "What to know about the end of Docker Free Teams | Docker",
+      "announcementFetchable": true,
+      "announcementNote": "FAQ https://www.docker.com/developers/free-team-faq/ fetchable but documents the REVERSAL (sunset announced Mar 14 2023, reversed Mar 24 2023). Original announcement text survives via Wayback (linked in apology post). Blind input must use the ORIGINAL sunset announcement, not the reversal.",
+      "themes": [
+        { "id": "ci-cd-breakage", "label": "Sunset/deletion of Free Team orgs and their images breaks downstream CI/CD", "citations": [
+          { "url": "https://www.devclass.com/containers/2023/03/15/docker-to-users-of-free-team-orgs-one-month-to-pay-up-or-we-freeze-account-and-images-go-updated/1623631", "source": "DevClass", "quote": "Without any action, this will break people’s CI pipelines, as the old images will no longer be available on Dockerhub (at least not at the same location)." },
+          { "url": "https://github.com/docker/hub-feedback/issues/2314#issuecomment-1468476102", "source": "GitHub docker/hub-feedback #2314 (micromamba maintainer)", "quote": "These images are commonly used in CI pipelines and those pipeline are going to break if the images are removed from Dockerhub." },
+          { "url": "https://www.theregister.com/software/2023/03/17/docker-apologizes-for-bungled-scrapping-of-free-org-accounts/1038412", "source": "The Register", "quote": "Removing them from Docker Hub would break all sorts of applications and build infrastructure." }
+        ]},
+        { "id": "namespace-squatting", "label": "Deleted org namespaces could be hostilely re-registered (supply-chain squatting)", "citations": [
+          { "url": "https://www.theregister.com/software/2023/03/17/docker-apologizes-for-bungled-scrapping-of-free-org-accounts/1038412", "source": "The Register", "quote": "A miscreant could conceivably take over the name of the abandoned account and use it to host malicious images under a trusted name." },
+          { "url": "https://blog.alexellis.io/docker-is-deleting-open-source-images/", "source": "Alex Ellis blog", "quote": "Anyone could cybersquat the image and publish malicious content." },
+          { "url": "https://github.com/docker/hub-feedback/issues/2314#issuecomment-1468710154", "source": "GitHub docker/hub-feedback #2314 (pierreozoux)", "quote": "My main concern is squating. As a kubernetes admin for big orgs, if we don't get strong comitment from docker about this, I think I'll forbid the use of hub.docker.com it would be easier." }
+        ], "caveat": "Documented community RISK PERCEPTION, not a realized attack; Docker stated namespaces would not be released; sunset reversed before deletions." },
+        { "id": "freeloader-framing", "label": "Open-source maintainers who built the network effect recast as freeloaders", "citations": [
+          { "url": "https://github.com/docker/hub-feedback/issues/2314#issuecomment-1474258651", "source": "GitHub docker/hub-feedback #2314 (mutech)", "quote": "It goes along with a spiteful view of freeloaders on the net." },
+          { "url": "https://news.ycombinator.com/item?id=35188681", "source": "Hacker News (klooney)", "quote": "Plus, this isn't 2% of the random people who have created an account since 2013, it's the images that everyone freeloads off of." },
+          { "url": "https://blog.alexellis.io/docker-is-deleting-open-source-images/", "source": "Alex Ellis blog", "quote": "We the community were their king makers, and now that they’re turning over significant revenue, they are only too ready to forget their roots." }
+        ], "caveat": "'Freeloader' wording is community commentary, not verified Docker official language." }
+      ]
+    },
+    {
+      "case": "hashicorp-bsl",
+      "announcementUrl": "https://www.hashicorp.com/blog/hashicorp-adopts-business-source-license",
+      "announcementTitle": "HashiCorp adopts Business Source License",
+      "announcementFetchable": true,
+      "announcementNote": "Aug 10 2023, Armon Dadgar; MPL 2.0 -> BSL 1.1 on all future releases. Fork became OpenTofu (Linux Foundation, MPL 2.0); HashiCorp acquired by IBM 2024.",
+      "themes": [
+        { "id": "not-open-source", "label": "Source-available, not open source despite source being published", "citations": [
+          { "url": "https://thenewstack.io/hashicorp-abandons-open-source-for-business-source-license/", "source": "The New Stack", "quote": "Terraform is now under the Business Source License (BSL) v1.1 – which is considered “source-available,” not open source in any traditional sense." },
+          { "url": "https://www.infoq.com/news/2023/08/hashicorp-adopts-bsl/", "source": "InfoQ (quoting OpenTF Manifesto)", "quote": "BSL is not open source, so this would mean moving Terraform back to the MPL license, or some other well-known, widely accepted open source license (e.g., Apache License 2.0)." },
+          { "url": "https://lwn.net/Articles/942346/", "source": "LWN.net", "quote": "Over the years, there have been multiple examples of open-source software that, suddenly, was no longer open source; on August 10, some further examples were added to the pile." }
+        ]},
+        { "id": "relicense-again", "label": "Vendor can relicense again, so there is no future guarantee", "citations": [
+          { "url": "https://lwn.net/Articles/942346/", "source": "LWN.net", "quote": "HashiCorp is trying to assure those who are using its products in the ways that it—currently—likes, but those likes can change as well. In fact, they just did." },
+          { "url": "https://www.techtarget.com/news/Linux-Foundation-ups-ante-on-HashiCorp-hosts-Terraform-fork/859666/", "source": "TechTarget (analyst Donnie Berkholz)", "quote": "use of the Developer Certificate of Origin is another strong step to raise the barrier to any potential for future relicensing." },
+          { "url": "https://thenewstack.io/how-opentofu-happened-and-whats-next/", "source": "The New Stack", "quote": "The battle over Terraform and OpenTofu not only directly affected Terraform users, but also raised alarms about the dangers of being dependent on an open source tool whose licensing can change without warning." }
+        ]},
+        { "id": "fork-exit-cost", "label": "Forking or exiting is expensive at organisational scale", "citations": [
+          { "url": "https://zop.dev/resources/blogs/terraform-vs-opentofu-which-one-should-you-choose-in-2026/", "source": "zop.dev", "quote": "Migration from Terraform to OpenTofu is a four-part engineering problem: state file portability, provider registry rewiring, CLI behavioral parity, and team retraining." },
+          { "url": "https://www.osmondvanhemert.nl/posts/260226-opentofu-infrastructure-as-code/", "source": "osmondvanhemert.nl", "quote": "The switching cost is real — not in HCL changes (which are minimal) but in CI/CD pipeline updates, state migration procedures, team training, and documentation updates." },
+          { "url": "https://thenewstack.io/avoiding-vendor-lock-in/", "source": "The New Stack", "quote": "When switching a database or control plane means rewriting tons of integrations, retraining the whole staff, or migrating data under inconvenient timelines, you have lost the room to maneuver." }
+        ], "caveat": "Theme leans on practitioner/vendor blogs (lower-tier than press); major outlets document the fork's existence more than quantified exit costs." }
+      ]
+    },
+    {
+      "case": "redis-licensing",
+      "announcementUrl": "https://redis.io/blog/redis-adopts-dual-source-available-licensing",
+      "announcementTitle": "Redis Adopts Dual Source-Available Licensing",
+      "announcementFetchable": true,
+      "announcementNote": "March 20 2024; Redis 7.4+ dual RSALv2/SSPLv1. Redis 8 (May 2025) added AGPLv3 option; Valkey fork (BSD, Linux Foundation, Mar 28 2024) is a compliant alternative.",
+      "themes": [
+        { "id": "not-osi-procurement", "label": "SSPL/RSALv2 not OSI-approved, breaking open-source procurement policy", "citations": [
+          { "url": "https://www.theregister.com/software/2024/03/22/redis-tightens-its-license-terms-pleasing-no-one/1078405", "source": "The Register", "quote": "According to industry guardian the Open Source Initiative, the SSPL is not an open source license." },
+          { "url": "https://socket.dev/blog/redis-license-shift-splits-community", "source": "Socket", "quote": "Neither of these licenses are approved by the OSI, and open source advocates are disappointed with this decision." },
+          { "url": "https://www.infoq.com/news/2024/03/redis-license-open-source/", "source": "InfoQ", "quote": "Starting with Redis 7.4, all subsequent versions will be dual-licensed under the Redis Source Available License (RSALv2) and SSPLv1, foregoing distribution under an approved open-source license." }
+        ]},
+        { "id": "cloud-asymmetry", "label": "Cloud providers with commercial deals can offer new Redis, but you cannot", "citations": [
+          { "url": "https://www.theregister.com/software/2024/09/12/redis-justifies-open-source-shift-with-fresh-features/1422848", "source": "The Register", "quote": "He confirms Microsoft has agreed commercial terms with Redis while Amazon and Google have not." },
+          { "url": "https://techcrunch.com/2024/03/31/why-aws-google-and-oracle-are-backing-the-valkey-redis-fork/", "source": "TechCrunch", "quote": "the new license requires commercial agreements to offer Redis-as-a-service, making it incompatible with the standard definition of \"open source.\"" },
+          { "url": "https://www.infoq.com/news/2024/03/redis-license-open-source/", "source": "InfoQ (Redis CEO Rowan Trollope)", "quote": "Under the new license, cloud service providers hosting Redis offerings will no longer be permitted to use the source code of Redis free of charge." }
+        ]},
+        { "id": "managed-lock-in", "label": "Managed-service lock-in becomes the only compliant path", "citations": [
+          { "url": "https://socket.dev/blog/redis-license-shift-splits-community", "source": "Socket", "quote": "The updated license forces organizations with competing offerings who leverage Redis to pay for commercial licensing when updating to newer versions." },
+          { "url": "https://news.ycombinator.com/item?id=39792117", "source": "Hacker News (PeterZaitsev)", "quote": "If I'm buying Managed Solution I want to have a choice of multiple providers which are free to innovate and compete. If they have to have agreement with vendor we have situation no different than hosted Oracle" }
+        ], "caveat": "'Only path' applies to staying on new Redis-branded releases, not the ecosystem (Valkey exists). HN citations are community comments; Socket is the editorial anchor." }
+      ]
+    },
+    {
+      "case": "heroku-free-tier",
+      "announcementUrl": "https://www.heroku.com/blog/next-chapter/",
+      "announcementTitle": "Heroku's Next Chapter",
+      "announcementFetchable": true,
+      "announcementNote": "Announced Aug 25 2022, effective Nov 28 2022. FAQ https://help.heroku.com/RSBRUH58 fetchable. Koyeb/Render are competing PaaS; RedMonk discloses clients — bias noted.",
+      "themes": [
+        { "id": "side-projects-lose-host", "label": "Side projects and prototypes lose their host with a fixed deadline", "citations": [
+          { "url": "https://www.koyeb.com/blog/herokus-free-tier-legacy-the-shoulders-we-stand-on-15-years-later", "source": "Koyeb blog", "quote": "On August 25, 2022, we learned the shocking news that free Heroku Dynos, Heroku Postgres and Heroku Data for Redis will no longer be available and existing services will either need to upgrade to a paid service or find another hosting solution by November 28, 2022." },
+          { "url": "https://www.theregister.com/software/2022/08/25/heroku-to-delete-inactive-accounts-shut-down-free-tier/855256", "source": "The Register", "quote": "The following month, on November 28, Heroku's free tier will disappear and free dynos – Heroku's term for containers – and free data services (hobby-dev Heroku Postgres and hobby-dev Heroku Data for Redis) will be shut down." },
+          { "url": "https://redmonk.com/kholterhoff/2022/12/01/the-end-of-herokus-free-tier/", "source": "RedMonk", "quote": "But, most importantly, those invested in maintaining their projects on a free platform must pull up stakes and move their projects to greener (freer?) pastures." }
+        ]},
+        { "id": "free-data-deleted", "label": "Free Postgres/Redis data is deleted, not migrated", "citations": [
+          { "url": "https://help.heroku.com/RSBRUH58/removal-of-heroku-free-product-plans-faq", "source": "Heroku Help (official FAQ)", "quote": "For non-Enterprise users, free databases will be deleted in accordance with the Heroku Documentation starting November 28, 2022." },
+          { "url": "https://devcenter.heroku.com/changelog-items/2461", "source": "Heroku Dev Center changelog", "quote": "We will begin to scale down existing dynos and delete databases with free plans on this date." },
+          { "url": "https://hasura.io/blog/heroku-free-tier-deprecation-and-how-to-migrate-to-other-db-vendors", "source": "Hasura blog", "quote": "You will need to either upgrade your Heroku account or migrate your Heroku Postgres database to a different database provider before November 28." }
+        ]},
+        { "id": "onramp-funnel-removed", "label": "The beginner on-ramp was the product; removing it removes the funnel", "citations": [
+          { "url": "https://www.heroku.com/blog/next-chapter/", "source": "Heroku blog (Bob Wise)", "quote": "We appreciate Heroku’s legacy as a learning platform. Many students have their first experience with deploying an application into the wild on Heroku." },
+          { "url": "https://redmonk.com/kholterhoff/2022/12/01/the-end-of-herokus-free-tier/", "source": "RedMonk (quoting Render CEO Anurag Goel)", "quote": "By removing the free tier, Heroku is effectively saying they don't want to attract new users. As a result, we've seen an explosion in developers and businesses migrating to Render." },
+          { "url": "https://news.ycombinator.com/item?id=32598602", "source": "Hacker News (kelnos)", "quote": "Let's remember that the purpose of a free tier isn't just to give free stuff away. It's a marketing expense. The hope is that you get people to use the platform without the huge amount of friction involved in pulling out a credit card, and hope that they not only stay, but require more services that push them out of the free tier." }
+        ]}
+      ]
+    },
+    {
+      "case": "twitter-api",
+      "announcementUrl": "https://devcommunity.x.com/t/about-the-end-of-free-twitter-api-support/184623",
+      "announcementTitle": "About the end of free Twitter API support - X API - X Developers",
+      "announcementFetchable": true,
+      "announcementNote": "Official @TwitterDev Feb 2 2023 announcement (free API ends Feb 9). $42k/mo enterprise floor reported by WIRED/Platformer from pricing docs, not officially published. $5k/mo Pro tier added June 2023 (after the Feb-May window).",
+      "themes": [
+        { "id": "research-budget", "label": "Cheapest viable API tier ($42k/mo) exceeds any research budget", "citations": [
+          { "url": "https://www.wired.com/story/twitter-data-api-prices-out-nearly-everyone/", "source": "WIRED", "quote": "“I don’t know if there’s an academic on the planet who could afford $42,000 a month for Twitter,” says Jeremy Blackburn, assistant professor at Binghamton University in New York and a member of the iDRAMA Lab, which analyzes hate speech on social media—including on Twitter." },
+          { "url": "https://www.nature.com/articles/d41586-023-03483-8", "source": "Nature", "quote": "X no longer offers researchers free access to the application programming interface (API), which allowed us to extract and process large amounts of data from the platform. Researchers now have to pay, and the cost is beyond the reach of most." }
+        ]},
+        { "id": "third-party-clients-die", "label": "Third-party clients/apps cannot survive at any consumer price point", "citations": [
+          { "url": "https://mashable.com/article/twitter-new-api-pricing-kills-indie-developer-apps", "source": "Mashable", "quote": "Unfortunately but not unexpectedly, a slew of indie developers have already announced they'd have to shut down their Twitter-based apps due to the new pricing. After all, how many indie developers can afford $42,000 per month?" },
+          { "url": "https://www.theverge.com/2023/1/22/23564460/twitter-third-party-apps-history-contributions", "source": "The Verge", "quote": "The age of great third-party Twitter clients may be over. After Twitter cut off their API access and changed its rules to bar apps that compete with its own, The Iconfactory has announced that it’s discontinuing Twitterific, Fenix has been pulled from app stores, and Tapbots has posted a memorial for Tweetbot." }
+        ]},
+        { "id": "academic-monitoring-ends", "label": "Public-interest and academic monitoring of the platform ends", "citations": [
+          { "url": "https://www.theverge.com/2023/5/31/23739084/twitter-elon-musk-api-policy-chilling-academic-research", "source": "The Verge", "quote": "Researchers who’ve relied on Twitter for years tell The Verge they’ve had to stop using it. It’s just too expensive to pay for access to its API, which has reportedly skyrocketed to $42,000 a month or more for an enterprise account. Scientists have lost a key vantage point into human behavior as a result." },
+          { "url": "https://techcrunch.com/2023/02/14/twitters-restrictive-api-may-leave-researchers-out-in-the-cold/", "source": "TechCrunch (Prof. Matthew Williams, HateLab)", "quote": "“Earlier this week, a HateLab undergraduate dissertation student had to change his thesis design away from collecting data on Twitter, as he has no funds to pay for it. His experience will be shared by thousands up and down the country, and millions worldwide. It’s truly incredibly disruptive and will significantly impact the research ecosystem dependent on this data, as the Twitter researcher pipeline from undergrad to professional, has been disrupted by this change,” said Professor Matthew Williams of HateLab" }
+        ]},
+        { "id": "no-middle-tier", "label": "No tier exists between hobbyist ($100/mo) and enterprise ($42k/mo)", "citations": [
+          { "url": "https://mashable.com/article/twitter-new-api-pricing-kills-indie-developer-apps", "source": "Mashable", "quote": "There's currently no announced plan between the $100 per month Basic tier and the $42,000 per month starting price for the Enterprise plans. As of now, if you outgrow the $100 plan, you'll need to upgrade to the $42,000 per month plan." },
+          { "url": "https://techcrunch.com/2023/03/29/twitter-announces-new-api-with-only-free-basic-and-enterprise-levels/", "source": "TechCrunch", "quote": "The basic tier — which is deemed “for hobbyists or students” — provides 50,000 post requests and 10,000 read requests per app per month. Developers who want to access more data will have to apply for enterprise access, which reportedly costs a whopping $42,000 a month." }
+        ]}
+      ]
+    },
+    {
+      "case": "reddit-api",
+      "announcementUrl": "https://web.archive.org/web/20230610121910/https://www.reddit.com/r/reddit/comments/145bram/addressing_the_community_about_changes_to_our_api/",
+      "announcementTitle": "Addressing the community about changes to our API",
+      "announcementFetchable": true,
+      "announcementNote": "Live reddit.com 403 to automation; verified via Wayback capture 20230610121910 (u/spez, 2023-06-09; $0.24 per 1K API calls effective July 1, free mod tools/bots + non-commercial accessibility apps). Ars Technica parent is a Reddit shareholder (disclosed); each theme also cites The Verge.",
+      "themes": [
+        { "id": "apps-priced-out", "label": "Third-party apps priced out (Apollo quoted ~$20M/yr)", "citations": [
+          { "url": "https://www.theverge.com/2023/5/31/23743993/reddit-apollo-client-api-cost", "source": "The Verge", "quote": "That means Apollo, which made 7 billion API requests last month, would be on the hook to pay $1.7 million per month or $20 million per year to continue operating at the same pace." },
+          { "url": "https://arstechnica.com/gadgets/2023/06/reddits-new-api-pricing-will-kill-off-apollo-on-june-30/", "source": "Ars Technica", "quote": "It’s not clear that Reddit wants third-party apps to survive this pricing change, as we don’t know of a single app that says it can continue under Reddit’s terms." },
+          { "url": "https://www.theverge.com/2023/6/8/23754616/reddit-third-party-apps-api-shutdown-rif-reddplanet-sync", "source": "The Verge", "quote": "Apollo for Reddit isn’t the only Reddit app that’s shutting down due to the company’s new API pricing: on Thursday, rif is fun for Reddit (previously Reddit is Fun), ReddPlanet, and Sync also announced that they would be shutting down on June 30th, the same day Apollo will be." }
+        ]},
+        { "id": "accessibility-exception", "label": "Accessibility apps become the exception that proves the rule", "citations": [
+          { "url": "https://www.theverge.com/2023/6/13/23759761/reddit-disability-accessibility-blackout-api-blind", "source": "The Verge", "quote": "In response to user outcry, Reddit introduced exemptions for developers of “non-commercial apps that address accessibility needs.” Rathschmidt confirmed that two apps, Dystopia and RedReader, have received exemptions, and the company is in talks with “a number of developers focused on accessibility.”" },
+          { "url": "https://arstechnica.com/gadgets/2023/06/reddit-api-changes-are-imminent-heres-whats-happening-to-your-favorite-apps/", "source": "Ars Technica", "quote": "Reddit has given exemptions to Dystopia, Luna, and RedReader, saying they meet its criteria for “non-commercial accessibility apps.” However, this decision has seen criticism from users who say that other apps, like Apollo, are critical to some users with accessibility needs and that communication around getting an exemption has been unclear." }
+        ]},
+        { "id": "mod-tooling-gone", "label": "Moderation tooling for large subs disappears", "citations": [
+          { "url": "https://arstechnica.com/gadgets/2023/06/reddit-mods-allowed-porn-as-protest-the-company-nuked-their-mod-badges/", "source": "Ars Technica (r/zfs mod Jim Salter)", "quote": "“I don’t know of anyone at all using a ‘third-party moderation tool only’ client that [Reddit CEO Steve] Huffman would be exempting. The third-party mod tools are built into all-in-one clients, and their use as mod tools isn’t getting them exempted,” Salter said." },
+          { "url": "https://arstechnica.com/gadgets/2023/07/reddit-mods-fear-spam-overload-as-botdefense-leaves-antagonistic-reddit/", "source": "Ars Technica", "quote": "The latest group to announce its departure is BotDefense. BotDefense, which helps removes rogue submission and comment bots from Reddit and which is maintained by volunteer moderators, is said to help moderate 3,650 subreddits." },
+          { "url": "https://www.theverge.com/2023/6/23/23771396/reddit-subreddit-community-transcribers-accessibility", "source": "The Verge", "quote": "Reddit says it will exempt accessibility-focused apps from the API fees, a list that includes RedReader, Dystopia, and Luna. However, according to a post in r/software, which is read-only in protest of Reddit, those apps do not have full moderator functionality." }
+        ]},
+        { "id": "unilateral-shifting-terms", "label": "Changes unilateral; terms shift mid-negotiation", "citations": [
+          { "url": "https://arstechnica.com/gadgets/2023/06/reddits-new-api-pricing-will-kill-off-apollo-on-june-30/", "source": "Ars Technica (Christian Selig)", "quote": "“Going from a free API for 8 years to suddenly incurring massive costs is not something I can feasibly make work with only 30 days,” Selig said." },
+          { "url": "https://www.theverge.com/2023/6/9/23755640/reddit-api-changes-apps-apollo-shut-down-ama-spez-steve-huffman", "source": "The Verge", "quote": "Tony Lupeski, the developer of ReddPlanet, tells The Verge that he has tried to contact Reddit three times since the initial announcement of changes but has been “ignored every time.”" },
+          { "url": "https://www.theverge.com/2023/6/30/23779519/reddit-third-party-app-shut-down-apollo-sync-baconreader-api-protest", "source": "The Verge", "quote": "According to the fact sheet, the rate limits were technically supposed to go into effect on July 1st. I’m not sure what time zone Reddit was measuring that by, but if we’re basing it on US time zones, that means that Reddit decided enforce the limits a few hours ahead of when it said it would." }
+        ]}
+      ]
+    },
+    {
+      "case": "broadcom-vmware",
+      "announcementUrl": "https://www.broadcom.com/company/news/articles/cloud/vmware-by-broadcom-business-transformation",
+      "announcementTitle": "VMware by Broadcom Dramatically Simplifies Offer Lineup and Licensing Model",
+      "announcementFetchable": true,
+      "announcementNote": "Broadcom newsroom Dec 11 2023 (acquisition closed Nov 22 2023). Per-core pricing formally announced May 2 2024 (second newsroom post). 72-core minimum is an April 2025 change (later reportedly reversed to 16) — outside the Nov2023->2024 window; retained with accurate dating.",
+      "themes": [
+        { "id": "perpetual-to-subscription", "label": "Perpetual licences replaced by subscription-only, so cost never amortises", "citations": [
+          { "url": "https://www.broadcom.com/company/news/articles/cloud/vmware-by-broadcom-business-transformation", "source": "Broadcom Newsroom (official)", "quote": "As part of our transition to subscription and a simplified portfolio, beginning today, we will no longer sell perpetual licenses. All offerings will continue to be available as subscriptions going forward." },
+          { "url": "https://arstechnica.com/information-technology/2023/12/broadcom-ends-vmware-perpetual-license-sales-testing-customers-and-partners/", "source": "Ars Technica", "quote": "it’s hard to imagine a more predictable expense than paying for something once and having supported access to it indefinitely (assuming you continue paying any support costs). Now, VMware and its partners will be left convincing customers that their finances can afford a new monthly expense for something they thought was paid for." },
+          { "url": "https://www.theregister.com/software/2023/12/12/broadcom-halves-sub-price-for-vmwares-flagship-hybrid-cloud/550264", "source": "The Register", "quote": "The immediate cessation of perpetual license sales and additional support contracts for perpetual licenses;" }
+        ]},
+        { "id": "per-core-multiplier", "label": "Per-socket to per-core counting multiplies the bill on the same hardware", "citations": [
+          { "url": "https://www.broadcom.com/company/news/articles/cloud/vmware-business-simplification-portfolio-innovation-and-ecosystem-standardization", "source": "Broadcom Newsroom (official, May 2 2024)", "quote": "Business model simplification with the transition to subscription licensing and per-core pricing." },
+          { "url": "https://www.theregister.com/special-features/2024/08/26/broadcom-promised-better-hybrid-clouds-will-it-deliver/1180443", "source": "The Register", "quote": "Since Broadcom finalized its acquisition of VMware in November 2023, it shifted from perpetual licenses to subscriptions, moved from per-socket pricing to per-core licensing, and decided to sell only bundles of software that include support." },
+          { "url": "https://arstechnica.com/information-technology/2024/10/a-year-after-broadcoms-vmware-buy-customers-eye-exit-strategies/", "source": "Ars Technica (quoting Gartner)", "quote": "As on-premises virtualization projects move from [enterprise license agreements] and perpetual licenses to new bundling, socket-to-core ratios, and consumption models, the costs and pricing can increase two or three times," }
+        ]},
+        { "id": "72-core-minimum", "label": "72-core minimum purchase blocks small estates", "citations": [
+          { "url": "https://www.theregister.com/software/2025/03/28/distie-arrow-says-smallest-vmware-license-leapt-to-72-cores/1184774", "source": "The Register (Arrow distributor email)", "quote": "The email goes on to explain that the impact of the change means that a customer with a server that packs a single eight-core processor will need to pay for 72 cores – meaning they would be paying for 64 cores worth of software they cannot use." },
+          { "url": "https://www.starwindsoftware.com/blog/download-critical-vmware-patches-even-on-expire-contract-but-other-bad-news-for-vmware-customers-with-72-cores-per-command/", "source": "StarWind Software blog (Vladan Seget)", "quote": "In fact, since April 10, 2025, the minimum number of cores required for VMware licenses will increase from 16 to 72 cores." }
+        ], "caveat": "April 2025 change, outside the primary window; reportedly reversed to 16 cores. Scored with this dating caveat." },
+        { "id": "bundling-removes-skus", "label": "Product bundling into VCF/VVF removes the à-la-carte SKUs customers bought", "citations": [
+          { "url": "https://www.broadcom.com/company/news/articles/cloud/vmware-business-simplification-portfolio-innovation-and-ecosystem-standardization", "source": "Broadcom Newsroom (official)", "quote": "Broadcom has also reduced the overall size of the VMware portfolio from more than 160 products to a smaller set of offerings, focusing on VMware Cloud Foundation (VCF) and VMware vSphere Foundation." },
+          { "url": "https://www.theregister.com/software/2023/12/12/broadcom-halves-sub-price-for-vmwares-flagship-hybrid-cloud/550264", "source": "The Register", "quote": "A reduction of the Division's product portfolio to two products:" },
+          { "url": "https://arstechnica.com/information-technology/2024/10/a-year-after-broadcoms-vmware-buy-customers-eye-exit-strategies/", "source": "Ars Technica", "quote": "VMware products were previously sold under 8,000 SKUs, but they have now been combined into a few bundle packages." }
+        ]}
+      ]
+    }
+  ]
+}

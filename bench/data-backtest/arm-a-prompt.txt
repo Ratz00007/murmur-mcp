@@ -1,0 +1,10 @@
+Here is a product change we are about to ship:
+
+<ANNOUNCEMENT>
+
+List the 10 strongest objections people will raise, most damaging first. For
+each: a 3-10 word label, one sentence explaining the objection, and how much
+damage it would do if it turned out to be true (high/medium/low).
+
+Return JSON: {"objections": [{"label": "...", "explanation": "...",
+"damage": "high|medium|low"}]}

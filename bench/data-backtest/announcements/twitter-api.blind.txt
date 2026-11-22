@@ -1,0 +1,9 @@
+Twitter Dev (@TwitterDev):
+
+Starting February 9, we will no longer support free access to the Twitter API, both v2 and v1.1. A paid basic tier will be available instead 🧵
+
+Over the years, hundreds of millions of people have sent over a trillion Tweets, with billions more every week.
+
+Twitter data are among the world’s most powerful data sets. We’re committed to enabling fast & comprehensive access so you can continue to build with us.
+
+We’ll be back with more details on what you can expect next week.

@@ -1,0 +1,74 @@
+{
+  "unity-runtime-fee": {
+    "sourceUrl": "https://web.archive.org/web/20230914001707/https://blog.unity.com/news/plan-pricing-and-packaging-updates",
+    "rawSha256": "214314b03ce28e275f6e1ab144cd9772401996c974b866ac8b79bbec62d165f8",
+    "rawFile": "unity-runtime-fee.raw.txt",
+    "blindFile": "unity-runtime-fee.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Wayback snapshot 20230914001707 of the original Sept 12 2023 post (live unity.com URL 404). Both editor's-note update markers (Sept 13 and Sept 12 7pm PT) removed from blind as clarification/walkback metadata; body is the pre-Sept-22-revision policy. Fee schedule reconstructed faithfully from the snapshot HTML: the Personal/Plus standard-rate cell is rowspan=4 ($0.20 per new install across all four volume tiers); Pro $0.15/$0.075/$0.03/$0.02; Enterprise $0.125/$0.06/$0.02/$0.01; emerging-market row $0.02/$0.01/$0.005. 'effective today, September 12, 2023' retained in blind: it is a policy effective date inside the Unity Plus retirement sentence, not publication metadata. Extraction artifact 'Thosethat' corrected to 'Those that' per snapshot HTML."
+  },
+  "reddit-api": {
+    "sourceUrl": "https://web.archive.org/web/20230610121910/https://www.reddit.com/r/reddit/comments/145bram/addressing_the_community_about_changes_to_our_api/",
+    "rawSha256": "4d78e932166d0e76568a2d4018add31ab2d4f78649888937a46503847ae603c1",
+    "rawFile": "reddit-api.raw.txt",
+    "blindFile": "reddit-api.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Wayback capture 20230610121910 of u/spez's June 9 2023 post (live reddit.com 403 to automation). Raw/blind contain the post body only; all comments (community reaction) excluded. 'edit: formatting' marker kept in raw, removed from blind. Policy effective dates (4/18 reference, June 19, July 1, July 5) retained as policy content. Vendor sentences about Apollo/RiF/Sync closing and about communities going private retained: they are the vendor's own announcement text, not quoted community reaction."
+  },
+  "hashicorp-bsl": {
+    "sourceUrl": "https://www.hashicorp.com/blog/hashicorp-adopts-business-source-license",
+    "rawSha256": "173dbc574ec90d33bdceb0980cb72b6b81d28d8e532e214056e4a232e5349715",
+    "rawFile": "hashicorp-bsl.raw.txt",
+    "blindFile": "hashicorp-bsl.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Live page fetched 2026-11-19 (post-IBM-acquisition site chrome; announcement text unchanged). Publication date 'Aug 10, 2023' removed from blind; author attribution retained. No walkback/reaction content in the post itself."
+  },
+  "redis-licensing": {
+    "sourceUrl": "https://redis.io/blog/redis-adopts-dual-source-available-licensing",
+    "rawSha256": "74097122f8a58a6fed930b8a4d7e4436d9b25deedbf94a35d92962e09f4a7400",
+    "rawFile": "redis-licensing.raw.txt",
+    "blindFile": "redis-licensing.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Live page fetched 2026-11-19; includes the full 24-item FAQ that is part of the announcement. Publication date 'March 20, 2024' removed from blind. 'Nov. 15, 2022' in FAQ 1 retained (historical policy fact, not publication metadata). Later AGPLv3 addition (Redis 8, May 2025) is NOT in this text and was not added. No walkback language present."
+  },
+  "heroku-free-tier": {
+    "sourceUrl": "https://www.heroku.com/blog/next-chapter/",
+    "rawSha256": "14ee4dcca3ac12971488d35ff8fc86204ac97cc7a8a3a27c320174a0ddeb3d01",
+    "rawFile": "heroku-free-tier.raw.txt",
+    "blindFile": "heroku-free-tier.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Live page fetched 2026-11-19. Page shows 'Last Updated: June 03, 2024' but body matches the original Aug 25 2022 announcement (verbatim-verified against the frozen themes.json quotes). Both date lines removed from blind; policy dates Oct 26 2022 / Nov 28 2022 retained. 'Back in May' reference to the author's earlier post retained (vendor prose)."
+  },
+  "broadcom-vmware": {
+    "sourceUrl": "https://www.broadcom.com/company/news/articles/cloud/vmware-by-broadcom-business-transformation",
+    "rawSha256": "0a565e92f7271d9a6414d72e874f2147eb35c52adaae5a186b9825e4dad3f50c",
+    "rawFile": "broadcom-vmware.raw.txt",
+    "blindFile": "broadcom-vmware.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "Live Broadcom newsroom article fetched 2026-11-19; includes the full FAQ section that is part of the announcement. Publication date 'December 11, 2023' removed from blind; 'beginning today' phrasing retained as vendor policy text. The May 2 2024 per-core pricing post and the April 2025 72-core minimum are SEPARATE later announcements and are not included here (this case's announcement is the Dec 11 2023 post per themes.json)."
+  },
+  "twitter-api": {
+    "sourceUrl": "https://web.archive.org/web/20230204003240/https://twitter.com/twitterdev/status/1621026986784337922",
+    "rawSha256": "7025460a454f4ae8c5ae8951a9eb6221af3c6eca983dd56b03a6d09b826172b8",
+    "rawFile": "twitter-api.raw.txt",
+    "blindFile": "twitter-api.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "themes.json points to the X Developers forum thread 184623; its first post embeds the official @TwitterDev tweet, but the embed does not render in text extraction. Announcement text therefore taken verbatim from the Wayback capture of the tweet itself (20230204003240), which contains the full 3-tweet thread; cross-verified against Gizmodo/SiliconRepublic/x.com quotes. Tweet timestamps removed from blind; 'February 9' retained (policy effective date). All community replies excluded, including the Feb 13 'delaying the launch' announcement quoted later in the thread (post-announcement modification) and the 'Limited Free Access' email excerpt (later communication, not the Feb 2 announcement)."
+  },
+  "docker-hub-free-team": {
+    "sourceUrl": "https://web.archive.org/web/20230314162531/https://web.docker.com/rs/790-SSB-375/images/privatereposfaq.pdf",
+    "rawSha256": "43303c98b9274a24862fdd04e1a7ff30c96206a39cb8de20326fb45d43ec3591",
+    "rawFile": "docker-hub-free-team.raw.txt",
+    "blindFile": "docker-hub-free-team.blind.txt",
+    "fetchable": true,
+    "retrieved": "2026-11-19",
+    "notes": "themes.json announcementUrl is the Mar 16 APOLOGY post (walkback) — NOT used as blind input. Investigation found no separate original blog post: Wayback CDX shows the apology URL first captured Mar 16 19:41 UTC already containing the apology, and the Mar 15 capture of 'docker-hub-image-retention-policy-delayed-and-subscription-updates' is an unrelated 2020 post. The ORIGINAL announcement was the Mar 14 email + linked 'Private Repos FAQ' PDF. Email recovered from the screenshot in Alex Ellis's post (transcription cross-verified against two independent verbatim quotes); original PDF recovered from Wayback announcement-day capture 20230314162531 (image-based PDF, OCR-transcribed; later captures have different digests, confirming silent editing). The Mar 16 apology+FAQ, the Mar 24 reversal post, and the later-edited FAQ Q&As (Personal-account downgrade, DSOS) are all excluded from the blind input. Policy dates April 13/14 2023 retained; no publication date appears in the email itself. Judgment call: blind input includes the original linked FAQ as part of the announcement package."
+  }
+}
