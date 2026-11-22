@@ -1,0 +1,41 @@
+{
+  "armA_mean5": 0.52125,
+  "armB_mean5": 0.5,
+  "armC_mean5": 0.458325,
+  "paired_B_minus_A": -0.021250000000000005,
+  "B_ge_A_cases": 5,
+  "n_cases": 8,
+  "verdict": "CUT THE SIMULATION (B <= A)",
+  "perCase": {
+    "A": {
+      "unity-runtime-fee": 0.67,
+      "docker-hub-free-team": 0.33,
+      "hashicorp-bsl": 0.33,
+      "redis-licensing": 0.67,
+      "heroku-free-tier": 0.67,
+      "twitter-api": 0.25,
+      "reddit-api": 0.75,
+      "broadcom-vmware": 0.5
+    },
+    "B": {
+      "unity-runtime-fee": 0.67,
+      "docker-hub-free-team": 0.0,
+      "hashicorp-bsl": 0.33,
+      "redis-licensing": 1.0,
+      "heroku-free-tier": 0.0,
+      "twitter-api": 0.75,
+      "reddit-api": 1.0,
+      "broadcom-vmware": 0.25
+    },
+    "C": {
+      "unity-runtime-fee": 1.0,
+      "docker-hub-free-team": 0.0,
+      "hashicorp-bsl": 0.3333,
+      "redis-licensing": 1.0,
+      "heroku-free-tier": 0.3333,
+      "twitter-api": 0.0,
+      "reddit-api": 0.75,
+      "broadcom-vmware": 0.25
+    }
+  }
+}

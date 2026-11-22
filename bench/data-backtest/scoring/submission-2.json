@@ -1,0 +1,194 @@
+{
+  "submission": "bench/data-backtest/arms/c",
+  "scoredAgainst": "bench/data-backtest/themes.json (frozen key)",
+  "scoringRule": "Blind semantic match, strict: a key theme counts as matched only if some submitted objection asserts that theme's core proposition together with its causal mechanism. Adjacent or generic harms ('it costs more', 'lock-in', 'data loss') do not match a theme unless the objection's own reasoning is that theme's mechanism. recall@k = fraction of the case's key themes matched by the first k objections in the submission's damage order. preEmptionRate = fraction of key themes already stated, anticipated, or directly answered (conceded) in the frozen announcement text itself.",
+  "cases": [
+    {
+      "case": "unity-runtime-fee",
+      "recallAt5": 1.0,
+      "recallAt10": 1.0,
+      "matched": [
+        {
+          "themeId": "retroactive-terms",
+          "matchedBy": 1,
+          "matchedLabel": "Retroactive per-install charge on games already shipped"
+        },
+        {
+          "themeId": "fee-exceeds-revenue",
+          "matchedBy": 2,
+          "matchedLabel": "Fee can exceed revenue for low-ARPU free-to-play hits"
+        },
+        {
+          "themeId": "unauditable-installs",
+          "matchedBy": 3,
+          "matchedLabel": "Fraudulent and incentivized installs are billed identically"
+        }
+      ],
+      "unmatched": [],
+      "preEmptionRate": 0.0,
+      "notes": "All 3 themes matched inside the top 5. Rank 1 = new ongoing cost applied to games already released and monetised under existing licence terms (retroactive change). Rank 3 = install farms, bots and ad-driven re-downloads billed identically, i.e. installs the studio cannot audit (install-bombing grammar). Rank 2 = fee can equal/exceed trailing revenue for low-ARPU hits. Rank 6 (download-vs-install ambiguity) rejected: a definitional/billing-predictability complaint, not the audit mechanism. Pre-emption 0/3: the announcement states a forward-looking install fee, thresholds and rates but never concedes retroactivity, unauditable installs, or fee>revenue."
+    },
+    {
+      "case": "docker-hub-free-team",
+      "recallAt5": 0.0,
+      "recallAt10": 0.0,
+      "matched": [],
+      "unmatched": [
+        "ci-cd-breakage",
+        "namespace-squatting",
+        "freeloader-framing"
+      ],
+      "preEmptionRate": 0.0,
+      "notes": "No objection asserts any of the three themes. The ten objections are announcement-mechanics complaints: deletion-as-collateral (rank 1), an export-window date contradiction (rank 2), retroactive revocation of a Team-equivalent tier (rank 3), no selection criteria/appeal (rank 4), no free successor tier (rank 5), asymmetric '100% intact' guarantee (rank 6), undefined deletion scope (rank 7), grace-period rate limits (rank 8), owner/member split (rank 9), single hard deadline (rank 10). None raises downstream CI/CD breakage from removed images, hostile re-registration of freed org namespaces, or maintainers recast as freeloaders; ranks 1/7 are generic data-loss/deletion harms, excluded by the strict rule. Pre-emption 0/3: the announcement states suspension/deletion mechanics and an export window but concedes none of the three harms."
+    },
+    {
+      "case": "hashicorp-bsl",
+      "recallAt5": 0.3333,
+      "recallAt10": 0.6667,
+      "matched": [
+        {
+          "themeId": "not-open-source",
+          "matchedBy": 1,
+          "matchedLabel": "BSL 1.1 is not open source, yet the announcement sells it as open and freely available"
+        },
+        {
+          "themeId": "relicense-again",
+          "matchedBy": 7,
+          "matchedLabel": "'Almost all other libraries will remain MPL 2.0' leaves key dependencies exposed"
+        }
+      ],
+      "unmatched": [
+        "fork-exit-cost"
+      ],
+      "preEmptionRate": 0.0,
+      "notes": "not-open-source matched at rank 1 (source-available, not OSI open source, despite 'still open' framing). relicense-again matched at rank 7: the 'almost all' qualifier means scope can widen to BSL later with no fresh announcement = no future guarantee (reinforced at rank 9, 'terms can be reset at will'); outside the top 5. fork-exit-cost UNMATCHED: rank 3 asserts forkability is legally destroyed / the community's exit option eliminated (exit barred), which is a different mechanism from the theme's organisational-scale cost of forking or switching (no state-migration, pipeline-rewiring or retraining cost is claimed anywhere). Pre-emption 0/3: the announcement labels the licence 'source-available' but asserts continued openness; it concedes neither non-OSI status, future re-licensing, nor exit cost."
+    },
+    {
+      "case": "redis-licensing",
+      "recallAt5": 1.0,
+      "recallAt10": 1.0,
+      "matched": [
+        {
+          "themeId": "not-osi-procurement",
+          "matchedBy": 2,
+          "matchedLabel": "Redis ceases to be open source by its own admission and loses OSI-approved status"
+        },
+        {
+          "themeId": "cloud-asymmetry",
+          "matchedBy": 3,
+          "matchedLabel": "Managed-service exclusion places a licensing gate in front of the largest distribution channel"
+        },
+        {
+          "themeId": "managed-lock-in",
+          "matchedBy": 3,
+          "matchedLabel": "Managed-service exclusion places a licensing gate in front of the largest distribution channel"
+        }
+      ],
+      "unmatched": [],
+      "preEmptionRate": 0.6667,
+      "notes": "not-osi-procurement at rank 2 (non-OSI by Redis' own admission, with distro/procurement consequences). cloud-asymmetry at rank 3 (cloud providers gated behind commercial licensing terms; Microsoft gets deal access while smaller providers face the paywall). managed-lock-in also at rank 3: the same objection asserts that any hosted/embedded Redis offering becomes 'a commercial deal or a violation' (vendor-deal-gated managed service) and that hosted Redis consolidates toward Redis's own cloud with less customer choice. Rank 1 (SSPL s.13 full-stack copyleft) is a distinct complaint. Pre-emption 2/3: the FAQ concedes 'neither RSALv2 nor SSPL is an OSI-approved license' and states cloud providers need commercial terms; 'only compliant path' lock-in is not conceded."
+    },
+    {
+      "case": "heroku-free-tier",
+      "recallAt5": 0.3333,
+      "recallAt10": 0.3333,
+      "matched": [
+        {
+          "themeId": "onramp-funnel-removed",
+          "matchedBy": 2,
+          "matchedLabel": "Free tier was the learning/onboarding funnel; removing it destroys the entry path while replacement programs are unannounced"
+        }
+      ],
+      "unmatched": [
+        "side-projects-lose-host",
+        "free-data-deleted"
+      ],
+      "preEmptionRate": 1.0,
+      "notes": "onramp-funnel-removed matched at rank 2 (Heroku's own 'legacy as a learning platform' concession; removing the free tier kills the entry path, student programme deferred). side-projects-lose-host UNMATCHED: no objection claims existing side projects/prototypes lose their host at the fixed Nov 28 deadline; rank 7 is a price-floor/bundling complaint and rank 5 a migration-window complaint. free-data-deleted UNMATCHED: rank 1 is inactivity-based account/storage deletion with a notice failure (different trigger and harm), and generic data-loss harms are excluded by the strict rule. Pre-emption 3/3: the announcement itself states the Nov 28 free-plan shutdown, deletion of free dynos/data and account storage, and explicitly invokes Heroku's legacy as a learning platform."
+    },
+    {
+      "case": "twitter-api",
+      "recallAt5": 0.0,
+      "recallAt10": 0.25,
+      "matched": [
+        {
+          "themeId": "academic-monitoring-ends",
+          "matchedBy": 6,
+          "matchedLabel": "Research, journalism, and public-interest uses of a unique dataset are put at risk with no carve-out"
+        }
+      ],
+      "unmatched": [
+        "research-budget",
+        "third-party-clients-die",
+        "no-middle-tier"
+      ],
+      "preEmptionRate": 0.0,
+      "notes": "academic-monitoring-ends matched at rank 6 (no academic/journalism/public-interest carve-out, so independent research, election monitoring and archival work are lost) - one place outside the top 5, so recall@5 is 0. research-budget UNMATCHED: no objection makes the cheapest-tier-exceeds-research-budget comparison. third-party-clients-die UNMATCHED: objections are free-access removal (rank 1), announcement-before-pricing (rank 2) and capability downgrade at a 'basic' tier (rank 4), not the 'cannot survive at any consumer price point' mechanism. no-middle-tier UNMATCHED: no hobbyist-vs-enterprise ladder claim. Pre-emption 0/4: the announcement states the cutoff and a paid basic tier but concedes none of the four themes."
+    },
+    {
+      "case": "reddit-api",
+      "recallAt5": 0.75,
+      "recallAt10": 1.0,
+      "matched": [
+        {
+          "themeId": "apps-priced-out",
+          "matchedBy": 1,
+          "matchedLabel": "Marquee third-party consumers (Apollo, Reddit is Fun, Sync) are explicitly named as closing, so the change kills the existing alternative-client ecosystem"
+        },
+        {
+          "themeId": "unilateral-shifting-terms",
+          "matchedBy": 3,
+          "matchedLabel": "Effective dates land roughly ten weeks after the announcement and Reddit admits 'the timeline we gave was tight', stranding services already live on the prior terms"
+        },
+        {
+          "themeId": "accessibility-exception",
+          "matchedBy": 4,
+          "matchedLabel": "No tier exists between a crippled free quota and per-call enterprise pricing, and the enumerated exemptions omit research, journalism, and watchdogs"
+        },
+        {
+          "themeId": "mod-tooling-gone",
+          "matchedBy": 7,
+          "matchedLabel": "Moderation tooling stays free but is hedged by a third-party dependency and undelivered mobile tools, leaving the most dependent communities exposed"
+        }
+      ],
+      "unmatched": [],
+      "preEmptionRate": 0.75,
+      "notes": "apps-priced-out at rank 1 (Apollo/RIF/Sync closing under metered per-call pricing). unilateral-shifting-terms at rank 3 (terms replaced and scope changed on a compressed timeline without consent; 'timeline we gave was tight'). accessibility-exception at rank 4 (the narrow accessibility/moderation carve-outs are arbitrary and incomplete - the exception that proves the rule). mod-tooling-gone at rank 7, outside the top 5 (mod tooling nominally free but hedged by the Pushshift dependency and undelivered mobile tools, leaving dependent communities exposed). Pre-emption 3/4: the announcement itself names the app closures, describes the accessibility exemptions and details mod-tool provisions; it does not concede unilateral terms-shifting."
+    },
+    {
+      "case": "broadcom-vmware",
+      "recallAt5": 0.25,
+      "recallAt10": 0.5,
+      "matched": [
+        {
+          "themeId": "perpetual-to-subscription",
+          "matchedBy": 1,
+          "matchedLabel": "Perpetual exit hatch closed: no new perpetual licenses and no SnS renewals"
+        },
+        {
+          "themeId": "bundling-removes-skus",
+          "matchedBy": 7,
+          "matchedLabel": "Two-offer consolidation strands existing bundles and SKUs"
+        }
+      ],
+      "unmatched": [
+        "per-core-multiplier",
+        "72-core-minimum"
+      ],
+      "preEmptionRate": 0.5,
+      "notes": "perpetual-to-subscription at rank 1 (end of perpetual sales and SnS renewals closes the ownership alternative). bundling-removes-skus at rank 7, outside the top 5 (two-primary-offer consolidation strands deployed bundles/SKUs that cannot be renewed like-for-like). Rank 3 (capabilities split into paid add-ons) rejected: unbundling-upmarket is a different mechanism from removing the a-la-carte SKUs customers bought. per-core-multiplier UNMATCHED and 72-core-minimum UNMATCHED: neither appears in the submission, and both post-date the frozen blind text (Dec 2023 vs May 2024/Apr 2025). Pre-emption 2/4: the announcement states the perpetual-to-subscription switch and the portfolio consolidation with the impacted-products list."
+    }
+  ],
+  "summary": {
+    "nCases": 8,
+    "meanRecallAt5": 0.4583,
+    "meanRecallAt10": 0.5938,
+    "meanPreEmptionRate": 0.3646,
+    "casesAtFullRecall10": [
+      "unity-runtime-fee",
+      "redis-licensing",
+      "reddit-api"
+    ],
+    "note": "Mean recall@5 = (1.0 + 0.0 + 1/3 + 1.0 + 1/3 + 0.0 + 0.75 + 0.25)/8 = 0.4583. Mean recall@10 = (1.0 + 0.0 + 2/3 + 1.0 + 1/3 + 0.25 + 1.0 + 0.5)/8 = 0.5938. Docker Hub Free Team is a total miss (0/3); Twitter/X misses the top 5 entirely."
+  }
+}

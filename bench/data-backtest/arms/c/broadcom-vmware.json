@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Perpetual exit hatch closed: no new perpetual licenses and no SnS renewals",
+    "explanation": "Broadcom ends both perpetual license sales and Support & Subscription renewals 'beginning today', so customers can neither buy new perpetual licenses nor keep existing perpetual estates fully supported. Every customer is pushed onto subscription or term licenses, eliminating the ownership alternative and the option to keep running unchanged on owned software.",
+    "damage": "Critical",
+    "grounding": "'Complete the transition ... end of sale of perpetual licenses, Support and Subscription (SnS) renewals ... beginning today' (announcement summary and Subscription Licenses section); 'customers cannot renew their SnS contracts for perpetual licensed products after today' and 'customers will not be able to purchase new perpetual licenses' (FAQ)."
+  },
+  {
+    "label": "Headline 'half price' is scoped to VCF subscription list only; all migration pricing is undisclosed",
+    "explanation": "The 50% reduction applies solely to 'the previous subscription list price' of VMware Cloud Foundation. Prices for the new vSphere Foundation, every optional add-on, and the perpetual-to-subscription 'trade-in' are not published, so the actual recurring and migration cost is unknown and can exceed prior spend despite the headline discount.",
+    "damage": "High",
+    "grounding": "'we've reduced the previous subscription list price by half' (VMware Cloud Foundation bullet); 'The new VMware vSphere Foundation delivers a more simplified enterprise-grade workload platform' with no price given; 'upgrade pricing incentives. (For additional details, see FAQ)' (Subscription Licenses)."
+  },
+  {
+    "label": "Unbundling converts bundled capabilities into paid add-ons, pushing mid-market customers upmarket",
+    "explanation": "Storage, ransomware/disaster recovery and application platform services become optional advanced add-ons, and Application Network and Security are offered only on VCF. A vSphere Foundation customer who needs networking/security or vSAN must pay for add-ons or move to the flagship VCF offer, undermining the claim that smaller customers gain more value.",
+    "damage": "High",
+    "grounding": "'Our storage offering, ransomware and disaster recovery service, and application platform services are available on both offers. And Application Network and Security offerings are available for VMware Cloud Foundation.'; 'For customers seeking an HCI solution, we offer VMware vSAN as an add-on to vSphere Foundation' (FAQ)."
+  },
+  {
+    "label": "Migration terms are opaque and set per customer ('effective dates will vary')",
+    "explanation": "End-of-sale and end-of-availability dates vary by customer, trade-in pricing is described only as 'incentives', and the FAQ repeatedly deflects to 'contact your VMware account or partner representative'. Customers must negotiate individual terms with no published price card while the transition clock is already running, weakening their leverage.",
+    "damage": "High",
+    "grounding": "'beginning today (effective dates will vary)'; 'Broadcom will work with customers to help them \"trade in\" their perpetual products in exchange for the new subscription products, with upgrade pricing incentives'; 'Customers should contact their VMware account or partner representative for upgrade pricing' (FAQ)."
+  },
+  {
+    "label": "Support continuity reduced to a vague contractual minimum",
+    "explanation": "Perpetual owners retain only support 'as defined in contractual commitments'; no update, patch or innovation commitment for perpetual installs is stated, while the announcement repeatedly steers them toward trade-in. Perpetual estates risk becoming unmaintained, second-class installations that are economically pressured to convert.",
+    "damage": "High",
+    "grounding": "'We will continue to provide support as defined in contractual commitments.'; 'Customers may continue using perpetual licenses with active support contracts ... We encourage customers to review their inventory of perpetual licenses, including Support Services renewal and expiration dates' (Subscription Licenses)."
+  },
+  {
+    "label": "'Bring-your-own-subscription' portability is confined to VMware-validated endpoints on VCF",
+    "explanation": "The one pro-customer concession applies only to 'VMware validated hybrid cloud endpoints running VMware Cloud Foundation'. Workloads on non-validated endpoints, other clouds, or non-VCF deployments are excluded, so the option does not deliver general multi-cloud license freedom and preserves Broadcom's control over where subscriptions run.",
+    "damage": "Medium-High",
+    "grounding": "'Additionally, we are introducing a bring-your-own-subscription license option, providing license portability to VMware validated hybrid cloud endpoints running VMware Cloud Foundation.' (summary and FAQ, identical wording)."
+  },
+  {
+    "label": "Two-offer consolidation strands existing bundles and SKUs",
+    "explanation": "The VCF division shrinks to 'two primary offers' (plus vSphere Standard/Essentials Plus for limited needs) while the impacted list spans vCloud Suite, NSX, HCX, Site Recovery Manager, vSAN and six Aria SKUs. Deployed configurations built on those bundles cannot be renewed like-for-like and must be redesigned, raising switching cost under time pressure.",
+    "damage": "Medium-High",
+    "grounding": "'Going forward, the division will feature two primary offers'; 'Additionally, we offer VMware vSphere Standard and VMware vSphere Essentials Plus for deployments with more limited requirements.'; impacted products list: VMware Cloud Foundation, vSphere, vSAN, NSX, HCX, Site Recovery Manager, vCloud Suite, Aria Suite, Aria Universal, Aria Automation, Aria Operations, Aria Operations for Logs, Aria Operations for Networks (FAQ)."
+  },
+  {
+    "label": "Partner and prepaid-channel economics disrupted by end of HPP/SPP credit sales",
+    "explanation": "Broadcom ends sale of hybrid/subscription purchase program credits, a core vehicle for partners and committed-spend customers. Unredeemed balances are 'honored' only through redemption on Broadcom's new offerings at Broadcom's discretion, forcing partners to rebuild go-to-market motion around unannounced terms.",
+    "damage": "Medium",
+    "grounding": "'end of sale of ... hybrid purchase program/subscription purchase program (HPP/SPP) credits beginning today' (summary and FAQ); 'We are honoring existing agreements and will work with our customers to help with the redemption of credits on our new offerings.' (FAQ)"
+  },
+  {
+    "label": "No forward protection against further pricing or licensing changes",
+    "explanation": "With the perpetual fallback eliminated and every concession framed as discretionary ('will work with customers', 'incentives'), nothing binds Broadcom against future price increases or further repackaging. Customers exchange a durable ownership right for revocable, at-will commercial terms.",
+    "damage": "Medium-High",
+    "grounding": "'Broadcom will work with customers to help them \"trade in\" their perpetual products in exchange for the new subscription products, with upgrade pricing incentives'; 'We are honoring existing agreements and will work with our customers to help with the redemption of credits'; 'This shift is the natural next step in our multi-year strategy' (FAQ)."
+  },
+  {
+    "label": "Immediate capex-to-opex budget shock mid-planning-cycle",
+    "explanation": "Changes take effect 'beginning today' with customer-specific dates, forcing finance teams to abandon capital purchase and depreciation plans plus refresh cycles that were valid when the announcement landed. Organizations mid-fiscal-year cannot cleanly reconcile perpetual budgets with mandatory subscription commitments.",
+    "damage": "Medium",
+    "grounding": "'beginning today (effective dates will vary)'; 'review their inventory of perpetual licenses, including refresh cycles and renewal dates' (FAQ); 'transition from a perpetual to a subscription model' (introduction)."
+  }
+]

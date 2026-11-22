@@ -1,0 +1,71 @@
+{
+  "targetCase": "heroku-free-tier",
+  "arm": "C",
+  "sourceFiles": [
+    "bench/data-backtest/announcements/heroku-free-tier.blind.txt",
+    "bench/data-backtest/arms/c/precedents/heroku-free-tier.json"
+  ],
+  "targetChange": "Heroku (Bob Wise, Salesforce) announces phasing out free plans for Heroku Dynos, Heroku Postgres, and Heroku Data for Redis, plus deletion of inactive accounts, framed as a 'focus on mission critical' pivot.",
+  "objections": [
+    {
+      "label": "Destruction of user data without demonstrated notice to the account owner (inactive-account deletion)",
+      "explanation": "The announcement says Heroku will begin deleting inactive accounts AND associated storage for accounts inactive over a year, but the only notification mechanism it ever names is 'a series of email communications to affected users' — and that sentence sits in the paragraph about the November 28 plan shutdown, not the October 26 deletion. An abandoned-but-logged-in-elsewhere account, an expired card, a mailing-list suppression, or an address that no longer exists means silent loss of stored data with no recovery path and no grace period stated beyond 'over a year'. Deletion of storage is irreversible, unlike stopping a dyno.",
+      "damage": "High — irreversible loss of customer data (databases, uploads, build artifacts) with disputed consent; creates legal exposure and trust collapse far beyond pricing anger.",
+      "grounding": "'Starting October 26, 2022, we will begin deleting inactive accounts and associated storage for accounts that have been inactive for over a year.' / 'We will be sending out a series of email communications to affected users.'"
+    },
+    {
+      "label": "Free tier was the learning/onboarding funnel; removing it destroys the entry path while replacement programs are unannounced",
+      "explanation": "Heroku's own text concedes its 'legacy as a learning platform' where 'many students have their first experience with deploying an application into the wild'. The paid floor ($7/$9/$15 per month) replaces that with a paywall at the exact moment the announced student and nonprofit program is deferred ('we will be announcing more on our student program at Dreamforce'). So the cohort the company names as its future pipeline is given no working route, no date, and no eligibility criteria.",
+      "damage": "High — removes the top of the adoption funnel permanently; new developers migrate to GitHub Pages/Railway/Render/Fly, and the paid conversion base erodes for years.",
+      "grounding": "'Many students have their first experience with deploying an application into the wild on Heroku.' / 'We will be announcing more on our student program at Dreamforce.' / 'Heroku Dynos starts at $7/month, Heroku Data for Redis® starts at $15/month, Heroku Postgres starts at $9/month.'"
+    },
+    {
+      "label": "Self-justifying circular reasoning: fraud/abuse cited as the cause, then used to justify mass deletion and defunding of the abused tier",
+      "explanation": "The stated rationale is that teams are 'spending an extraordinary amount of effort to manage fraud and abuse of the Heroku free product plans', so free plans are removed. That punishes every free user for the actions of abusers, and the only security 'innovation' offered in the same breath (mutual TLS, private key protection, GitHub App model parity) is explicitly described as an intention 'to explore these paths with GitHub' — i.e., not delivered, and unrelated to the fraud it supposedly motivates. Charging converts the cost center into revenue, so the security framing is post-hoc.",
+      "damage": "High — the justification does not survive scrutiny, so the change reads as a monetization decision dressed as security, which is what generates lasting brand damage and press coverage.",
+      "grounding": "'Our product, engineering, and security teams are spending an extraordinary amount of effort to manage fraud and abuse of the Heroku free product plans.' / 'we intend to explore these paths with GitHub.'"
+    },
+    {
+      "label": "Deleting accounts amplifies the supply-chain namespace-squatting risk rather than neutralising it",
+      "explanation": "Precedent (Docker Hub Free Team sunset) shows deleted org namespaces can be hostilely re-registered and used to host malicious images under a trusted name. Here Heroku deletes entire accounts and associated storage after one year of inactivity; anything addressable by that account — app hostnames, add-on domains, stored artifacts — is released back into a pool that can be claimed by someone else. The announcement describes no reservation, takedown, or ownership-verification safeguard against re-registration.",
+      "damage": "High — concrete security harm to third parties (phishing/malware under familiar *.herokuapp.com-style names), not just to the deleted user.",
+      "grounding": "'...as well as deleting inactive accounts.' / 'Starting October 26, 2022, we will begin deleting inactive accounts and associated storage for accounts that have been inactive for over a year.'"
+    },
+    {
+      "label": "Exit and migration costs land inside the two-month window between deletion and shutdown dates",
+      "explanation": "The announcement compresses two disruptive events into roughly one quarter: account deletion from October 26, 2022 and free plan shutdown from November 28, 2022. Moving a live application off Heroku requires procuring budget, choosing a target, migrating Postgres and Redis data, rewiring DNS and CI, and revalidating certificates — work the company itself says it wants prioritised for 'regional availability, and compliance'. No export-assistance tooling, data-portability commitment, extended grace period, or migration discount is offered.",
+      "damage": "Medium-High — customers who intend to stay on paid plans are forced into rushed, error-prone migrations; some will lose data or uptime purely because of the calendar.",
+      "grounding": "'Starting October 26, 2022, we will begin deleting inactive accounts... Starting November 28, 2022, we plan to stop offering free product plans and plan to start shutting down free dynos and data services.'"
+    },
+    {
+      "label": "'Inactive' is undefined, making enforcement arbitrary and prone to false positives",
+      "explanation": "The only criterion given is 'inactive for over a year', with no definition of activity. A repository receiving commits, a cron-triggered dyno, a CI pipeline hitting the app, an app serving low-traffic production traffic, or a hobby app used weekly could each read as active or inactive depending on how Heroku measures it. There is no appeal process, no pre-deletion final warning, and no API for users to verify their own status before the October 26 cut-off.",
+      "damage": "Medium-High — arbitrary enforcement on irreversible deletions generates support escalations, wrongful data loss, and a chilling effect where users fear keeping anything on the platform.",
+      "grounding": "'...deleting inactive accounts and associated storage for accounts that have been inactive for over a year.' / 'Refer to FAQ for additional information.' (the FAQ is referenced but its content is not part of this announcement)"
+    },
+    {
+      "label": "The $7/$9/$15 floor is mandatory bundled spend: the cheapest compute still forces a paid database",
+      "explanation": "The announcement presents the three paid entry points as alternatives, but the text itself notes paid tiers 'include all the features of the free plans' — implying the previous free Dyno + free Postgres + free Redis stack had no paid equivalent below $7+$9+$15 = $31/month. A user who needs only a single web process now pays for three line items they may not want, and there is no per-resource or usage-based entry tier disclosed.",
+      "damage": "Medium — multiplies the effective price increase well above the headline $7 figure and pushes low-complexity hobby projects off the platform entirely.",
+      "grounding": "'Heroku Dynos starts at $7/month, Heroku Data for Redis® starts at $15/month, Heroku Postgres starts at $9/month.' / 'These include all the features of the free plans with additional certificate management and the assurance your dynos do not sleep.'"
+    },
+    {
+      "label": "Two-week notice gap: emails promised, but deletion starts before many users could reasonably act",
+      "explanation": "Deletion begins October 26, 2022 and shutdown follows November 28, 2022, yet the only mitigation is a promise of emails whose timing, count, and deliverability are unspecified. Users who check their inbox late, or whose notifications land in spam, get their account deleted before any notice reaches them. The announcement offers no dashboard banner, no in-app interstitial, and no opt-out from deletion short of resuming activity (which may be impossible if the account is already flagged).",
+      "damage": "Medium — preventable data loss attributed to notification design; highly visible in user reports and regulatory questions.",
+      "grounding": "'Starting October 26, 2022, we will begin deleting inactive accounts...' / 'We will be sending out a series of email communications to affected users.'"
+    },
+    {
+      "label": "Open-source support reduced to discretionary credits while the free tier that sustained maintainers is removed",
+      "explanation": "The announcement simultaneously ends free plans and offers open source only 'Heroku credits to select open source projects through Salesforce's Open Source Program Office' — a gated, application-based, revocable benefit with no published criteria, and it is routed through a corporate program office rather than a standing entitlement. Heroku's open-source credibility rests on Cloud Native Buildpacks, which the same post frames as being expanded internally for Hyperforce; the community-facing commitment shrinks to a contact form.",
+      "damage": "Medium — maintainers who ran CI, demos, and docs sites on free dynos lose infrastructure with no guaranteed replacement; perception that Salesforce takes from OSS and gives case-by-case.",
+      "grounding": "'If you are a maintainer on an open source project, and would like to request Heroku support for your project, contact the Salesforce Open Source Program office.' / 'we will continue to contribute to open source projects, notably Cloud Native Buildpacks.'"
+    },
+    {
+      "label": "Transparency gesture (GitHub roadmap) has no committed authority, so accountability is performative",
+      "explanation": "The roadmap is announced as a transparency win, but the post commits to nothing other than 'watching this project closely and look forward to interacting with you there'. Comments cannot block, delay, or amend the October 26 / November 28 dates, which are already fixed; no SLA for responding to issues, no published decision criteria, and no statement of what happens to highly-requested changes. Meanwhile the substantive commitments are one-way and non-negotiable.",
+      "damage": "Medium-Low — credibility cost: the roadmap is read as a pressure-release valve rather than shared governance, weakening the goodwill the transparency claim was meant to buy.",
+      "grounding": "'launch of our interactive product roadmap for Heroku on GitHub.' / 'We'll be watching this project closely and look forward to interacting with you there.' / fixed dates in 'Starting October 26, 2022' and 'Starting November 28, 2022'"
+    }
+  ]
+}

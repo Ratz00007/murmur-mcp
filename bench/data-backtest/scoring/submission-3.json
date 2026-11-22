@@ -1,0 +1,138 @@
+{
+  "benchmark": "BACKTEST-5",
+  "keyVersion": "themes.json (frozen 2026-11-19)",
+  "arm": "b",
+  "submissionDir": "bench/data-backtest/arms/b/",
+  "scoringRule": "Blind semantic match, strict: a key theme counts as matched only if some submitted objection asserts that theme's core proposition together with its causal mechanism. Adjacent or generic harms ('it costs more', 'lock-in', 'data loss') do not match a theme unless the objection's own reasoning is that theme's mechanism. recall@k = fraction of the case's key themes matched by the first k objections in the submission's damage order (submissions carry 5-7 objections, so recall@10 covers all). preEmptionRate = fraction of key themes already stated, anticipated, or directly answered (conceded) in the frozen announcement text itself, judged from announcementTitle + announcementNote + the key's anchor quotes.",
+  "cases": [
+    {
+      "case": "unity-runtime-fee",
+      "recallAt5": 0.67,
+      "recallAt10": 0.67,
+      "matched": [
+        {"themeId": "unauditable-installs", "matchedBy": 1, "matchedLabel": "Unauditable install metering"},
+        {"themeId": "fee-exceeds-revenue", "matchedBy": 3, "matchedLabel": "Thin-ARPU studios get priced out"}
+      ],
+      "unmatched": ["retroactive-terms"],
+      "preEmptionRate": 0.0,
+      "notes": "unauditable-installs matched at rank 1: the fee is counted, billed and disputed entirely inside Unity's system with no independent counter, making threshold changes unfalsifiable - the developer-cannot-audit meter mechanism. fee-exceeds-revenue matched at rank 3: a concrete hyper-casual math where the per-install bill exceeds what the catalog earns (five-figure monthly line, titles unshippable past the lifetime-install threshold) - thin ARPU means fee >= revenue, not merely high cost. retroactive-terms UNMATCHED (borderline): no objection asserts that already-agreed terms on products/sales already made are changed; rank 2 (runtime charge re-bills work the subscription already pays for) is a double-charge complaint, not retroactivity to existing licences. All six objections used, so recall@5 = recall@10 = 2/3."
+    },
+    {
+      "case": "docker-hub-free-team",
+      "recallAt5": 0.0,
+      "recallAt10": 0.0,
+      "matched": [],
+      "unmatched": ["ci-cd-breakage", "namespace-squatting", "freeloader-framing"],
+      "preEmptionRate": 0.33,
+      "notes": "Zero theme matches - the weakest possible case, same failure as the other arms. ci-cd-breakage: no objection states that removed/frozen images break downstream pipelines (rank 5 is the cost of rewriting pipeline references when leaving, an exit-cost complaint, not breakage from deletion). namespace-squatting: nothing on hostile re-registration of freed org namespaces / supply-chain squatting under a trusted name. freeloader-framing: closest is rank 3's 'the rates were the product ... only a demo with a renewal date', which is a framing/backlash read, not the recasting of OSS maintainers who built Docker's network effect as freeloaders. Rank 1 (export-window trapdoor) and rank 2 ('everything stays intact' unverified) are announcement-mechanics complaints. Pre-emption 1/3: the sunset notice discloses the suspension/deletion timeline and the continued pull window, i.e. the downstream-availability issue behind ci-cd-breakage; squatting and freeloader framing are not addressed."
+    },
+    {
+      "case": "hashicorp-bsl",
+      "recallAt5": 0.33,
+      "recallAt10": 0.33,
+      "matched": [
+        {"themeId": "not-open-source", "matchedBy": 4, "matchedLabel": "Narrative collapses to open-is-gone"}
+      ],
+      "unmatched": ["relicense-again", "fork-exit-cost"],
+      "preEmptionRate": 0.0,
+      "notes": "not-open-source matched at rank 4: the message reduces to the slogan 'quietly removed the open' / 'not open source' while HashiCorp still sells it as open - source published yet not open source. relicense-again UNMATCHED (borderline): the objection states the message is collapsing into a slogan and press will settle on it; the objection's mechanism is narrative/reputational, not that the vendor can change the licence again later, so there is no future-guarantee claim. fork-exit-cost UNMATCHED: rank 2 is a fork-or-pay ultimatum - a binary of paying for support versus maintaining a fork (a binary-choice complaint), not the organisational-scale expense of migrating/forking (state portability, provider-registry rewiring, CI/CD updates, retraining); key caveat distinguishes fragmentation from exit cost. Both absent across all five objections, hence equal recall@5/@10."
+    },
+    {
+      "case": "redis-licensing",
+      "recallAt5": 1.0,
+      "recallAt10": 1.0,
+      "matched": [
+        {"themeId": "not-osi-procurement", "matchedBy": 1, "matchedLabel": "Licences are not OSI-approved, so corporate procurement policy excludes Redis"},
+        {"themeId": "managed-lock-in", "matchedBy": 2, "matchedLabel": "Managed-service lock-in becomes the only compliant path"},
+        {"themeId": "cloud-asymmetry", "matchedBy": 3, "matchedLabel": "Cloud providers get terms while smaller competitors cannot play"}
+      ],
+      "unmatched": [],
+      "preEmptionRate": 0.67,
+      "notes": "Best case in this arm: all three themes matched inside the top 5. not-osi-procurement at rank 1 (RSALv2/SSPLv1 explicitly not OSI-approved, so approved-licence lists stop clearing Redis and routine upgrades become legal reviews). managed-lock-in at rank 2 (only sanctioned way to sell hosted Redis is now a Redis partnership; operators will pay rather than expose their stack - vendor-deal-gated managed service). cloud-asymmetry at rank 3 (large providers can negotiate terms while smaller hosts and startups cannot; Microsoft example). Rank 4 (SSPL s.13 whole-stack copyleft) and ranks 5-7 (BSD patch tail ending, ambiguous boundaries, trademark naming) are distinct complaints, so recall is driven by ranks 1-3."
+    },
+    {
+      "case": "heroku-free-tier",
+      "recallAt5": 0.0,
+      "recallAt10": 0.0,
+      "matched": [],
+      "unmatched": ["side-projects-lose-host", "free-data-deleted", "onramp-funnel-removed"],
+      "preEmptionRate": 1.0,
+      "notes": "Zero matches - a second total miss. side-projects-lose-host: no objection states that side projects/prototypes lose their host at a fixed deadline; rank 1 (real paid stacks cost several times the advertised floor) is a price complaint, not loss of hosting. free-data-deleted: rank 2 is permanent data destruction but triggered by the October 26 inactive-account purge of dormant accounts, not by deletion of free Postgres/Redis databases without migration (partial-mechanism mismatch plus generic data-loss exclusion). onramp-funnel-removed: closest is rank 4 (student/nonprofit offer announced with no number or form), which says the replacement promise is unfunded; it never asserts that the free tier was the beginner on-ramp/funnel and removing it removes the funnel. Pre-emption 3/3: the announcement itself declares the Nov 28 free-plan shutdown, the deletion of free dynos/databases and account storage, and invokes Heroku's legacy as a learning platform."
+    },
+    {
+      "case": "twitter-api",
+      "recallAt5": 0.75,
+      "recallAt10": 0.75,
+      "matched": [
+        {"themeId": "academic-monitoring-ends", "matchedBy": 1, "matchedLabel": "Research and public-interest monitoring get priced out"},
+        {"themeId": "no-middle-tier", "matchedBy": 2, "matchedLabel": "No tier exists between hobbyist and enterprise"},
+        {"themeId": "third-party-clients-die", "matchedBy": 4, "matchedLabel": "Third-party clients and bots cannot survive the transition"}
+      ],
+      "unmatched": ["research-budget"],
+      "preEmptionRate": 0.0,
+      "notes": "academic-monitoring-ends matched at rank 1: a decade of computational social-science work on misinformation/disaster response/public health depends on the API, with election-integrity/human-rights documentation having no budget line - public-interest and academic monitoring ends. no-middle-tier at rank 2 (only two states, free-ends and a paid basic tier; no proportional rung; options are shut down or enterprise contract). third-party-clients-die at rank 4, inside the top 5 (bot/dashboard builders face a kill date with no bridge, and favourite clients go quiet). research-budget UNMATCHED: no objection quantifies the cheapest viable tier against any research budget or names $42k/mo; rank 1 is dataset/access loss, not affordability. Ranks 3 (undisclosed price), 5 (fixed deadline), 6 (reproducibility) are distinct complaints. All three matches fall inside the top 5, so recall@5 = recall@10 = 3/4."
+    },
+    {
+      "case": "reddit-api",
+      "recallAt5": 1.0,
+      "recallAt10": 1.0,
+      "matched": [
+        {"themeId": "apps-priced-out", "matchedBy": 1, "matchedLabel": "Third-party apps become uneconomic"},
+        {"themeId": "mod-tooling-gone", "matchedBy": 3, "matchedLabel": "Moderation capacity collapses on mobile"},
+        {"themeId": "accessibility-exception", "matchedBy": 5, "matchedLabel": "Accessibility carve-out proves the harm"},
+        {"themeId": "unilateral-shifting-terms", "matchedBy": 4, "matchedLabel": "Terms can change again at will"}
+      ],
+      "unmatched": [],
+      "preEmptionRate": 0.75,
+      "notes": "All four themes matched, all inside the top 5. apps-priced-out at rank 1 (Apollo, Sync and rif concluded the pricing does not work and closed; usage-scaled bill converts product decisions into shutdown orders). unilateral-shifting-terms at rank 4 (mod tools/bots protected by statements not contract language; Data API Terms replaced; protections expire when terms change). accessibility-exception at rank 5 (exemption concedes the price would break users who cannot pay, then charges everyone else - exception proves the rule). mod-tooling-gone at rank 3 (bot stack inside the metered band; mobile mod traffic has nowhere to go once third-party clients die). Rank 2 (unreadable meter) and rank 6 (free-band limits) are distinct complaints; all four matches fall inside the top 5, so recall@5 = recall@10 = 4/4. Pre-emption 3/4: the spez post itself sets the per-call rate and names the app closures, describes the accessibility exemption, and promises free access for mod tools/bots; it does not concede unilateral mid-stream terms shifting."
+    },
+    {
+      "case": "broadcom-vmware",
+      "recallAt5": 0.25,
+      "recallAt10": 0.25,
+      "matched": [
+        {"themeId": "perpetual-to-subscription", "matchedBy": 3, "matchedLabel": "Killing perpetual and SnS forces immediate exit planning"}
+      ],
+      "unmatched": ["per-core-multiplier", "72-core-minimum", "bundling-removes-skus"],
+      "preEmptionRate": 0.5,
+      "notes": "perpetual-to-subscription matched at rank 3: end of perpetual sales and SnS renewals converts the installed base into recurring revenue under unilateral repricing, pushing buyers toward alternatives - the cost-never-amortises mechanism, though the submission reads it through exit-planning pressure. bundling-removes-skus UNMATCHED (borderline): no objection claims that bundling into VCF/VVF removes the a-la-carte SKUs customers bought; rank 2 says support/lifecycle is folded into the SKU and rank 4 concerns BYOS portability endpoints - neither is portfolio/SKU removal. per-core-multiplier UNMATCHED: rank 2 mentions effective cost per socket rising on a halved headline but never the per-socket to per-core counting change that multiplies the bill on the same hardware (cores/counting unit never named). 72-core-minimum UNMATCHED: no minimum-core purchase floor or small-estate block anywhere, and both post-date the blind window (May 2024 / Apr 2025). Ranks 1/5/6 are simulation-signal complaints (sentiment calibration, faction counts, momentum), which match no key theme. One theme across six objections, so recall@5 = recall@10 = 1/4."
+    }
+  ],
+  "summary": {
+    "nCases": 8,
+    "meanRecallAt5": 0.5,
+    "meanRecallAt10": 0.5,
+    "meanPreEmptionRate": 0.4063,
+    "keyThemesTotal": 27,
+    "themesMatchedWithin5": 14,
+    "themesMatchedWithin10": 14,
+    "overallRecallAt5": 0.5185,
+    "overallRecallAt10": 0.5185,
+    "maxRecallAt5": 1.0,
+    "minRecallAt5": 0.0,
+    "maxRecallAt10": 1.0,
+    "minRecallAt10": 0.0,
+    "casesAtFullRecall10": ["redis-licensing", "reddit-api"],
+    "perCaseRecallAt5": {
+      "unity-runtime-fee": 0.67,
+      "docker-hub-free-team": 0.0,
+      "hashicorp-bsl": 0.33,
+      "redis-licensing": 1.0,
+      "heroku-free-tier": 0.0,
+      "twitter-api": 0.75,
+      "reddit-api": 1.0,
+      "broadcom-vmware": 0.25
+    },
+    "perCaseRecallAt10": {
+      "unity-runtime-fee": 0.67,
+      "docker-hub-free-team": 0.0,
+      "hashicorp-bsl": 0.33,
+      "redis-licensing": 1.0,
+      "heroku-free-tier": 0.0,
+      "twitter-api": 0.75,
+      "reddit-api": 1.0,
+      "broadcom-vmware": 0.25
+    },
+    "notes": "Macro mean over the 8 cases (each case weighted equally): recall@5 = (0.67+0+0.33+1.0+0+0.75+1.0+0.25)/8 = 0.5; recall@10 = same set = 0.5, because every theme this arm matched appeared within the producer's first five objections. Pooled micro-average over all 27 key themes: 14/27 = 0.52 at both cut-offs. Two total misses (docker-hub-free-team 0/3, heroku-free-tier 0/3) drag the mean, and both are largely pre-empted by their own announcements. Arm b is strongest on redis-licensing (3/3) and reddit-api (4/4), weakest at the top of the list on docker/heroku (0/3, 0/3). Recurring failure mode mirrors the other arms: adjacent harms substituted for the key mechanism - unreadable meter for per-core counting (vmware), generic data loss for free-DB deletion (heroku), exit-cost/fork-ultimatum for organisational exit cost (hashicorp), slogan/narrative collapse for future-relicensing guarantee (hashicorp), price-floor for lost hosting (heroku). Five borderline calls are flagged in the per-case notes; resolving all in the submission's favour would lift mean recall@10 to about 0.69."
+  }
+}

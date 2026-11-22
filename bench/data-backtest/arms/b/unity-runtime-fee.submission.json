@@ -1,0 +1,36 @@
+{
+  "case": "unity-runtime-fee",
+  "arm": "b",
+  "objections": [
+    {
+      "label": "Unauditable install metering",
+      "explanation": "The fee is counted, billed, and disputed entirely inside Unity's own system, with no named independent counter. Two of the most engaged voices converged on exactly this asymmetry: one calls it a tax on distribution where you pay per unit of attention you generate, and the other notes that disputes route through vendor support. If the meter is both privately owned and privately read, every future threshold change becomes unfalsifiable and trust becomes the real price.",
+      "damage": "high"
+    },
+    {
+      "label": "Double-charging for the runtime",
+      "explanation": "The strongest substantive attack is not that the fee is large but that it re-bills work the subscription already pays for: updating, securing, and porting the runtime. Critics frame it as a revenue share in a trenchcoat, and the loudest reply in the sim made the double-counting charge directly. A perpetual charge layered on unchanged seat prices reads to creators as paying twice for the same thing, which is harder to defend than a straightforward price increase.",
+      "damage": "high"
+    },
+    {
+      "label": "Thin-ARPU studios get priced out",
+      "explanation": "The concrete math from a Bengaluru hyper-casual shop turns a mid-sized monthly install base into a permanent five-figure monthly line at the entry rate, survivable only under the emerging-market tier. A second voice adds that at thin ARPU this does not squeeze margin but makes catalog titles unshippable past the lifetime-install threshold. A discount on a meter that never stops is still a meter that never stops.",
+      "damage": "high"
+    },
+    {
+      "label": "Load-bearing definitions stay ambiguous",
+      "explanation": "The skeptics did not shout; they asked for the worksheet, and their questions are still unanswered in the sim: whether the revenue window is trailing twelve months or calendar year, whether a reinstall, device restore, or store-driven re-download counts as an install, and which countries the emerging-market rate actually covers. Every one of those gaps is a place where the fee can silently grow. Ambiguity here converts a pricing dispute into a good-faith dispute, which is far more corrosive.",
+      "damage": "medium"
+    },
+    {
+      "label": "Two prices invite grey-market arbitrage",
+      "explanation": "Charging different rates for the same runtime based on where an install lands is a map-based toll booth, and the sim flagged it as something that will be gamed hard through grey-market storefronts. A related complaint is that the second table exists because the base rate was judged unpayable in those regions rather than because the product differs there. If enforcement is weak, the tier becomes a discount anyone can route around, and the projected fee base erodes.",
+      "damage": "medium"
+    },
+    {
+      "label": "Rate-card complexity hides the base rate",
+      "explanation": "The four-tier volume table drew a specific accusation: you only need a rate card that wide when the opening ask was absurd. Defenders correctly answer that Pro falls to two cents at volume, which is how larger studios actually get priced. But the structure makes the headline rate look negotiable and the fine print load-bearing, so the public argument happens about the wrong number and the base-rate criticism never gets a direct answer.",
+      "damage": "medium"
+    }
+  ]
+}

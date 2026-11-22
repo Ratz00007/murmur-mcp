@@ -1,0 +1,66 @@
+{
+  "targetCase": "twitter-api",
+  "instruction": "Extract the 10 strongest objections to the TARGET change, most damaging first, grounded in the announcement text; precedents are a checklist only.",
+  "objections": [
+    {
+      "label": "Free access eliminated across both API versions at once, with no grandfathering",
+      "explanation": "The announcement terminates free access to v2 and v1.1 simultaneously effective February 9. Every free-tier integration, bot, script, and app loses its access path in one stroke, including long-lived v1.1 applications that never migrated to v2. Nothing in the text preserves any free path, phases the cutoff, or grandfathers existing users.",
+      "damage": "Immediate, total loss of working access for the entire free-tier population; no transition window turns a pricing change into broken apps and abandoned projects.",
+      "grounding": "\"Starting February 9, we will no longer support free access to the Twitter API, both v2 and v1.1.\""
+    },
+    {
+      "label": "Decision imposed before any pricing or terms exist, leaving builders with zero information and zero leverage",
+      "explanation": "The cutoff is announced while the only replacement is \"a paid basic tier\" and all commercial detail is deferred to \"next week.\" Developers cannot tell whether the new tier is affordable, metered, or functionally adequate, yet they must decide to stay or leave by February 9.",
+      "damage": "Unquantifiable migration risk: teams cannot budget, cannot model usage costs, and face a take-it-or-leave-it deadline with an undisclosed price.",
+      "grounding": "\"A paid basic tier will be available instead\" and \"We'll be back with more details on what you can expect next week.\""
+    },
+    {
+      "label": "Hard date with no grace period, migration path, or continuity for existing free users",
+      "explanation": "The text commits to a specific date but describes no interim allowance, no wind-down, no data export, and no notification mechanism. \"No longer support\" reads as a cliff edge rather than a managed sunset process, and nothing confirms free access behaves normally until that date.",
+      "damage": "Services can go dark without warning and users get no runway to test or port, converting a licensing change into an unplanned outage.",
+      "grounding": "\"Starting February 9, we will no longer support free access to the Twitter API, both v2 and v1.1.\""
+    },
+    {
+      "label": "Only a \"basic\" paid tier is promised, signaling a capability downgrade relative to prior free access",
+      "explanation": "The sole named replacement is described as a basic tier, with no statement guaranteeing the rate limits, endpoints, or volumes developers currently depend on. Pairing the word \"basic\" with a promise of continued \"comprehensive access\" implies the free capability set shrinks behind the paywall.",
+      "damage": "Even paying users may receive less than they had free; capacity planning becomes impossible and high-volume use cases may be unservable at any published price.",
+      "grounding": "\"A paid basic tier will be available instead\" juxtaposed with \"committed to enabling fast & comprehensive access\""
+    },
+    {
+      "label": "Unilateral revocation of the free-access bargain on which apps, researchers, and tools were built",
+      "explanation": "Free access existed for years and third parties built products on the strength of it; the announcement changes those terms by decree with no consultation, compensation, or opt-out. This repeats the retroactive-term-change pattern seen in earlier platform pricing reversals.",
+      "damage": "Stranded investment and destroyed trust: developer businesses and volunteer-maintained tooling become unviable overnight with no recourse.",
+      "grounding": "\"we will no longer support free access\" arriving after \"Over the years, hundreds of millions of people have sent over a trillion Tweets\" — an ecosystem cultivated under the free access now withdrawn"
+    },
+    {
+      "label": "Research, journalism, and public-interest uses of a unique dataset are put at risk with no carve-out",
+      "explanation": "The text itself calls Twitter data among the world's most powerful datasets, yet names only a paid basic tier and no academic, non-commercial, journalistic, or research exception. Public-good uses that never monetized become unaffordable.",
+      "damage": "Loss of independent research, election monitoring, crisis response, and archival work; a public dataset is converted into a revenue line.",
+      "grounding": "\"Twitter data are among the world's most powerful data sets.\" while the only announced remedy is \"a paid basic tier\""
+    },
+    {
+      "label": "Moderation, accessibility, safety, and nonprofit tooling are swept into the same cutoff",
+      "explanation": "The announcement enumerates no exemption categories. Bots and applications serving accessibility, community moderation, or public-safety needs are treated identically to commercial consumers, even though such tools typically run at low volume with no budget.",
+      "damage": "Community-safety and accessibility infrastructure loses service precisely where no commercial alternative exists.",
+      "grounding": "the announcement offers no exceptions or discounted paths, only \"a paid basic tier\" for everyone"
+    },
+    {
+      "label": "Commitment language contradicts the action, voiding the reassurance of continued access",
+      "explanation": "The same post claims a commitment to \"fast & comprehensive access so you can continue to build with us\" while terminating free access entirely and deferring every detail. Readers cannot reconcile the reassurance with the policy, so the promise carries no informational weight.",
+      "damage": "Erosion of trust in the platform's roadmap: developers discount future assurances and accelerate exit to alternatives.",
+      "grounding": "\"We're committed to enabling fast & comprehensive access so you can continue to build with us.\" appears immediately after the free-access termination"
+    },
+    {
+      "label": "No protection against further term or price changes once switching costs lock in",
+      "explanation": "The announcement offers no rate lock, no grandfathered terms, and no contractual guarantee beyond one undefined \"basic tier.\" Precedent shows that vendors who reprice once can reprice again after customers are locked in.",
+      "damage": "Migrating developers trade a visible risk for an unbounded one; the true lifetime cost of staying is unknowable.",
+      "grounding": "the only concrete commitments in the text are the removal date and that \"a paid basic tier will be available instead\" — no safeguard is stated"
+    },
+    {
+      "label": "Scope and effective behavior are left undefined, creating unquantifiable operational risk",
+      "explanation": "The text does not define what \"no longer support\" means mechanically: whether endpoints return errors, whether existing apps are throttled, whether authentication still functions, or how v1.1 and v2 differ in the cutoff. Engineering teams cannot test against a specification that has not been provided.",
+      "damage": "Remediation cannot be planned; surprises at the cutoff become production failures, lost data, and missed deadlines.",
+      "grounding": "the announcement specifies only the date, the two versions, and a \"basic tier\"; all mechanics are deferred — \"We'll be back with more details\""
+    }
+  ]
+}

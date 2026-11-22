@@ -1,0 +1,36 @@
+{
+  "case": "reddit-api",
+  "arm": "b",
+  "objections": [
+    {
+      "label": "Third-party apps become uneconomic",
+      "explanation": "At the announced per-call rate, a popular client is not paying a small fee, it is handing over more money than it makes. The clearest evidence is that Apollo, Sync and Reddit is Fun concluded the pricing does not work and chose to close instead. A bill that scales with usage the developer does not control converts a product decision into a shutdown order. Po_3 states the arithmetic bluntly and po_8 names the mechanism; po_5 shows the casual users who leave with them.",
+      "damage": "high"
+    },
+    {
+      "label": "Developers cannot audit the meter",
+      "explanation": "The price is billed on a counter Reddit holds and developers cannot inspect, so no app can forecast its own costs or prove it was charged correctly. Po_7 says the analytics are a black box while the bill is real; po_16 asks whose counter you trust; po_18 adds that a business cannot run on a meter it cannot read. Even a willing payer is being asked to accept the vendor's word as the invoice.",
+      "damage": "high"
+    },
+    {
+      "label": "Moderation capacity collapses on mobile",
+      "explanation": "Moderation is where the change bites first: po_1 describes a large community whose bot stack now sits inside the metered band, and po_11 explains that mobile mod traffic has nowhere to go once third-party clients die. Po_2 records the same worry that queues will fill faster than first-party tools arrive. Communities cannot absorb that gap voluntarily, so the likely outcome is subs going private rather than moderating for free under a worse tool.",
+      "damage": "high"
+    },
+    {
+      "label": "Terms can change again at will",
+      "explanation": "The announcement protects mod tools and bots with statements rather than contract language, and it replaces the Data API Terms in the same breath. Po_10 argues a promise in a blog post is policy, not a guarantee; po_22 warns the same machinery can narrow the bot exemption later; po_15 notes the exemption never says which tools or volumes. Developers are being asked to invest against protections that expire the day the terms change.",
+      "damage": "high"
+    },
+    {
+      "label": "Accessibility carve-out proves the harm",
+      "explanation": "The accessibility exemption is the announcement conceding that the price would break users who cannot pay, then charging everyone else anyway. Po_17 calls the carve-out the tell; po_23 observes that three negotiated exemptions means three groups had to fight for access; po_14 shows what an unofficial contact-us arrangement is worth in practice. A waiver for the vulnerable is evidence the pricing is not survivable as written.",
+      "damage": "medium"
+    },
+    {
+      "label": "Free-tier limits throttle small tools",
+      "explanation": "The free band looks generous until you notice the unauthenticated limit is a wall for small utilities that never adopted OAuth. Po_4 makes that point directly, and po_6 shows a volunteer moderation bot crossing the limit quickly and becoming metered. Small tools are squeezed from both sides: too big for the free tier, too small for the enterprise one.",
+      "damage": "medium"
+    }
+  ]
+}

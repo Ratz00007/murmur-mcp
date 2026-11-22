@@ -1,0 +1,54 @@
+{
+  "objections": [
+    {
+      "label": "Academic and open-science research loses data",
+      "explanation": "Researchers studying elections, public health, and misinformation lose the primary dataset their funded work depends on, and the announcement never confirms whether academic access survives.",
+      "damage": "high"
+    },
+    {
+      "label": "Crisis and emergency alerting tools break",
+      "explanation": "Earthquake detection, disaster response, and public-safety bots that parse tweets in real time stop functioning the moment free access ends.",
+      "damage": "high"
+    },
+    {
+      "label": "Shipped products fail with days of notice",
+      "explanation": "Teams with live features built on the API get roughly a week between the announcement and the February 9 cutoff, with no migration guide or grandfathering.",
+      "damage": "high"
+    },
+    {
+      "label": "Unpublished pricing blocks all planning",
+      "explanation": "Because tier costs, rate limits, and quotas are deferred to a follow-up, no developer can estimate whether the change is affordable or even viable.",
+      "damage": "high"
+    },
+    {
+      "label": "Moderation and anti-abuse tooling starves",
+      "explanation": "Anti-harassment, spam, and disinformation monitors that rely on API feeds lose effectiveness exactly when the platform claims to want safer ecosystems.",
+      "damage": "high"
+    },
+    {
+      "label": "Hobbyist bots and creative projects vanish",
+      "explanation": "Low-volume art bots, personal analytics, and community tools that never monetized are priced out and abandoned, eroding the creative ecosystem that made the platform culturally relevant.",
+      "damage": "medium"
+    },
+    {
+      "label": "Legacy v1.1 systems get no migration path",
+      "explanation": "Products still running on v1.1 are cut off simultaneously with v2 with no stated transition period, forcing expensive rewrites or shutdowns.",
+      "damage": "medium"
+    },
+    {
+      "label": "Paid basic tier may still lack key capabilities",
+      "explanation": "Even paying teams may find the basic tier omits write access, higher volumes, or historical search that their product requires, pushing them toward unaffordable enterprise plans.",
+      "damage": "medium"
+    },
+    {
+      "label": "Lock-in lets Twitter raise costs later",
+      "explanation": "Once developers rebuild on paid tiers, Twitter holds unilateral power to raise prices or tighten terms with no competitive alternative to escape to.",
+      "damage": "medium"
+    },
+    {
+      "label": "Developer trust in the platform collapses",
+      "explanation": "Abruptly revoking a long-promised free tier signals that platform rules can change overnight, deterring future investment in any Twitter-adjacent product.",
+      "damage": "low"
+    }
+  ]
+}

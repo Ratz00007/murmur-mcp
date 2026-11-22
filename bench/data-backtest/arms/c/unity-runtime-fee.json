@@ -1,0 +1,64 @@
+{
+  "objections": [
+    {
+      "label": "Retroactive per-install charge on games already shipped",
+      "explanation": "Games released and monetised under Unity's existing licence terms will, from January 1, 2024, incur a brand-new ongoing cost simply because they succeeded.",
+      "damage": "high",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Fee can exceed revenue for low-ARPU free-to-play hits",
+      "explanation": "A Personal-plan game earning the $200,000 threshold with a million installs owes $200,000 at the flat $0.20 rate, i.e. 100% of its trailing revenue.",
+      "damage": "high",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Fraudulent and incentivized installs are billed identically",
+      "explanation": "Because the fee triggers on every download, install farms, bots and ad-driven re-downloads inflate a studio's bill without producing real paying players.",
+      "damage": "high",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Trailing-12-month revenue and lifetime installs lock eligibility in",
+      "explanation": "Once both thresholds are crossed the fee applies to every future install forever, even if the game's revenue later collapses or it stops selling.",
+      "damage": "high",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Personal and Plus pay the highest rate while Pro gets discounts",
+      "explanation": "The $0.20 flat Personal/Plus rate applies at every volume tier, whereas Pro and Enterprise fall to $0.075 and below after 100,000 installs, penalising the smallest qualifying studios.",
+      "damage": "high",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Download versus new install ambiguity makes bills unpredictable",
+      "explanation": "The announcement charges 'each time a game is downloaded' yet bills 'once per new install', leaving reinstalls, updates, multiple devices and platform re-downloads undefined.",
+      "damage": "medium",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Fee discounts require adopting Unity services, deepening lock-in",
+      "explanation": "Credits against the Runtime Fee are offered only for adopting Unity Gaming Services or LevelPlay, so the cheapest path is to hand Unity more of the stack.",
+      "damage": "medium",
+      "grounding": "precedent:redis-licensing"
+    },
+    {
+      "label": "Unity Plus retired with only a one-year bridge to Pro",
+      "explanation": "New subscribers lose the cheapest paid tier immediately, and existing Plus users get a single year at the old price before facing Pro-level costs.",
+      "damage": "medium",
+      "grounding": "announcement"
+    },
+    {
+      "label": "Unilateral change with no opt-out or long-term rate guarantee",
+      "explanation": "Thresholds, rates and eligibility are set by Unity alone and billed monthly, so creators cannot negotiate, cap, or reliably forecast the obligation.",
+      "damage": "medium",
+      "grounding": "precedent:hashicorp-bsl"
+    },
+    {
+      "label": "Fee reaches installs on storefronts where Unity adds no value",
+      "explanation": "Every download on Steam, console stores or third-party Android stores triggers the fee even though Unity is not the distributor, so creators pay a toll on someone else's platform.",
+      "damage": "medium",
+      "grounding": "announcement"
+    }
+  ]
+}

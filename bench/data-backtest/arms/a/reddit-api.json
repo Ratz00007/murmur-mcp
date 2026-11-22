@@ -1,0 +1,54 @@
+{
+  "objections": [
+    {
+      "label": "Pricing kills third-party apps",
+      "explanation": "$0.24 per 1K calls would charge popular apps like Apollo tens or hundreds of thousands of dollars a month, forcing the shutdowns already announced and removing the better mobile experience many users prefer.",
+      "damage": "high"
+    },
+    {
+      "label": "Free tier limits are still unusable",
+      "explanation": "Even the so-called free tier caps OAuth clients at 100 queries per minute and non-OAuth at 10, which is far below what a functioning client with real concurrent users needs, so 'free' access is effectively a demo.",
+      "damage": "high"
+    },
+    {
+      "label": "Moderation ecosystem gets gutted",
+      "explanation": "Although mod tools are promised free access, bots and mobile mod tooling must apply for exceptions, leaving communities that moderate almost entirely through third-party apps unable to function after July 1.",
+      "damage": "high"
+    },
+    {
+      "label": "Explicit-content cutoff harms communities",
+      "explanation": "Blocking mature content from the Data API on July 5 cuts off independent archives, age-gated viewing tools, and adult-content discovery without touching the site itself, penalizing legal communities and the tools built around them.",
+      "damage": "high"
+    },
+    {
+      "label": "Exemptions prove pricing is arbitrary",
+      "explanation": "Carving out accessibility apps, mod tools, and ad-hoc bots shows the rates are negotiable rather than cost-based, inviting every developer to demand special treatment and making the stated price look like a negotiating opening position.",
+      "damage": "high"
+    },
+    {
+      "label": "Archived data and research become inaccessible",
+      "explanation": "Restoring Pushshift only for verified moderators loses public academic and journalistic access to historical Reddit data that was never intended to be a paid service.",
+      "damage": "high"
+    },
+    {
+      "label": "Retroactive terms with almost no notice",
+      "explanation": "New Data API Terms take effect June 19 and pricing on July 1 while developers are told timelines were tight, giving existing products weeks rather than months to re-architect or renegotiate.",
+      "damage": "high"
+    },
+    {
+      "label": "Closed Developer Platform replaces open access",
+      "explanation": "Positioning a closed-beta platform as the 'spiritual successor' to the API and Custom CSS signals the open, permissionless developer ecosystem is being walled into an approved program Reddit controls.",
+      "damage": "medium"
+    },
+    {
+      "label": "Concessions come with no durable guarantees",
+      "explanation": "Free access for mods, bots, and accessibility apps is described as current policy rather than contractual protection, so it can be narrowed or withdrawn later without recourse.",
+      "damage": "medium"
+    },
+    {
+      "label": "PR stance invites sustained backlash",
+      "explanation": "Framing the change as self-sustainability while apps close and old.reddit.com is quietly reassured to remain reads as defensive spin, likely prolonging subreddit blackouts and community distrust rather than resolving them.",
+      "damage": "medium"
+    }
+  ]
+}

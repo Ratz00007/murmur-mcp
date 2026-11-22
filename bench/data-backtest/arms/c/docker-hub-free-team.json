@@ -1,0 +1,68 @@
+{
+  "targetCase": "docker-hub-free-team",
+  "arm": "c",
+  "change": "Docker is sunsetting Free Team organizations",
+  "source": "bench/data-backtest/announcements/docker-hub-free-team.blind.txt",
+  "objections": [
+    {
+      "label": "Organization data is deleted 30 days after suspension unless you pay — preservation is held hostage to payment",
+      "explanation": "The notice says that if you do not upgrade, Docker retains organization data for 30 days, after which it is \"subject to deletion\", and that access can be restored during that window only by upgrading to a paid subscription. Your own organization data therefore becomes collateral: its continued existence is conditional on paying, not on any retained entitlement, and \"subject to deletion\" is discretionary language rather than a defined retention guarantee.",
+      "damage": "critical",
+      "grounding": "L7-L9: \"access to paid features — including private repositories — will be suspended on April 14, 2023 (11:59 pm UTC)\"; \"If you don't upgrade to a paid subscription, Docker will retain your organization data for 30 days, after which it will be subject to deletion... At any point during the 30-day period, you can restore access to your organization account if you upgrade to a paid subscription.\""
+    },
+    {
+      "label": "The only documented export path closes one day before access is suspended (April 13 vs April 14)",
+      "explanation": "The body suspends private-repository access on April 14, 2023 at 11:59 pm UTC, but the FAQ says you may pull images from private repositories \"at any point before April 13, 2023\". A reader who plans against the stated suspension date therefore loses a full day, and the 30-day post-suspension grace is never extended to the export route. Beyond the operational trap, an internal date contradiction in the same notice signals the migration instructions were not reconciled, undermining confidence in the rest of the guidance.",
+      "damage": "critical",
+      "grounding": "L7 vs L15: \"access to paid features — including private repositories — will be suspended on April 14, 2023 (11:59 pm UTC)\" versus \"At any point before April 13, 2023, you may pull images from your private repositories on the Docker registry and push those images to another registry of your choosing.\""
+    },
+    {
+      "label": "Retroactive termination of a legacy tier that was represented as Team-equivalent",
+      "explanation": "Free Team is described as a tier that \"included many of the same features, rates, and functionality as a paid Docker Team subscription\". Customers organized ownership, collaboration and private repositories around that representation; sunsetting it revokes capabilities previously granted under agreed terms rather than merely repricing a future renewal, which is the core retroactive-change objection.",
+      "damage": "high",
+      "grounding": "L3: \"This tier included many of the same features, rates, and functionality as a paid Docker Team subscription.\"; L7: paid features, including private repositories, are suspended for non-upgraders."
+    },
+    {
+      "label": "\"Potentially being one of them\" — no stated selection criteria, no verification or appeal channel",
+      "explanation": "Recipients are told their account was identified \"as potentially\" a legacy Free Team member, language that concedes possible false positives, yet the announcement provides no way to confirm the classification, contest it, or escalate before a hard suspension and deletion clock begins running.",
+      "damage": "high",
+      "grounding": "L5: \"After reviewing the list of accounts that are members of legacy Free Team organizations, we've identified yours as potentially being one of them.\" No criterion, appeal, or contact is given anywhere in the notice."
+    },
+    {
+      "label": "No free or grandfathered team tier remains — every path forward is a paid seat product",
+      "explanation": "The FAQ points exclusively to three paid tiers (Pro, Team, Business) with per-seat purchase, and offers no free-team replacement, no loyalty or transition pricing for legacy Free Team owners, and no accommodation for teams that only needed shared private repositories. The historical free-team on-ramp is removed with no successor.",
+      "damage": "high",
+      "grounding": "L19 (\"three paid subscription tiers, starting with the Docker Pro plan\"), L23-L32 (tier descriptions and step-by-step paid upgrade), L3 (the free tier is a legacy tier that \"no longer exists\")."
+    },
+    {
+      "label": "\"100% intact\" is promised only after payment — the data-preservation guarantee is one-sided",
+      "explanation": "The FAQ promises that after upgrading, account, configurations, images and repositories remain \"100% intact under the same name and settings\", while the main notice states un-upgraded data survives only 30 days and is then deletable. Preservation is therefore asymmetric: pay and everything is safe, refuse and it can be destroyed — there is no unconditional retention commitment independent of purchase.",
+      "damage": "high",
+      "grounding": "L34-L36: \"Once you upgrade to a Docker paid subscription, your account and all associated configurations, images, and repositories remain 100% intact under the same name and settings.\" Contrast L9: 30-day retention then \"subject to deletion\"."
+    },
+    {
+      "label": "Deletion scope is undefined — \"organization data\" and \"subject to deletion\" leave private repos, configuration, roles and history unaccounted for",
+      "explanation": "The notice never enumerates what \"your organization data\" comprises: private repository contents and tags, build/webhook configuration, member roles and invitations, org-level settings, or audit information. Combined with conditional phrasing (\"subject to deletion\"), a customer cannot determine what will actually be destroyed, cannot build a complete backup checklist, and cannot certify total loss.",
+      "damage": "high",
+      "grounding": "L9: \"Docker will retain your organization data for 30 days, after which it will be subject to deletion.\" The term \"organization data\" is used nowhere else and is never defined."
+    },
+    {
+      "label": "Unspecified rate limits during the grace period can throttle the access needed to migrate or verify",
+      "explanation": "After suspension the notice maintains access to images in public repositories \"though rate limitations will apply\", and never states whether the pre-April-13 private-repository pulls are exempt from rate caps. Because the only sanctioned export method is registry pull/push, an uncontrolled rate limit is an unquantified risk sitting directly on the critical path of the one migration route offered.",
+      "damage": "medium",
+      "grounding": "L9: \"you will maintain access to any images in your public repositories, though rate limitations will apply\"; L15 offers pull-and-push as the sole export mechanism, with no rate-limit carve-out stated."
+    },
+    {
+      "label": "Owner/member split: only the owner is told to act, but recipients are identified as members",
+      "explanation": "The notice addresses people who own a legacy Free Team organization and instructs them to upgrade \"your organization\", yet the audience is defined as \"accounts that are members of legacy Free Team organizations\". Members whose access, roles and repositories vanish because an owner does not pay receive no direct obligation, no individual remedy, and no explanation of how membership survives suspension.",
+      "damage": "medium",
+      "grounding": "L5 (\"members of legacy Free Team organizations\"), L7 (\"If you own a legacy Free Team organization... Upgrade your subscription... to continue accessing your organization\"), L9 (access restoration framed around the organization account)."
+    },
+    {
+      "label": "A single hard deadline with no staged migration, no exemptions, and no stated notice date",
+      "explanation": "Access ends at one 11:59 pm UTC instant and deletion follows 30 days later, with no phased rollout, no academic, non-commercial or open-source exception, and no publication date printed in the notice itself. Teams cannot calibrate effort, seek forbearance, or establish when the clock started — the same one-shot-deadline pattern that drew objections in comparable platform changes.",
+      "damage": "medium",
+      "grounding": "L7 (fixed suspension instant), L9 (fixed 30-day retention), L19-L32 (paid tiers only; no exemption path or staged transition appears anywhere in the notice)."
+    }
+  ]
+}

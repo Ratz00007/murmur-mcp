@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Marquee third-party consumers (Apollo, Reddit is Fun, Sync) are explicitly named as closing, so the change kills the existing alternative-client ecosystem",
+    "explanation": "The announcement itself concedes that apps with large installed bases and no viable economics under metered per-call billing will shut down before pricing even takes effect. This is not hypothetical churn: it removes mature clients that many users prefer over first-party apps, eliminates the competitive pressure those clients exert on Reddit's own UX, and leaves subscribers of those apps with no equivalent feature set. The 'we will continue talking' offer does not undo closures already forced.",
+    "damage": "critical",
+    "grounding": "\"Some apps such as Apollo, Reddit is Fun, and Sync have decided this pricing doesn't work for their businesses and will close before pricing goes into effect.\""
+  },
+  {
+    "label": "$0.24 per 1K calls is metered with no cap, discount schedule, or cost ceiling, so a low-ARPU app can owe more than it earns",
+    "explanation": "Billing per API call converts a fixed infrastructure expectation into variable cost proportional to engagement. For free/ad-supported clients with heavy per-user request counts, the per-call bill scales with usage while revenue does not; the announcement's mitigation ('less than $1.00 per user / month for a typical Reddit third-party app') is Reddit's own unverifiable characterization, not a contracted unit-economics guarantee, and the text states no volume tiers, hard caps, or grandfathering for apps whose costs exceed revenue.",
+    "damage": "critical",
+    "grounding": "\"Effective July 1, 2023, the rate for apps that require higher usage limits is $0.24 per 1K API calls (less than $1.00 per user / month for a typical Reddit third-party app).\""
+  },
+  {
+    "label": "Effective dates land roughly ten weeks after the announcement and Reddit admits 'the timeline we gave was tight', stranding services already live on the prior terms",
+    "explanation": "Announced 4/18; ToS replaced June 19; rate limits and pricing July 1; mature-content limits July 5. An operating client cannot re-architect auth, caching, monetization, or migrate users in that window, and no transition period, legacy rate class, or migration assistance is offered. Services launched under earlier terms are disrupted without consent, which reads as a unilateral modification of arrangements developers already built against.",
+    "damage": "high",
+    "grounding": "\"On 4/18, we shared that we would update access to the API\"; \"Effective June 19, 2023, our updated Data API Terms, together with our Developer Terms, replaced the existing Data API terms\"; \"We acknowledge that the timeline we gave was tight.\""
+  },
+  {
+    "label": "No tier exists between a crippled free quota and per-call enterprise pricing, and the enumerated exemptions omit research, journalism, and watchdogs",
+    "explanation": "The text carves out moderators, mod tools, accessibility apps, and free mod bots, but offers nothing for academic research, archiving, or press monitoring; the only route above the free limit is the commercial $0.24/1K rate. Public-interest extraction that is not accessibility- or moderation-adjacent has no affordable, defined path, which is precisely the gap that precedent shows kills long-running research pipelines.",
+    "damage": "high",
+    "grounding": "\"non-commercial, accessibility-focused apps and tools will continue to have free access. We're working with apps like RedReader and Dystopia and a few others\"; \"$0.24 per 1K API calls\"; exemptions listed under \"Mod Tools\", \"Mod Bots\", and \"Accessibility\" with no research provision."
+  },
+  {
+    "label": "The free tier's 10 queries/minute non-OAuth ceiling (100 with OAuth) is a tokenistic on-ramp that makes hobbyist and educational builds non-functional",
+    "explanation": "'Over 90% of apps fall into this category and can continue to access the Data API for free' frames free access as generous, but a ten-request-per-minute budget cannot sustain an interactive reader or teaching project that serves even a handful of concurrent users. The statement is about eligibility, not usability; the free tier preserves the appearance of openness while removing the capacity that made the API a genuine learning and experimentation surface.",
+    "damage": "high",
+    "grounding": "\"100 queries per minute per OAuth client id if you are using OAuth authentication and 10 queries per minute if you are not using OAuth authentication. Today, over 90% of apps fall into this category and can continue to access the Data API for free.\""
+  },
+  {
+    "label": "The July 5 mature-content restriction severs third-party access to legal adult communities with no published criteria or appeal",
+    "explanation": "Limiting 'mature content' discovery through the Data API cuts NSFW communities off from third-party clients, archives, and discovery tooling while the same content remains allowed on the site itself (per the P.S.), producing an incoherent policy: legal on-platform, unreachable off-platform. The text gives no definition of what qualifies, no notice process for affected communities, and no carve-out beyond mod bots/extensions, so communities cannot know or contest their classification.",
+    "damage": "medium-high",
+    "grounding": "\"Effective July 5, 2023, we will limit access to mature content via our Data API as part of an ongoing effort to provide guardrails to how explicit content and communities on Reddit are discovered and viewed.\"; P.S.: \"explicit content is still allowed on Reddit as long as it abides by our content policy.\""
+  },
+  {
+    "label": "Moderation tooling stays free but is hedged by a third-party dependency and undelivered mobile tools, leaving the most dependent communities exposed",
+    "explanation": "Free access is confirmed for RES/ContextMod/Toolbox, yet moderator archives depend on Reddit 'working together with Pushshift to restore access for verified moderators' — a third-party arrangement rather than a direct, guaranteed right — and better mobile moderation is described only as 'coming'. The 3% figure for third-party mod actions understates concentration: the communities that moderate almost exclusively through these apps face a capability gap with no shipped replacement.",
+    "damage": "medium-high",
+    "grounding": "\"We're working together with Pushshift to restore access for verified moderators.\"; \"Better mobile moderation ... They are coming.\"; \"About 3% of mod actions come from third-party apps, and we've reached out to communities who moderate almost exclusively using these apps.\""
+  },
+  {
+    "label": "Replacement of the Data API terms on June 19 plus new Developer Terms re-platforms the rules under Reddit's unilateral control with no future guarantee",
+    "explanation": "Swapping the governing terms while simultaneously changing price and scope establishes that both the economics and the contract can be revised again by the same mechanism. There is no freeze, most-favored-pricing clause, or multi-year commitment; every concession described (free mod access, accessibility access, 'continue talking') is framed as current intent rather than a durable entitlement.",
+    "damage": "medium",
+    "grounding": "\"Effective June 19, 2023, our updated Data API Terms, together with our Developer Terms, replaced the existing Data API terms.\"; concessions phrased as present-tense intentions (\"will continue to have free access\", \"we will continue talking\")."
+  },
+  {
+    "label": "Bots above the free limits get only discretionary, case-by-case access ('contact us'), a revocable favor rather than a stated entitlement",
+    "explanation": "Community infrastructure bots are encouraged to keep existing but must ask for access above free limits, with no published criteria, service levels, or appeal path. Bots can be throttled, priced out, or terminated at Reddit's discretion, so volunteer-maintained community tooling has no planning certainty and no recourse if a request is denied or later revoked.",
+    "damage": "medium",
+    "grounding": "\"If you're creating free bots that help moderators and users (e.g. haikubot, setlistbot, etc), please continue to do so. You can contact us here if you have a bot that requires access to the Data API above the free limits.\""
+  },
+  {
+    "label": "The closed-beta Developer Platform as 'spiritual successor to both the API and Custom CSS' signals a curated replacement where Reddit, not developers, decides what gets built",
+    "explanation": "Positioning a closed-beta platform as the successor to an open API and to Custom CSS implies community customization and third-party functionality will be gated by Reddit's approval and roadmap. Meanwhile the P.S. reassurance that 'old.reddit.com isn't going anywhere' protects only the legacy website surface, not API access and not Custom CSS, so the assurance does not cover the capabilities actually being consolidated.",
+    "damage": "medium",
+    "grounding": "\"Developer Platform is a new platform ... We are currently in a closed beta with hundreds of developers ... it is the spiritual successor to both the API and Custom CSS.\"; P.S.: \"old.reddit.com isn't going anywhere\"."
+  }
+]

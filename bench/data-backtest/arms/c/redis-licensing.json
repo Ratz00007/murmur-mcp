@@ -1,0 +1,62 @@
+[
+  {
+    "label": "SSPLv1 Section 13 makes hosting Redis an obligation to open-source your entire service stack",
+    "explanation": "If you make SSPLv1-licensed Redis available to third parties as a service (modified or not), you must publicly release the source of the whole service: management software, user interfaces, APIs, automation, monitoring, backup, storage and hosting software. That is copyleft far beyond AGPL, it reaches unmodified software, and the clause has never been interpreted by a court, so providers cannot determine the boundary in advance.",
+    "damage": "Existential legal and compliance risk for any cloud or SaaS builder; large engineering disclosure obligations or forced exit; untested wording means even well-intentioned providers can inadvertently violate.",
+    "grounding": "FAQ 9: \"requires that those making SSPL-licensed software available to third-parties ... must release the source code for the entirety of the service, including without limitation all 'management software, user interfaces, application program interfaces, automation software, monitoring software, backup software, storage software and hosting software'\"; FAQ Q1: \"neither RSALv2 nor SSPL is an OSI-approved license\"."
+  },
+  {
+    "label": "Redis ceases to be open source by its own admission and loses OSI-approved status",
+    "explanation": "Both licenses are non-OSI and Redis states plainly that the change means it is \"no longer open source under the OSI definition\"; the free edition is renamed \"Community Edition\" to drop the term. Linux distributions, corporate OSS policies, and procurement rules requiring OSI-approved licenses must now classify Redis as non-free source-available software.",
+    "damage": "Exclusion from major distro repositories and corporate whitelists, compliance bans in regulated environments, and destruction of the 15-year open-source legitimacy that drove Redis adoption and contribution.",
+    "grounding": "\"Starting with Redis 7.4, Redis will be dual-licensed under ... RSALv2 and ... SSPLv1. Consequently, Redis will no longer be distributed under the three-clause Berkeley Software Distribution (BSD)\"; \"we openly acknowledge that this change means Redis is no longer open source under the OSI definition\"; \"Starting with Redis v7.4, we will refer to the open, freely available versions as Redis Community Edition.\""
+  },
+  {
+    "label": "Managed-service exclusion places a licensing gate in front of the largest distribution channel",
+    "explanation": "Cloud service providers, which Redis identifies as the bulk of its commercial channel and the parties commoditizing its investment, lose the right to use the source free of charge and must sign licensing terms to deliver Redis 7.4. Any hosted or embedded Redis offering to third parties becomes either a commercial deal or a violation; the Microsoft endorsement shows large incumbents receive deal access while smaller providers face the paywall.",
+    "damage": "Consolidation of hosted Redis toward Redis's own cloud and a few large partners, higher prices and less choice for customers, and a chilling effect on startups and PaaS products built on Redis as a component.",
+    "grounding": "\"cloud service providers hosting Redis offerings will no longer be permitted to use the source code of Redis free of charge ... will be able to deliver Redis 7.4 only after agreeing to licensing terms with Redis\"; \"Organizations providing competitive offerings to Redis will no longer be permitted to use new versions of the source code of Redis free of charge under either of the dual licenses.\""
+  },
+  {
+    "label": "'Competitive offering' is vaguely defined and enforced at Redis's discretion",
+    "explanation": "A competitive offering is one \"derived from the Redis' code-base and significantly overlaps the capabilities of a Redis commercial product,\" with no quantitative threshold, judged by Redis itself. Exemptions and partnerships are granted case-by-case via a licensing email address, so a database exposing Redis-compatible APIs or a multi-database PaaS cannot know in advance whether it is infringing.",
+    "damage": "Legal uncertainty chills product roadmaps and investment in anything adjacent to Redis; vendors must negotiate permission instead of relying on clear rights, creating arbitrary-enforcement and favoritism risk.",
+    "grounding": "FAQ 7 defines a competitive offering with the \"significantly overlaps\" formula; FAQ 6 directs affected organizations to commercial licensing; FAQ 16 offers only outreach to redis_licensing@redis.com and discretionary \"potential exemptions and/or partnership arrangements.\""
+  },
+  {
+    "label": "Trademark restrictions forcibly rebrand existing products built around the Redis name",
+    "explanation": "After the change, products may no longer use \"Redis\" or \"for Redis\" in their names; the name is allowed only in descriptions or in phrases like \"Redis-compatible\" or \"based on legacy-Redis.\" Every product, domain, documentation page and marketplace listing built on the old naming must be changed.",
+    "damage": "Direct rebranding cost and loss of established brand equity, plus reduced ability to signal compatibility — a particularly sharp constraint on replacement and fork projects trying to attract migrating users.",
+    "grounding": "FAQ 22: \"You can no longer use 'Redis' or 'for Redis' in your product name, but you can use the name 'Redis' in your product descriptions or specify that your product is Redis-compatible or based on legacy-Redis.\""
+  },
+  {
+    "label": "Derivatives cannot be relicensed and license incompatibility blocks normal integration",
+    "explanation": "Modified versions are a derivative work that cannot be redistributed under any other license, and SSPL/RSALv2 code may not be mixed with GPL; Apache-licensed code can only be included under notice-preserving gymnastics, with the caveat that mixed code may not be redistributable in compliance with all licenses. There is no clean path to combine Redis with strong-copyleft or differently licensed stacks.",
+    "damage": "Ecosystem fragmentation and fork pressure (users must migrate to a fork to regain a standard license); integration with existing GPL or permissive toolchains becomes legally fraught, raising counsel costs for normal engineering work.",
+    "grounding": "FAQ 10: \"The SSPL license does not grant you the right to redistribute under another license\"; FAQ 19: \"you do not mix the RSALv2 or SSPLv1 code with strong copyleft licensed code such as GPL ... you may not be able to re-distribute it in a way that complies with all the licenses.\""
+  },
+  {
+    "label": "No structural guarantee against future relicensing, and contribution rights are controlled by Redis",
+    "explanation": "The same company that says it desired to maintain the BSD license has already moved once; nothing in the new structure prevents another change, and future contributions require accepting Redis's contributor license agreement. Today's permissive grant is therefore revocable at the vendor's discretion rather than protected by governance or a permanent license.",
+    "damage": "Long-horizon planning risk for every downstream user and contributor; the vendor retains unilateral control over terms and over the IP contributed by the community, replicating the no-future-guarantee pattern seen in prior source-available switches.",
+    "grounding": "\"Despite efforts to support a community-led governance model, and our desire to maintain the BSD license\"; \"acceptance of the contributor license agreement (CLA) by the contributor is necessary in order for us to consider the contribution.\""
+  },
+  {
+    "label": "The security-patch lifeline for pre-change BSD releases expires at Redis Community Edition 9.0",
+    "explanation": "Critical security backports to old BSD-licensed versions continue only until Redis Community Edition 9.0 is released; after that date any patches are provided under the new dual license. Production users who stayed on old releases specifically to remain under BSD terms are eventually forced onto the new license or left running unpatched software.",
+    "damage": "Security policy becomes a license-conversion mechanism; stranded LTS users absorb unplanned migration cost and risk, and the effective support lifetime of the last free versions is bounded by a business decision.",
+    "grounding": "FAQ 12: \"Redis will continue to backport critical security patches ... until Redis Community Edition 9.0 is released ... Any patches after that date will be provided under the new dual license\"; FAQ 11 limits continued BSD use to \"as long as you abide by its terms.\""
+  },
+  {
+    "label": "Redis Stack end-of-life forces module adopters onto the new license to keep the same capabilities",
+    "explanation": "Search, JSON, vector, probabilistic and time-series capabilities move into Redis 8 by default and Redis Stack is end-of-lifed as a separate build. Users who adopted those modules must migrate to Redis 8 — now dual-licensed — to continue receiving them; there is no old-license path for the combined capability set. Redis frames the move as ending \"module gymnastics,\" confirming packaging and licensing simplification is the motive.",
+    "damage": "Removes user choice of license for core-plus-modules workloads, imposes forced migrations with CI and retraining costs, and establishes a bundling precedent that lets the vendor re-price previously separable components.",
+    "grounding": "\"starting with Redis 8 we plan to include in our offerings, by default, new data types and processing engines which previously were licensed under the RSALv2 or SSPLv1 as part of Redis Stack\" and \"we are also announcing the end of life for Redis Stack once Redis 8 is available\"; \"We had to do all of these module gymnastics to advance things which honestly should be in the core of Redis itself.\""
+  },
+  {
+    "label": "Two divergent licenses plus a privileged partner tier create a two-class ecosystem while the announcement claims nothing changes",
+    "explanation": "Users must choose between RSALv2 (which restricts commercialization and hosting) and SSPLv1 (service-wide copyleft) with materially different obligations and no OSI blessing, while the Partner Program receives \"exclusive access to forthcoming releases, updates, and features.\" Meanwhile the announcement asserts that \"in practice, nothing changes\" for the developer community — which is false for hosting, redistribution, naming, and anyone needing a single clear license.",
+    "damage": "Compliance confusion and counsel cost across the ecosystem, commercial lock-in for partners seeking roadmap access, and trust erosion from framing that understates a redistribution-affecting change.",
+    "grounding": "\"This dual-license approach allows users to choose between a permissive but less well-known license, RSALv2, or a more commonly used but copyleft license, such as SSPLv1\"; partners \"will receive exclusive access to forthcoming Redis technologies, features, and releases\"; \"In practice, nothing changes for the Redis developer community.\""
+  }
+]

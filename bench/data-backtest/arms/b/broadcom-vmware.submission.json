@@ -1,0 +1,36 @@
+{
+  "case": "broadcom-vmware",
+  "arm": "b",
+  "objections": [
+    {
+      "label": "Sentiment signal is miscalibrated and far too thin",
+      "explanation": "The measured positivity is partly a scoring artifact: po_1 (\"...start your exit plan today\") is scored +0.32, po_9 (\"...every renewal becomes a new negotiation\") is +0.32, po_14 advocacy is +0.32, while hostile information demands po_5 and po_12 score 0.0. On a base of 22 posts from 8 personas and only 5 engagement events, the Broadcom readings (+0.11, +0.16) carry almost no statistical weight, and a corrected attribution could leave the baseline flat-to-negative.",
+      "damage": "high"
+    },
+    {
+      "label": "Halved list price hides unpublished total-cost terms",
+      "explanation": "Every price-sensitive ask went unanswered: po_5 wants the actual VCF and vSphere Foundation list-price table with old numbers beside new, po_10 demands to know what unredeemed HPP/SPP credits are actually worth, and po_13 asks for the perpetual trade-in exchange rate. Folding enhanced support and lifecycle management into the SKU while ending perpetual SnS means the effective cost per socket can rise even as the headline halves, and no buyer can compute TCO from what was published.",
+      "damage": "high"
+    },
+    {
+      "label": "Killing perpetual and SnS forces immediate exit planning",
+      "explanation": "po_1 instructs affected customers to \"budget for subscription or start your exit plan today,\" po_9 frames the move as a repricing of every install base where each renewal becomes a new negotiation, and po_22 counsels getting the upgrade-pricing incentive in writing before deciding anything. The installed base is being converted into recurring revenue under unilateral repricing power, which is precisely the condition that pushes pragmatic buyers toward alternatives.",
+      "damage": "high"
+    },
+    {
+      "label": "BYOS \"portability\" is gated by Broadcom-approved endpoints",
+      "explanation": "po_12 reads the fine print: portability applies only to \"VMware validated hybrid cloud endpoints,\" so Broadcom decides where a subscription may be used. po_19 shows the same list doubles as a channel margin map that determines where partners can resell and where deals go direct. The portability message therefore advertises customer freedom while the vendor retains control of both the eligible destinations and the route to market.",
+      "damage": "medium"
+    },
+    {
+      "label": "Opposition out-posts support and undecideds lean negative",
+      "explanation": "The opponents faction holds 2 personas, 10 posts, and average stance -0.6, led by @danawhipipe (-0.7, 6 posts) and u/okettering (-0.51, 4 posts), against a single supporter with 4 posts; the 5 undecided personas average -0.16. Volume and conviction are concentrated on the critical side, and polarization already sits at 31/100, so the room is not predisposed to accept the pivot on the announcement's own terms.",
+      "damage": "medium"
+    },
+    {
+      "label": "Momentum rests on one persona; projection turns negative",
+      "explanation": "The \"accelerating\" momentum (second-half engagement 6 vs first-half -1) is carried by @priyargh's four posts and 7 engagement events, while Broadcom's own sentiment projection slopes -0.06 and reaches -0.08 by round 5, with round-4/5 p10 sensitivity at -0.1/-0.19. Strip the loudest advocate and the trend line points down immediately after the announcement window.",
+      "damage": "medium"
+    }
+  ]
+}

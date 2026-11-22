@@ -1,0 +1,62 @@
+[
+  {
+    "label": "BSL 1.1 is not open source, yet the announcement sells it as open and freely available",
+    "explanation": "The post frames the switch as preserving HashiCorp's open-source mission, but it simultaneously concedes that BSL 1.1 is a source-available license that permits commercial use only under specific conditions. A license that withholds full commercial freedom is not open source under the OSI definition, so organizations with open-source procurement or redistribution policies can no longer treat these products as OSS despite the reassurance.",
+    "damage": "Critical - voids the stated rationale and makes every 'still open' claim unreliable; breaks OSS-compliant procurement and downstream redistribution.",
+    "grounding": "\"BSL 1.1 is a source-available license that allows copying, modification, redistribution, non-commercial use, and commercial use under specific conditions.\"; \"changing its source code license from Mozilla Public License v2.0 (MPL 2.0) to the Business Source License (BSL, also known as BUSL) v1.1 on all future releases\"; \"to continue providing open, freely available products\""
+  },
+  {
+    "label": "Security patches and bug fixes are deliberately withheld from competitors",
+    "explanation": "The announcement states that vendors offering competitive services will no longer be able to incorporate future releases, bug fixes, or security patches. Routine maintenance is thereby converted into a competitive sanction: a competitor's deployed derivative is frozen out of fixes, so its users absorb real security and stability risk purely because of their supplier's relationship with HashiCorp.",
+    "damage": "Critical - turns routine security maintenance into a weapon; endangers downstream production systems that can no longer receive fixes.",
+    "grounding": "\"Vendors who provide competitive services built on our community products will no longer be able to incorporate future releases, bug fixes, or security patches contributed to our products.\""
+  },
+  {
+    "label": "Forkability is destroyed, eliminating the community's exit option",
+    "explanation": "Under MPL 2.0 the community could always fork and carry the code forward independently. BSL 1.1 forbids commercial competition and bars incorporation of future releases, so any fork is legally unable to offer a competing product or stay current. The ecosystem's last-resort check on the sponsor disappears, leaving governance and commercialization permanently in HashiCorp's hands.",
+    "damage": "Critical - removes the community's ability to self-help; permanently concentrates control in the sponsor.",
+    "grounding": "\"commercial use under specific conditions\"; \"Vendors who provide competitive services built on our community products will no longer be able to incorporate future releases, bug fixes, or security patches\"; \"the license enables the commercial sponsor to have more control around commercialization\""
+  },
+  {
+    "label": "'Competitive offering' is undefined and judged solely by HashiCorp",
+    "explanation": "The entire commercial restriction rests on the phrase 'providing a competitive offering to HashiCorp', which is never defined. HashiCorp alone decides what competes with it, so any commercial use can be characterised as competitive after the fact. That unilateral discretion makes compliance unverifiable and chills legitimate use.",
+    "damage": "High - arbitrary enforcement power over users' commercial rights; legal exposure that cannot be assessed in advance.",
+    "grounding": "\"End users can continue to copy, modify, and redistribute the code for all non-commercial and commercial use, except where providing a competitive offering to HashiCorp.\"; \"commercial use under specific conditions\""
+  },
+  {
+    "label": "Cloud-provider and partner carve-outs create a two-tier market",
+    "explanation": "The post promises to continue working closely with cloud service providers to ensure deep support and says partners can continue to build integrations, while competitive offerings are excluded. Large cloud partners are thus positioned to retain full functionality and support while smaller or competing providers are frozen out, entrenching the platform concentration the announcement claims to resist.",
+    "damage": "High - picks market winners, advantages incumbent cloud vendors, and narrows customer choice.",
+    "grounding": "\"Partners can continue to build integrations for our joint customers. We will continue to work closely with the cloud service providers to ensure deep support for our mutual technologies.\"; \"except where providing a competitive offering to HashiCorp\""
+  },
+  {
+    "label": "Outside contributions are recaptured under sponsor-controlled commercialization",
+    "explanation": "The announcement scolds vendors who exploit the community work on OSS projects without providing material contributions back. Yet the change routes outside contributions into a license whose commercial exploitation HashiCorp alone controls, so volunteer and third-party contributors can see their work commercialised under terms they never agreed to.",
+    "damage": "Medium-high - breaks reciprocity norms, discourages contribution, and reframes community participants as extractable resources.",
+    "grounding": "\"there are other vendors who take advantage of pure OSS models, and the community work on OSS projects, for their own commercial goals, without providing material contributions back\"; \"the license enables the commercial sponsor to have more control around commercialization\""
+  },
+  {
+    "label": "'Almost all other libraries will remain MPL 2.0' leaves key dependencies exposed",
+    "explanation": "The assurance that APIs, SDKs, and almost all other libraries will remain MPL 2.0 carries the qualifier 'almost all'. The unspecified remainder, potentially the libraries downstream depends on most, can still move to BSL, so the promised MPL safety net is not comprehensive and scope can widen later without a fresh announcement.",
+    "damage": "Medium - quietly reserves the right to relicense important dependencies, weakening the promised continuity.",
+    "grounding": "\"HashiCorp APIs, SDKs, and almost all other libraries will remain MPL 2.0.\""
+  },
+  {
+    "label": "The claimed broadly permissive usage grants are absent from the announcement",
+    "explanation": "HashiCorp says its implementation of BSL includes additional usage grants that allow broadly permissive use, but the announcement never states those grants, deferring to an FAQ. The real scope of permission is therefore unverifiable from the change notice itself, so 'broadly permissive' functions as marketing rather than a concrete, reviewable grant.",
+    "damage": "Medium - users cannot determine their actual rights from the notice; reliance on unspecified future grants is unsafe.",
+    "grounding": "\"Our implementation of BSL includes additional usage grants that allow for broadly permissive use of our source code.\"; \"we've assembled a set of frequently asked questions to help you better understand the changes\""
+  },
+  {
+    "label": "The change is announced unilaterally, with no community voice",
+    "explanation": "The switch is presented as already decided ('today we are announcing') and the only consultation cited is with OSS licensing experts and other industry stakeholders, notably not the user and contributor community whose trust the post invokes. Imposing a licence change by announcement, without community consent or a migration path, signals that terms can be reset at will.",
+    "damage": "Medium - erodes consent and long-term planning confidence; invites future unilateral resets.",
+    "grounding": "\"That is why today we are announcing that HashiCorp is changing its source code license from Mozilla Public License v2.0 (MPL 2.0) to the Business Source License\"; \"We consulted with OSS licensing experts and other industry stakeholders when developing our license\""
+  },
+  {
+    "label": "Founding principles are shown to be revocable, so trust in any assurance is broken",
+    "explanation": "The post opens by grounding open source in key beliefs (freely available code, ecosystem, transparency) and closes by asserting that its commitment has not changed while doing the opposite. If those principles were binding they would have constrained the move; because they did not, they read as instrumental, and the reversal normalises further restrictions without any commitment mechanism.",
+    "damage": "Medium - durable credibility loss; future assurances from the vendor become discountable.",
+    "grounding": "\"When Mitchell and I founded HashiCorp, we made the decision to make our products open source because of a few key beliefs\"; \"We believe in the importance of transparency for our users.\"; \"Our commitment to our community, partners, and customers has not changed.\""
+  }
+]

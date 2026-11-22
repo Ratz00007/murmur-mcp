@@ -1,0 +1,54 @@
+{
+  "objections": [
+    {
+      "label": "Retroactive change to existing license terms",
+      "explanation": "The fee applies to games already built, sold, and budgeted for, effectively rewriting the economic terms of licenses customers entered into under a royalty-free promise.",
+      "damage": "high"
+    },
+    {
+      "label": "Install-based billing invites cheating and inflation",
+      "explanation": "Because payment is triggered by installs rather than revenue, publishers will be charged for fraudulent installs, bot traffic, giveaway key bundles, and re-installs that generate no income at all.",
+      "damage": "high"
+    },
+    {
+      "label": "Monthly install counting is unreliable and unauditable",
+      "explanation": "Unity's proprietary telemetry cannot be independently verified by developers or auditors, leaving studios billed on an opaque metric they can dispute but never check.",
+      "damage": "high"
+    },
+    {
+      "label": "Lifetime install thresholds lock in perpetual obligation",
+      "explanation": "A game crosses its lifetime install count once and never falls back below it, so even a collapsing game keeps paying per new install forever with no escape hatch or sunset clause.",
+      "damage": "high"
+    },
+    {
+      "label": "Emerging-market discount caps upside in growth regions",
+      "explanation": "The low $0.02/$0.01/$0.005 rates are only available at very high volumes while mid-tier Pro and Enterprise games still pay far more in India and similar markets, punishing exactly the audiences driving future growth.",
+      "damage": "medium"
+    },
+    {
+      "label": "Fee revenue share undercuts Unity's own cut incentive alignment",
+      "explanation": "Unlike a revenue share, this flat per-install charge gives Unity a claim on every download including free-to-play titles with near-zero monetization, turning it into a tax on user acquisition rather than a partner in success.",
+      "damage": "high"
+    },
+    {
+      "label": "Personal plan eligibility opens door to broader fees later",
+      "explanation": "Making Unity Personal free regardless of revenue signals Unity intends to push users into paid plans over time, with today's thresholds likely to migrate downward in future revisions.",
+      "damage": "medium"
+    },
+    {
+      "label": "Plus retirement forces unwanted upgrades and cost hikes",
+      "explanation": "Removing Unity Plus for new subscribers pushes former Plus customers toward Pro pricing after their one-year discounted upgrade expires, raising costs for teams that were content on Plus.",
+      "damage": "medium"
+    },
+    {
+      "label": "Sentis and DevOps bundle becomes compliance burden not value",
+      "explanation": "Bundling AI-at-runtime, cloud asset storage, and DevOps seats at 'no extra cost' cements vendor lock-in and data-sharing commitments that become expensive to unwind if prices or features change later.",
+      "damage": "low"
+    },
+    {
+      "label": "Credits tied to account managers create opaque favoritism",
+      "explanation": "Volume discounts and fee credits require negotiating through Unity account managers rather than being published, so two otherwise identical studios can end up paying materially different rates.",
+      "damage": "medium"
+    }
+  ]
+}

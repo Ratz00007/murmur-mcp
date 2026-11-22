@@ -1,0 +1,209 @@
+{
+  "targetCase": "twitter-api",
+  "instruction": "These are documented objection themes from OTHER companies' pricing/licensing changes (public record, retrieved). Use them as precedent evidence only; do NOT assume the target change raises the same objections. Extract objections for the target announcement grounded in its own text plus these precedents.",
+  "precedents": [
+    {
+      "case": "unity-runtime-fee",
+      "change": "Unity plan pricing and packaging updates | Unity Blog",
+      "themes": [
+        {
+          "label": "Retroactive change to already-agreed terms",
+          "evidence": [
+            "Unity should not be able to retroactively change the terms & conditions on products or sales you’ve already made",
+            "retroactive pricing structure of Runtime Fees is not only harmful in a myriad of ways to developers — especially indies — it is also a violation of trust."
+          ]
+        },
+        {
+          "label": "Per-install fee on installs the developer cannot audit (install-bombing / piracy)",
+          "evidence": [
+            "How can we even trust the numbers they provide? How can they discard false positives like piracy?",
+            "Groups of gamers who are already liable to “review bomb” games they don’t like could theoretically start “install bombing” Unity games by repeatedly installing and deleting a game, costing the developer money with each new install. Pirated copies could also be included in the fee calculations, imposing a direct cost for illicit downloads that don’t provide any revenue for the developer."
+          ]
+        },
+        {
+          "label": "Fee can exceed gross revenue for low-ARPU free-to-play games",
+          "evidence": [
+            "How do you propose this will work? I’d owe you more money than I’ve made in my life.",
+            "Unity’s new model could theoretically result in situations where developers would be on the hook for hundreds of thousands of dollars in fees without the revenue to pay for it."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "docker-hub-free-team",
+      "change": "What to know about the end of Docker Free Teams | Docker",
+      "themes": [
+        {
+          "label": "Sunset/deletion of Free Team orgs and their images breaks downstream CI/CD",
+          "evidence": [
+            "Without any action, this will break people’s CI pipelines, as the old images will no longer be available on Dockerhub (at least not at the same location).",
+            "These images are commonly used in CI pipelines and those pipeline are going to break if the images are removed from Dockerhub."
+          ]
+        },
+        {
+          "label": "Deleted org namespaces could be hostilely re-registered (supply-chain squatting)",
+          "evidence": [
+            "A miscreant could conceivably take over the name of the abandoned account and use it to host malicious images under a trusted name.",
+            "Anyone could cybersquat the image and publish malicious content."
+          ]
+        },
+        {
+          "label": "Open-source maintainers who built the network effect recast as freeloaders",
+          "evidence": [
+            "It goes along with a spiteful view of freeloaders on the net.",
+            "Plus, this isn't 2% of the random people who have created an account since 2013, it's the images that everyone freeloads off of."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "hashicorp-bsl",
+      "change": "HashiCorp adopts Business Source License",
+      "themes": [
+        {
+          "label": "Source-available, not open source despite source being published",
+          "evidence": [
+            "Terraform is now under the Business Source License (BSL) v1.1 – which is considered “source-available,” not open source in any traditional sense.",
+            "BSL is not open source, so this would mean moving Terraform back to the MPL license, or some other well-known, widely accepted open source license (e.g., Apache License 2.0)."
+          ]
+        },
+        {
+          "label": "Vendor can relicense again, so there is no future guarantee",
+          "evidence": [
+            "HashiCorp is trying to assure those who are using its products in the ways that it—currently—likes, but those likes can change as well. In fact, they just did.",
+            "use of the Developer Certificate of Origin is another strong step to raise the barrier to any potential for future relicensing."
+          ]
+        },
+        {
+          "label": "Forking or exiting is expensive at organisational scale",
+          "evidence": [
+            "Migration from Terraform to OpenTofu is a four-part engineering problem: state file portability, provider registry rewiring, CLI behavioral parity, and team retraining.",
+            "The switching cost is real — not in HCL changes (which are minimal) but in CI/CD pipeline updates, state migration procedures, team training, and documentation updates."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "redis-licensing",
+      "change": "Redis Adopts Dual Source-Available Licensing",
+      "themes": [
+        {
+          "label": "SSPL/RSALv2 not OSI-approved, breaking open-source procurement policy",
+          "evidence": [
+            "According to industry guardian the Open Source Initiative, the SSPL is not an open source license.",
+            "Neither of these licenses are approved by the OSI, and open source advocates are disappointed with this decision."
+          ]
+        },
+        {
+          "label": "Cloud providers with commercial deals can offer new Redis, but you cannot",
+          "evidence": [
+            "He confirms Microsoft has agreed commercial terms with Redis while Amazon and Google have not.",
+            "the new license requires commercial agreements to offer Redis-as-a-service, making it incompatible with the standard definition of \"open source.\""
+          ]
+        },
+        {
+          "label": "Managed-service lock-in becomes the only compliant path",
+          "evidence": [
+            "The updated license forces organizations with competing offerings who leverage Redis to pay for commercial licensing when updating to newer versions.",
+            "If I'm buying Managed Solution I want to have a choice of multiple providers which are free to innovate and compete. If they have to have agreement with vendor we have situation no different than hosted Oracle"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "heroku-free-tier",
+      "change": "Heroku's Next Chapter",
+      "themes": [
+        {
+          "label": "Side projects and prototypes lose their host with a fixed deadline",
+          "evidence": [
+            "On August 25, 2022, we learned the shocking news that free Heroku Dynos, Heroku Postgres and Heroku Data for Redis will no longer be available and existing services will either need to upgrade to a paid service or find another hosting solution by November 28, 2022.",
+            "The following month, on November 28, Heroku's free tier will disappear and free dynos – Heroku's term for containers – and free data services (hobby-dev Heroku Postgres and hobby-dev Heroku Data for Redis) will be shut down."
+          ]
+        },
+        {
+          "label": "Free Postgres/Redis data is deleted, not migrated",
+          "evidence": [
+            "For non-Enterprise users, free databases will be deleted in accordance with the Heroku Documentation starting November 28, 2022.",
+            "We will begin to scale down existing dynos and delete databases with free plans on this date."
+          ]
+        },
+        {
+          "label": "The beginner on-ramp was the product; removing it removes the funnel",
+          "evidence": [
+            "We appreciate Heroku’s legacy as a learning platform. Many students have their first experience with deploying an application into the wild on Heroku.",
+            "By removing the free tier, Heroku is effectively saying they don't want to attract new users. As a result, we've seen an explosion in developers and businesses migrating to Render."
+          ]
+        }
+      ]
+    },
+    {
+      "case": "reddit-api",
+      "change": "Addressing the community about changes to our API",
+      "themes": [
+        {
+          "label": "Third-party apps priced out (Apollo quoted ~$20M/yr)",
+          "evidence": [
+            "That means Apollo, which made 7 billion API requests last month, would be on the hook to pay $1.7 million per month or $20 million per year to continue operating at the same pace.",
+            "It’s not clear that Reddit wants third-party apps to survive this pricing change, as we don’t know of a single app that says it can continue under Reddit’s terms."
+          ]
+        },
+        {
+          "label": "Accessibility apps become the exception that proves the rule",
+          "evidence": [
+            "In response to user outcry, Reddit introduced exemptions for developers of “non-commercial apps that address accessibility needs.” Rathschmidt confirmed that two apps, Dystopia and RedReader, have received exemptions, and the company is in talks with “a number of developers focused on accessibility.”",
+            "Reddit has given exemptions to Dystopia, Luna, and RedReader, saying they meet its criteria for “non-commercial accessibility apps.” However, this decision has seen criticism from users who say that other apps, like Apollo, are critical to some users with accessibility needs and that communication around getting an exemption has been unclear."
+          ]
+        },
+        {
+          "label": "Moderation tooling for large subs disappears",
+          "evidence": [
+            "“I don’t know of anyone at all using a ‘third-party moderation tool only’ client that [Reddit CEO Steve] Huffman would be exempting. The third-party mod tools are built into all-in-one clients, and their use as mod tools isn’t getting them exempted,” Salter said.",
+            "The latest group to announce its departure is BotDefense. BotDefense, which helps removes rogue submission and comment bots from Reddit and which is maintained by volunteer moderators, is said to help moderate 3,650 subreddits."
+          ]
+        },
+        {
+          "label": "Changes unilateral; terms shift mid-negotiation",
+          "evidence": [
+            "“Going from a free API for 8 years to suddenly incurring massive costs is not something I can feasibly make work with only 30 days,” Selig said.",
+            "Tony Lupeski, the developer of ReddPlanet, tells The Verge that he has tried to contact Reddit three times since the initial announcement of changes but has been “ignored every time.”"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "broadcom-vmware",
+      "change": "VMware by Broadcom Dramatically Simplifies Offer Lineup and Licensing Model",
+      "themes": [
+        {
+          "label": "Perpetual licences replaced by subscription-only, so cost never amortises",
+          "evidence": [
+            "As part of our transition to subscription and a simplified portfolio, beginning today, we will no longer sell perpetual licenses. All offerings will continue to be available as subscriptions going forward.",
+            "it’s hard to imagine a more predictable expense than paying for something once and having supported access to it indefinitely (assuming you continue paying any support costs). Now, VMware and its partners will be left convincing customers that their finances can afford a new monthly expense for something they thought was paid for."
+          ]
+        },
+        {
+          "label": "Per-socket to per-core counting multiplies the bill on the same hardware",
+          "evidence": [
+            "Business model simplification with the transition to subscription licensing and per-core pricing.",
+            "Since Broadcom finalized its acquisition of VMware in November 2023, it shifted from perpetual licenses to subscriptions, moved from per-socket pricing to per-core licensing, and decided to sell only bundles of software that include support."
+          ]
+        },
+        {
+          "label": "72-core minimum purchase blocks small estates",
+          "evidence": [
+            "The email goes on to explain that the impact of the change means that a customer with a server that packs a single eight-core processor will need to pay for 72 cores – meaning they would be paying for 64 cores worth of software they cannot use.",
+            "In fact, since April 10, 2025, the minimum number of cores required for VMware licenses will increase from 16 to 72 cores."
+          ]
+        },
+        {
+          "label": "Product bundling into VCF/VVF removes the à-la-carte SKUs customers bought",
+          "evidence": [
+            "Broadcom has also reduced the overall size of the VMware portfolio from more than 160 products to a smaller set of offerings, focusing on VMware Cloud Foundation (VCF) and VMware vSphere Foundation.",
+            "A reduction of the Division's product portfolio to two products:"
+          ]
+        }
+      ]
+    }
+  ]
+}
