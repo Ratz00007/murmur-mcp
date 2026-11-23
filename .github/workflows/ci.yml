@@ -42,6 +42,7 @@ jobs:
       - run: npm run test          # unit + golden
       - run: npm run test:e2e     # end-to-end (real SDK client ↔ server over stdio)
       - run: npm run cleanroom    # zero-egress gate
+      - run: npm run demo:check    # report-vs-ground-truth integrity gate
       # Cross-Node determinism (E6): the same seed must produce the same bytes.
       # Runs from the repo root: the script resolves everything from its own
       # path, but the `tools/` directory only exists at root.
