@@ -82,4 +82,43 @@ describe("report integrity gate", () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   }, 180000);
+
+  it("embeds the sentiment chart as inline SVG and keeps mermaid out of the HTML export", async () => {
+    const dir = tmp();
+    const run = await runPipeline(engine, {
+      cwd: dir,
+      seed: "integrity-html-svg-seed",
+      rounds: 5,
+      population: 12,
+    });
+    try {
+      const record = run.storage.reportByVersion(
+        run.worldId,
+        run.reportVersion,
+      );
+      expect(record, "pipeline must store a report").not.toBeNull();
+      const html = engine.renderReportHtml(run.storage, run.world, record!);
+
+      // Server-rendered chart: the <svg> is the element immediately after the
+      // panel heading, and each charted entity is a polyline inside it.
+      const heading = '<h4>Sentiment toward the top entities</h4>';
+      const idx = html.indexOf(heading);
+      expect(idx, "HTML must render the sentiment chart panel").toBeGreaterThan(
+        -1,
+      );
+      const chart = html.slice(idx + heading.length, html.indexOf("</svg>", idx) + 6);
+      expect(chart.startsWith("<svg"), "sentiment chart must be inline SVG").toBe(
+        true,
+      );
+      expect(chart).toContain("<polyline");
+
+      // The self-contained HTML/PDF artifact carries no raw mermaid fence ...
+      expect(html).not.toContain("```mermaid");
+      // ... while the Markdown artifact remains its only home.
+      expect(run.markdown).toContain("```mermaid");
+    } finally {
+      run.close();
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 180000);
 });
