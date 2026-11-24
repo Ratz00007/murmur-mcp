@@ -7,6 +7,7 @@
  */
 import type { ReportRecord, World } from "./types.js";
 import type { Storage } from "./store/storage.js";
+import type { ReportData } from "./report.js";
 import {
   engagementPeaks,
   postSentiment,
@@ -30,6 +31,7 @@ import {
   truncate,
 } from "./util/text.js";
 import { collectReportData, REPORT_DISCLAIMER } from "./report.js";
+import { verifyNumericClaims } from "./report-claims.js";
 
 // ---------------------------------------------------------------------------
 // Markdown rendering — engine evidence blocks woven around the LLM narrative
@@ -75,6 +77,7 @@ export function renderReportMarkdown(
   world: World,
   report: ReportRecord,
 ): string {
+  const data = collectReportData(storage, world, report);
   const {
     entities,
     personas,
@@ -101,7 +104,7 @@ export function renderReportMarkdown(
     dominant,
     injections,
     date,
-  } = collectReportData(storage, world, report);
+  } = data;
   const d = report.narrative;
 
   const L: string[] = [];
@@ -133,6 +136,14 @@ export function renderReportMarkdown(
   L.push("---");
   L.push("");
 
+  // ---- 1. executive summary ----------------------------------------------------
+  // PLAN-10-10 item 7: lead with the one-page executive summary. It is the
+  // first section after the title block, ahead of the dashboard tables.
+  L.push("## 1. Executive Summary");
+  L.push("");
+  L.push(d.executiveSummary);
+  L.push("");
+
   // ---- at a glance ------------------------------------------------------------
   L.push("## At a Glance");
   L.push("");
@@ -147,12 +158,6 @@ export function renderReportMarkdown(
   L.push(
     `**Verdict —** ${factions.verdict} Controversy reads **${controversy.label}** (${controversy.score}/100).`,
   );
-  L.push("");
-
-  // ---- 1. executive summary ----------------------------------------------------
-  L.push("## 1. Executive Summary");
-  L.push("");
-  L.push(d.executiveSummary);
   L.push("");
 
   // ---- 2. scenario & population ------------------------------------------------
@@ -214,7 +219,14 @@ export function renderReportMarkdown(
   if (findings.length > 0) {
     L.push("## 3. Key Findings");
     L.push("");
-    for (const [i, f] of findings.entries()) L.push(`${i + 1}. **${f}**`);
+    for (const [i, f] of findings.entries()) {
+      const tag = findingTag(f, data, world);
+      L.push(
+        tag
+          ? `${i + 1}. **${f}** [confidence: ${tag.level} · ${tag.postId}]`
+          : `${i + 1}. **${f}**`,
+      );
+    }
     L.push("");
   }
 
@@ -669,6 +681,69 @@ export function renderReportMarkdown(
   );
   L.push("");
   return L.join("\n");
+}
+
+type ConfidenceLevel = "high" | "med" | "low";
+
+interface FindingTag {
+  level: ConfidenceLevel;
+  postId: string;
+}
+
+/**
+ * Attach a trust label to one rendered key finding (PLAN-10-10 item 7: every
+ * claim labelled High/Med/Low confidence with an evidence link).
+ *
+ * Both inputs are things the engine can stand behind, and neither invents or
+ * moves a statistic:
+ *  - numeric verification — every number in the finding must recompute from the
+ *    recorded run, using the same allowlist `validateReportDraft` enforces; and
+ *  - cohort size — how many independent simulated posts mention the entity the
+ *    finding is about (or the whole non-repost population when it names none).
+ *
+ * The evidence link is the highest-engagement post in that cohort, so a reader
+ * can check the claim against the raw material. `null` only when the run has no
+ * posts at all, in which case there is nothing honest to link.
+ */
+function findingTag(
+  finding: string,
+  data: ReportData,
+  world: World,
+): FindingTag | null {
+  const subject = [...data.entities]
+    .sort((a, b) => b.name.length - a.name.length)
+    .find((e) => finding.toLowerCase().includes(e.name.toLowerCase()));
+  let cohort = subject
+    ? data.posts.filter(
+        (p) =>
+          p.kind !== "repost" &&
+          (p.mentions ?? []).some((m) => m.entityId === subject.id),
+      )
+    : [];
+  if (cohort.length === 0)
+    cohort = data.posts.filter((p) => p.kind !== "repost");
+  if (cohort.length === 0) return null;
+
+  const anchor = [...cohort].sort(
+    (a, b) =>
+      engagementScore(b.metrics) - engagementScore(a.metrics) ||
+      a.round - b.round ||
+      a.id.localeCompare(b.id),
+  )[0];
+
+  const verdict = verifyNumericClaims(
+    data,
+    { keyFindings: [finding] },
+    { rounds: world.round, population: data.personas.length },
+  );
+  const level: ConfidenceLevel =
+    verdict.ok && cohort.length >= 6
+      ? "high"
+      : verdict.ok && cohort.length >= 3
+        ? "med"
+        : "low";
+
+  return { level, postId: anchor.id };
 }
 
 function engineFindings(
