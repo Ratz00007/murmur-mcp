@@ -230,3 +230,20 @@ export {
 // Zero LLM calls at evaluation time; every derived output carries the
 // honesty block — see docs/fabric.md.
 export * from "./fabric/index.js";
+
+// Measurement wedge: canonical recall metric + scorecard surface.
+// `eval-metrics.ts` is the single source of truth consumed by both this
+// package and the bench harness (bench/lib/eval-harness.mjs).
+export { recallAtK, validateMatches, scoreCase, computeMetrics } from "./eval-metrics.js";
+export type {
+  EvalKey,
+  KeyCase,
+  KeyTheme,
+  MatchesDocument,
+  MetricsDocument,
+  MetricsSummary,
+  CaseScore,
+} from "./eval-metrics.js";
+export { computeScorecard, SCORECARD_CAPTION } from "./eval-scorecard.js";
+export type { Scorecard, ScorecardCase } from "./eval-scorecard.js";
+export { renderScorecardHtml, escapeHtml } from "./eval-scorecard-html.js";
