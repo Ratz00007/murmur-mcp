@@ -1,0 +1,14 @@
+{
+  "name": "murmur",
+  "version": "1.0.0",
+  "description": "Murmur rehearses how a community reacts to a pricing or launch change and returns a ranked objection dossier — before you ship.",
+  "author": {
+    "name": "Murmur (Ratz00007)",
+    "email": "ratinsharma545@gmail.com"
+  },
+  "homepage": "https://github.com/Ratz00007/murmur-mcp",
+  "repository": "https://github.com/Ratz00007/murmur-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["simulation", "social-simulation", "pricing", "launch", "market-research", "objections", "product-management"],
+  "mcpServers": "./mcp.json"
+}

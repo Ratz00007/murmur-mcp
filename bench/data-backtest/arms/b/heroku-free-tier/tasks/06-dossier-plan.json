@@ -1,0 +1,824 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_48352344",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: heroku-free-tier",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3285,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 24,
+            "totalPosts": 26,
+            "totalEngagement": 4,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 8,
+                "reddit": 1,
+                "engagement": 2,
+                "sentimentByEntity": {
+                  "Heroku": 0.26,
+                  "Salesforce": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 6,
+                "reddit": 2,
+                "engagement": 3,
+                "sentimentByEntity": {
+                  "Heroku": -0.14,
+                  "Cloud Native Buildpacks": 0.32,
+                  "Dreamforce": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 4,
+                "reddit": 5,
+                "engagement": -1,
+                "sentimentByEntity": {
+                  "Heroku": 0.08,
+                  "Cloud Native Buildpacks": 0,
+                  "Hyperforce": 0,
+                  "Dreamforce": 0,
+                  "Salesforce": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "Heroku",
+                "type": "org",
+                "first": 0.26,
+                "last": 0.08,
+                "delta": -0.18,
+                "volume": 12,
+                "peakRound": 1,
+                "direction": "down"
+              },
+              {
+                "entity": "Salesforce",
+                "type": "org",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 2,
+                "peakRound": 1,
+                "direction": "flat"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "Heroku",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.26
+                  },
+                  {
+                    "round": 2,
+                    "value": -0.14
+                  },
+                  {
+                    "round": 3,
+                    "value": 0.08
+                  }
+                ]
+              },
+              {
+                "entity": "Heroku free product plans",
+                "type": "product",
+                "curve": []
+              },
+              {
+                "entity": "Bob Wise",
+                "type": "person",
+                "curve": []
+              },
+              {
+                "entity": "Salesforce",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Heroku Dynos",
+                "type": "product",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Heroku",
+              "slope": -0.09,
+              "direction": "down",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": -0.11
+                },
+                {
+                  "round": 5,
+                  "value": -0.2
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0.26,
+                "p50": 0.26,
+                "p90": 0.26
+              },
+              {
+                "round": 2,
+                "p10": -0.14,
+                "p50": -0.14,
+                "p90": -0.14
+              },
+              {
+                "round": 3,
+                "p10": 0.08,
+                "p50": 0.08,
+                "p90": 0.08
+              },
+              {
+                "round": 4,
+                "p10": -0.22,
+                "p50": -0.19,
+                "p90": -0.08
+              },
+              {
+                "round": 5,
+                "p10": -0.36,
+                "p50": -0.31,
+                "p90": -0.16
+              }
+            ],
+            "momentum": {
+              "firstHalf": 2,
+              "secondHalf": 2,
+              "pct": 0,
+              "trend": "steady"
+            },
+            "controversy": {
+              "score": 3,
+              "label": "low-stakes",
+              "drivers": [
+                {
+                  "label": "polarization 25/100",
+                  "value": 0.25,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts -22%",
+                  "value": -0.2222222222222222,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Heroku",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Heroku",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": 0.3,
+                  "posts": 4,
+                  "engagement": 1,
+                  "leaders": [
+                    {
+                      "handle": "u/sofiadev",
+                      "archetype": "passionate advocate",
+                      "stance": 0.3,
+                      "posts": 4,
+                      "engagement": 1
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_24",
+                      "by": "u/sofiadev",
+                      "name": "Sofia Marino",
+                      "plat": "rd",
+                      "round": 3,
+                      "body": "They put the Heroku roadmap on GitHub and explicitly asked for feedback. If you are mad about the free tier ending, filing a specific, civil issue about migration tooling and data export is more likely to get a…",
+                      "sentiment": 0.32,
+                      "attrSentiment": 0.32,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 2,
+                      "value": 0
+                    },
+                    {
+                      "round": 3,
+                      "value": 0.2
+                    }
+                  ]
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Heroku",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": -0.3,
+                  "posts": 2,
+                  "engagement": 0,
+                  "leaders": [
+                    {
+                      "handle": "u/darius_deploy",
+                      "archetype": "power user",
+                      "stance": -0.3,
+                      "posts": 2,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_22",
+                      "by": "u/darius_deploy",
+                      "name": "Darius Cole",
+                      "plat": "rd",
+                      "round": 3,
+                      "body": "Rough comparison for anyone in the same boat:\n\n- Heroku paid: 1 standard dyno ($25-ish) + mini Postgres ($9+) + Redis ($15) before add-ons = easily $60-80/mo for staging.\n- Managed alternative: a small Fly/Railway tier…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 3,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 6,
+                  "share": 0.75,
+                  "avgStance": 0,
+                  "posts": 20,
+                  "engagement": 8,
+                  "leaders": [
+                    {
+                      "handle": "@priya_wants_receipts",
+                      "archetype": "pragmatic skeptic",
+                      "stance": 0,
+                      "posts": 5,
+                      "engagement": 3
+                    },
+                    {
+                      "handle": "@lenadotio",
+                      "archetype": "casual scroller",
+                      "stance": 0.04,
+                      "posts": 2,
+                      "engagement": 2
+                    },
+                    {
+                      "handle": "u/tom_b",
+                      "archetype": "casual scroller",
+                      "stance": -0.03,
+                      "posts": 1,
+                      "engagement": 2
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_20",
+                      "by": "@mayabuilds",
+                      "name": "Maya Chen",
+                      "plat": "tw",
+                      "round": 3,
+                      "body": "Migration update: 2 of 3 apps moved off. The third is fighting me over Postgres extensions. Paying Heroku would be defensible if leaving weren't priced like a breakup.",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 0,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_7",
+                      "by": "@priya_wants_receipts",
+                      "name": "Priya Nair",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "Doing the Heroku math: 1 hobby dyno + mini Postgres = ~$16/mo before bandwidth or backups. That's a real product, not a free one. Fine for them to say so, but don't call it \"low-cost\" without context.",
+                      "sentiment": -0.2,
+                      "attrSentiment": 0.13,
+                      "engagement": -2,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0.34
+                    },
+                    {
+                      "round": 2,
+                      "value": 0
+                    },
+                    {
+                      "round": 3,
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.25,
+              "verdict": "1 supporter vs 1 opponent around Heroku (6 still undecided) — the population is leaning one way."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 18,
+                "redditPosts": 8,
+                "twitterEngagement": 6,
+                "redditEngagement": 3,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "Heroku",
+                  "twitter": 0.05,
+                  "reddit": 0.13,
+                  "divergence": 0.08,
+                  "twPosts": 6,
+                  "rdPosts": 6
+                },
+                {
+                  "entity": "Cloud Native Buildpacks",
+                  "twitter": null,
+                  "reddit": -0.06,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 2
+                },
+                {
+                  "entity": "Dreamforce",
+                  "twitter": 0.08,
+                  "reddit": null,
+                  "divergence": 0,
+                  "twPosts": 2,
+                  "rdPosts": 0
+                },
+                {
+                  "entity": "Hyperforce",
+                  "twitter": null,
+                  "reddit": 0,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "Salesforce",
+                  "twitter": 0,
+                  "reddit": 0,
+                  "divergence": 0,
+                  "twPosts": 1,
+                  "rdPosts": 1
+                }
+              ],
+              "maxDivergence": {
+                "entity": "Heroku",
+                "value": 0.08
+              }
+            },
+            "timeline": [
+              {
+                "round": 1,
+                "kind": "rally",
+                "text": "First strong endorsement: u/tom_b — \"Just read the announcement. Free plans stop November 28, inactive accounts get deleted from October 26 if idle over a…\"",
+                "postIds": [
+                  "po_6"
+                ]
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_6",
+                  "by": "u/tom_b",
+                  "name": "Tom Becker",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Just read the announcement. Free plans stop November 28, inactive accounts get deleted from October 26 if idle over a year. Cheapest paid dyno is $7/mo, Postgres $9, Redis $15.\n\nMy weekend app lives there. Not really…",
+                  "sentiment": 0.58,
+                  "attrSentiment": 0.58,
+                  "engagement": 2,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_4",
+                  "by": "@lenadotio",
+                  "name": "Lena Ortiz",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "Heroku ending free plans feels like the end of an era. Half my first-ever deploys were on there.",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_1",
+                  "by": "@mayabuilds",
+                  "name": "Maya Chen",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "Heroku just killed the free tier. Dynos, Postgres, Redis, gone November 28. I have three side projects to migrate and now a very long weekend ahead.",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ],
+              "negative": [
+                {
+                  "id": "po_17",
+                  "by": "u/grace_ops",
+                  "name": "Grace Adeyemi",
+                  "plat": "tw",
+                  "round": 2,
+                  "body": "Consultant read: this is a standard vendor de-scoping of unmonetized users. The under-appreciated risk is the inactive-account deletion policy — audit who owns every Heroku resource, and pull exports, well before…",
+                  "sentiment": -0.32,
+                  "attrSentiment": -0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ],
+              "mixed": [
+                {
+                  "id": "po_12",
+                  "by": "u/sofiadev",
+                  "name": "Sofia Marino",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "I get why people are angry, but let's be honest about what the free tier was: a loss leader that got absolutely infested with fraud and abuse. Heroku's own post says product, engineering, and security spent…",
+                  "sentiment": -0.13,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_20",
+                  "by": "@mayabuilds",
+                  "name": "Maya Chen",
+                  "plat": "tw",
+                  "round": 3,
+                  "body": "Migration update: 2 of 3 apps moved off. The third is fighting me over Postgres extensions. Paying Heroku would be defensible if leaving weren't priced like a breakup.",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_22",
+                  "by": "u/darius_deploy",
+                  "name": "Darius Cole",
+                  "plat": "rd",
+                  "round": 3,
+                  "body": "Rough comparison for anyone in the same boat:\n\n- Heroku paid: 1 standard dyno ($25-ish) + mini Postgres ($9+) + Redis ($15) before add-ons = easily $60-80/mo for staging.\n- Managed alternative: a small Fly/Railway tier…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@priya_wants_receipts",
+                "archetype": "pragmatic skeptic",
+                "posts": 5,
+                "engagement": 3
+              },
+              {
+                "handle": "@lenadotio",
+                "archetype": "casual scroller",
+                "posts": 2,
+                "engagement": 2
+              },
+              {
+                "handle": "u/tom_b",
+                "archetype": "casual scroller",
+                "posts": 1,
+                "engagement": 2
+              },
+              {
+                "handle": "u/sofiadev",
+                "archetype": "passionate advocate",
+                "posts": 4,
+                "engagement": 1
+              },
+              {
+                "handle": "@noahlearns",
+                "archetype": "curious newcomer",
+                "posts": 2,
+                "engagement": 1
+              },
+              {
+                "handle": "@mayabuilds",
+                "archetype": "power user",
+                "posts": 6,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_8",
+                "by": "@priya_wants_receipts",
+                "plat": "tw",
+                "round": 1,
+                "body": "The GitHub public roadmap is the one thing here I'd take seriously. Transparency is cheap, comments are visible, and it's the only artifact I can hold them to. I'll be watching issue response times.",
+                "engagement": 3,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_6",
+                "by": "u/tom_b",
+                "plat": "rd",
+                "round": 1,
+                "body": "Just read the announcement. Free plans stop November 28, inactive accounts get deleted from October 26 if idle over a year. Cheapest paid dyno is $7/mo, Postgres $9, Redis $15.\n\nMy weekend app lives…",
+                "engagement": 2,
+                "sentiment": 0.58
+              },
+              {
+                "id": "po_11",
+                "by": "@priya_wants_receipts",
+                "plat": "tw",
+                "round": 2,
+                "body": "Agreed — fund it properly. A program announced at a conference with no application form and no price is a press release until it isn't.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_12",
+                "by": "u/sofiadev",
+                "plat": "rd",
+                "round": 2,
+                "body": "I get why people are angry, but let's be honest about what the free tier was: a loss leader that got absolutely infested with fraud and abuse. Heroku's own post says product, engineering, and…",
+                "engagement": 1,
+                "sentiment": -0.13
+              },
+              {
+                "id": "po_15",
+                "by": "@noahlearns",
+                "plat": "tw",
+                "round": 2,
+                "body": "Hoping the student thing is real. Would love to keep deploying while I learn instead of starting over somewhere else.",
+                "engagement": 1,
+                "sentiment": 0.76
+              },
+              {
+                "id": "po_16",
+                "by": "u/grace_ops",
+                "plat": "tw",
+                "round": 2,
+                "body": "Transparency only counts if issues get triaged. I'd track median response time on the roadmap repo before treating it as an artifact you can hold them to.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_4",
+                "by": "@lenadotio",
+                "plat": "tw",
+                "round": 1,
+                "body": "Heroku ending free plans feels like the end of an era. Half my first-ever deploys were on there.",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_5",
+                "by": "@lenadotio",
+                "plat": "tw",
+                "round": 1,
+                "body": "At least the student/nonprofit thing sounds genuinely good? I hope they actually fund it instead of announcing it at a conference.",
+                "engagement": 1,
+                "sentiment": 0.46
+              },
+              {
+                "id": "po_9",
+                "by": "@priya_wants_receipts",
+                "plat": "tw",
+                "round": 1,
+                "body": "\"Focus on mission critical\" is doing a lot of work in that post. Translation: accounts that pay matter more than accounts that don't. Both true and badly communicated.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_1",
+                "by": "@mayabuilds",
+                "plat": "tw",
+                "round": 1,
+                "body": "Heroku just killed the free tier. Dynos, Postgres, Redis, gone November 28. I have three side projects to migrate and now a very long weekend ahead.",
+                "engagement": 0,
+                "sentiment": 0.32
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_6",
+                "entity": "Heroku",
+                "from": 0.4,
+                "to": 0.3
+              },
+              {
+                "personaId": "p_4",
+                "entity": "Heroku",
+                "from": -0.1,
+                "to": -0.03
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Heroku",
+                "from": -0.2,
+                "to": -0.15
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Salesforce",
+                "from": -0.66,
+                "to": -0.62
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Fraud and abuse management",
+                "from": 0.1,
+                "to": 0.14
+              },
+              {
+                "personaId": "p_5",
+                "entity": "Salesforce",
+                "from": -0.44,
+                "to": -0.48
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Fraud and abuse management",
+                "from": 0.3,
+                "to": 0.26
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Heroku",
+                "from": 0,
+                "to": -0.03
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "Heroku",
+              "posts": [
+                {
+                  "id": "po_6",
+                  "by": "u/tom_b",
+                  "plat": "rd",
+                  "sentiment": 0.58,
+                  "engagement": 2,
+                  "body": "Just read the announcement. Free plans stop November 28, inactive accounts get deleted from October 26 if idle over a year. Cheapest paid dyno is $7/mo, Postgres $9, Redis $15.\n\nMy weekend app lives…"
+                },
+                {
+                  "id": "po_1",
+                  "by": "@mayabuilds",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "Heroku just killed the free tier. Dynos, Postgres, Redis, gone November 28. I have three side projects to migrate and now a very long weekend ahead."
+                },
+                {
+                  "id": "po_14",
+                  "by": "@noahlearns",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "My first-ever deploy was on Heroku last spring. Just found out free dynos end Nov 28. Is the student program open yet or still 'we'll announce it at Dreamforce'?"
+                }
+              ]
+            },
+            {
+              "entity": "Heroku free product plans",
+              "posts": []
+            },
+            {
+              "entity": "Bob Wise",
+              "posts": []
+            },
+            {
+              "entity": "Salesforce",
+              "posts": [
+                {
+                  "id": "po_23",
+                  "by": "u/sofiadev",
+                  "plat": "rd",
+                  "sentiment": 0.07,
+                  "engagement": 0,
+                  "body": "Everyone is arguing about dynos and nobody is reading the open source paragraph. Heroku is a maintainer of Cloud Native Buildpacks, which became a CNCF Incubation project, and they are expanding…"
+                },
+                {
+                  "id": "po_2",
+                  "by": "@mayabuilds",
+                  "plat": "tw",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "Framing it as \"mission critical\" is fine. What stings is that the abuse problem they created by leaving the door open is now my migration bill. Salesforce saw the spreadsheet."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:19:44.819Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

@@ -1,0 +1,17 @@
+{"ts":"2026-11-22T04:14:35.424Z","world":"w_bb014094","op":"world_init","name":"reddit-api"}
+{"ts":"2026-11-22T04:14:35.437Z","world":"w_bb014094","op":"seed_add","source":"text","ref":"reddit-api announcement"}
+{"ts":"2026-11-22T04:14:35.444Z","world":"w_bb014094","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:14:35.451Z","world":"w_bb014094","op":"ontology_plan","taskId":"t_1","tokens":473}
+{"ts":"2026-11-22T04:18:06.853Z","world":"w_bb014094","op":"ontology_submit","taskId":"t_1","inserted":22,"rejected":0}
+{"ts":"2026-11-22T04:18:06.883Z","world":"w_bb014094","op":"graph_build","relations":20,"tensions":0,"communities":21}
+{"ts":"2026-11-22T04:18:06.895Z","world":"w_bb014094","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:19:36.157Z","world":"w_bb014094","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":12}
+{"ts":"2026-11-22T04:19:36.175Z","world":"w_bb014094","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:20:51.156Z","world":"w_bb014094","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:20:51.179Z","world":"w_bb014094","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:23:05.691Z","world":"w_bb014094","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":9,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:23:05.736Z","world":"w_bb014094","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:24:49.722Z","world":"w_bb014094","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":8,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:24:49.783Z","world":"w_bb014094","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:30:06.546Z","world":"w_bb014094","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:30:06.563Z","world":"w_bb014094","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\reddit-api\\dossier-1.md"}

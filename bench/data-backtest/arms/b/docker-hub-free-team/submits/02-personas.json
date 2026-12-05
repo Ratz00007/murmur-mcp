@@ -1,0 +1,86 @@
+{
+  "result": {
+    "personas": [
+      {
+        "name": "Maya Chen",
+        "handle": "@mayabuilds",
+        "archetype": "power user",
+        "bio": "Staff SRE. I keep the pipelines green and my patience thin. Docker billing decisions are my recurring nightmare.",
+        "traits": { "openness": 0.72, "conscientiousness": 0.88, "extraversion": 0.81, "agreeableness": 0.42, "emotionalStability": 0.55 },
+        "stances": { "Docker": -0.7, "Free Team organization": 0.65, "Docker Hub": 0.3, "Private repositories": 0.85, "April 14, 2023 suspension deadline": -0.6, "Subscription upgrade": -0.55, "30-day data retention window": 0.2, "Container images": 0.75, "Docker Team subscription": -0.3, "Legacy tier sunset": -0.5, "Docker Pro plan": -0.2, "Public repositories": 0.4, "Registry migration": 0.8, "Account and configuration continuity": 0.3, "Docker Business plan": -0.25, "Rate limits": -0.35 },
+        "platform": "twitter",
+        "activity": 0.92
+      },
+      {
+        "name": "Daniel Okafor",
+        "handle": "u/dokafor",
+        "archetype": "power user",
+        "bio": "Platform engineer in Lagos. If the images survive, I survive. Everything else is negotiation.",
+        "traits": { "openness": 0.66, "conscientiousness": 0.9, "extraversion": 0.6, "agreeableness": 0.5, "emotionalStability": 0.74 },
+        "stances": { "Docker": -0.35, "Free Team organization": 0.5, "Docker Hub": 0.2, "Private repositories": 0.8, "April 14, 2023 suspension deadline": -0.5, "Subscription upgrade": -0.15, "30-day data retention window": 0.35, "Container images": 0.9, "Docker Team subscription": -0.1, "Legacy tier sunset": -0.3, "Docker Pro plan": 0.0, "Public repositories": 0.3, "Registry migration": 0.85, "Account and configuration continuity": 0.45, "Docker Business plan": -0.15, "Rate limits": -0.4 },
+        "platform": "reddit",
+        "activity": 0.78
+      },
+      {
+        "name": "Sofia Ramirez",
+        "handle": "@sofiarun",
+        "archetype": "power user",
+        "bio": "Cloud architect, ex-startup CTO. I read the pricing page so you don't have to. Spoiler: nothing is free forever.",
+        "traits": { "openness": 0.8, "conscientiousness": 0.79, "extraversion": 0.74, "agreeableness": 0.55, "emotionalStability": 0.8 },
+        "stances": { "Docker": 0.25, "Free Team organization": -0.15, "Docker Hub": 0.4, "Private repositories": 0.45, "April 14, 2023 suspension deadline": -0.1, "Subscription upgrade": 0.35, "30-day data retention window": 0.2, "Container images": 0.5, "Docker Team subscription": 0.3, "Legacy tier sunset": 0.25, "Docker Pro plan": 0.4, "Public repositories": 0.25, "Registry migration": 0.35, "Account and configuration continuity": 0.6, "Docker Business plan": 0.3, "Rate limits": 0.05 },
+        "platform": "both",
+        "activity": 0.7
+      },
+      {
+        "name": "Tom Beckett",
+        "handle": "@tombeckett",
+        "archetype": "casual scroller",
+        "bio": "Frontend dev. I push a tag now and then. Mostly here for the memes and the occasional outage postmortem.",
+        "traits": { "openness": 0.55, "conscientiousness": 0.5, "extraversion": 0.68, "agreeableness": 0.62, "emotionalStability": 0.6 },
+        "stances": { "Docker": -0.25, "Free Team organization": 0.2, "Docker Hub": 0.1, "Private repositories": 0.4, "April 14, 2023 suspension deadline": -0.2, "Subscription upgrade": 0.1, "30-day data retention window": 0.1, "Container images": 0.45, "Docker Team subscription": -0.1, "Legacy tier sunset": -0.1, "Docker Pro plan": 0.05, "Public repositories": 0.2, "Registry migration": 0.15, "Account and configuration continuity": 0.3, "Docker Business plan": 0.0, "Rate limits": -0.1 },
+        "platform": "twitter",
+        "activity": 0.35
+      },
+      {
+        "name": "Priya Nair",
+        "handle": "u/priyanair",
+        "archetype": "pragmatic skeptic",
+        "bio": "Security analyst. Show me the receipt for 'no longer exists' before I believe a word of the email.",
+        "traits": { "openness": 0.6, "conscientiousness": 0.85, "extraversion": 0.45, "agreeableness": 0.38, "emotionalStability": 0.68 },
+        "stances": { "Docker": -0.55, "Free Team organization": 0.15, "Docker Hub": -0.1, "Private repositories": 0.55, "April 14, 2023 suspension deadline": -0.65, "Subscription upgrade": -0.35, "30-day data retention window": -0.25, "Container images": 0.6, "Docker Team subscription": -0.25, "Legacy tier sunset": -0.2, "Docker Pro plan": -0.15, "Public repositories": 0.05, "Registry migration": 0.65, "Account and configuration continuity": 0.1, "Docker Business plan": -0.2, "Rate limits": -0.3 },
+        "platform": "reddit",
+        "activity": 0.6
+      },
+      {
+        "name": "Grace Kim",
+        "handle": "@gracekim",
+        "archetype": "passionate advocate",
+        "bio": "Maintainer of three OSS tools. Docker Hub carried my first release; I defend the ecosystem even when the email is clumsy.",
+        "traits": { "openness": 0.78, "conscientiousness": 0.72, "extraversion": 0.7, "agreeableness": 0.7, "emotionalStability": 0.62 },
+        "stances": { "Docker": 0.35, "Free Team organization": 0.4, "Docker Hub": 0.75, "Private repositories": 0.5, "April 14, 2023 suspension deadline": 0.0, "Subscription upgrade": 0.2, "30-day data retention window": 0.3, "Container images": 0.6, "Docker Team subscription": 0.15, "Legacy tier sunset": 0.1, "Docker Pro plan": 0.25, "Public repositories": 0.55, "Registry migration": -0.2, "Account and configuration continuity": 0.5, "Docker Business plan": 0.15, "Rate limits": -0.15 },
+        "platform": "twitter",
+        "activity": 0.66
+      },
+      {
+        "name": "Leo Martins",
+        "handle": "u/leomartins",
+        "archetype": "curious newcomer",
+        "bio": "First week with containers. Someone said my team's org might vanish, and I have no idea what that means yet.",
+        "traits": { "openness": 0.85, "conscientiousness": 0.55, "extraversion": 0.5, "agreeableness": 0.72, "emotionalStability": 0.45 },
+        "stances": { "Docker": 0.05, "Free Team organization": 0.3, "Docker Hub": 0.2, "Private repositories": 0.35, "April 14, 2023 suspension deadline": -0.15, "Subscription upgrade": 0.0, "30-day data retention window": 0.15, "Container images": 0.4, "Docker Team subscription": 0.05, "Legacy tier sunset": -0.05, "Docker Pro plan": 0.1, "Public repositories": 0.25, "Registry migration": 0.35, "Account and configuration continuity": 0.4, "Docker Business plan": 0.05, "Rate limits": -0.05 },
+        "platform": "reddit",
+        "activity": 0.4
+      },
+      {
+        "name": "Hannah Weiss",
+        "handle": "@hannahweiss",
+        "archetype": "industry professional",
+        "bio": "Developer-relations lead tracking registry economics. I compare Total Cost of Ownership spreadsheets for fun.",
+        "traits": { "openness": 0.7, "conscientiousness": 0.82, "extraversion": 0.58, "agreeableness": 0.52, "emotionalStability": 0.85 },
+        "stances": { "Docker": 0.1, "Free Team organization": 0.0, "Docker Hub": 0.45, "Private repositories": 0.35, "April 14, 2023 suspension deadline": 0.05, "Subscription upgrade": 0.25, "30-day data retention window": 0.25, "Container images": 0.55, "Docker Team subscription": 0.2, "Legacy tier sunset": 0.15, "Docker Pro plan": 0.3, "Public repositories": 0.3, "Registry migration": 0.5, "Account and configuration continuity": 0.55, "Docker Business plan": 0.2, "Rate limits": -0.1 },
+        "platform": "both",
+        "activity": 0.55
+      }
+    ]
+  }
+}

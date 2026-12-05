@@ -1,0 +1,841 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_770c7b53",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: redis-licensing",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3625,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 29,
+            "totalPosts": 18,
+            "totalEngagement": -6,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 3,
+                "reddit": 4,
+                "engagement": -1,
+                "sentimentByEntity": {
+                  "Redis": 0.08,
+                  "Competitive offering": 0,
+                  "RSALv2": 0.08,
+                  "SSPLv1": 0.21
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 1,
+                "reddit": 5,
+                "engagement": 0,
+                "sentimentByEntity": {
+                  "Redis": 0.05,
+                  "RSALv2": 0,
+                  "SSPLv1": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 3,
+                "reddit": 3,
+                "engagement": -5,
+                "sentimentByEntity": {
+                  "Redis": 0,
+                  "RSALv2": 0,
+                  "SSPLv1": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "Redis",
+                "type": "org",
+                "first": 0.08,
+                "last": 0,
+                "delta": -0.08,
+                "volume": 14,
+                "peakRound": 2,
+                "direction": "down"
+              },
+              {
+                "entity": "RSALv2",
+                "type": "topic",
+                "first": 0.08,
+                "last": 0,
+                "delta": -0.08,
+                "volume": 8,
+                "peakRound": 1,
+                "direction": "down"
+              },
+              {
+                "entity": "SSPLv1",
+                "type": "topic",
+                "first": 0.21,
+                "last": 0,
+                "delta": -0.21,
+                "volume": 8,
+                "peakRound": 1,
+                "direction": "down"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "Redis",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.08
+                  },
+                  {
+                    "round": 2,
+                    "value": 0.05
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Redis Community Edition",
+                "type": "product",
+                "curve": []
+              },
+              {
+                "entity": "RSALv2",
+                "type": "topic",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.08
+                  },
+                  {
+                    "round": 2,
+                    "value": 0
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "SSPLv1",
+                "type": "topic",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.21
+                  },
+                  {
+                    "round": 2,
+                    "value": 0
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "BSD 3-Clause License",
+                "type": "topic",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Redis",
+              "slope": -0.04,
+              "direction": "down",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": -0.04
+                },
+                {
+                  "round": 5,
+                  "value": -0.08
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0.08,
+                "p50": 0.08,
+                "p90": 0.08
+              },
+              {
+                "round": 2,
+                "p10": 0.05,
+                "p50": 0.05,
+                "p90": 0.05
+              },
+              {
+                "round": 3,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 4,
+                "p10": -0.07,
+                "p50": -0.01,
+                "p90": 0.03
+              },
+              {
+                "round": 5,
+                "p10": -0.12,
+                "p50": -0.04,
+                "p90": 0.03
+              }
+            ],
+            "momentum": {
+              "firstHalf": -1,
+              "secondHalf": -5,
+              "pct": -4,
+              "trend": "cooling"
+            },
+            "controversy": {
+              "score": 18,
+              "label": "low-stakes",
+              "drivers": [
+                {
+                  "label": "polarization 44/100",
+                  "value": 0.44,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts 0%",
+                  "value": 0,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Redis",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Redis",
+                  "size": 0,
+                  "share": 0,
+                  "avgStance": 0,
+                  "posts": 0,
+                  "engagement": 0,
+                  "leaders": [],
+                  "quotes": [],
+                  "sentimentByRound": []
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Redis",
+                  "size": 7,
+                  "share": 0.88,
+                  "avgStance": -0.56,
+                  "posts": 15,
+                  "engagement": -4,
+                  "leaders": [
+                    {
+                      "handle": "u/tomas_asks",
+                      "archetype": "pragmatic skeptic",
+                      "stance": -0.5,
+                      "posts": 2,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "@grace_procurement",
+                      "archetype": "industry professional",
+                      "stance": -0.48,
+                      "posts": 4,
+                      "engagement": 0
+                    },
+                    {
+                      "handle": "@priya_builds",
+                      "archetype": "power user",
+                      "stance": -0.7,
+                      "posts": 3,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_6",
+                      "by": "@grace_procurement",
+                      "name": "Grace Okafor",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "The announcement frames this as \"nothing changes for internal use\", which is true on its face. But the only sanctioned way to sell hosted Redis is now a Redis partnership, and the definition of a competitive offering…",
+                      "sentiment": 0,
+                      "attrSentiment": -0.32,
+                      "engagement": -1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_1",
+                      "by": "u/tomas_asks",
+                      "name": "Tomás Herrera",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it yourself\" vs \"sell it…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0
+                    },
+                    {
+                      "round": 2,
+                      "value": 0.06
+                    },
+                    {
+                      "round": 3,
+                      "value": 0.11
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": -0.1,
+                  "posts": 3,
+                  "engagement": 0,
+                  "leaders": [
+                    {
+                      "handle": "u/newb_noah",
+                      "archetype": "curious newcomer",
+                      "stance": -0.1,
+                      "posts": 3,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_11",
+                      "by": "u/newb_noah",
+                      "name": "Noah Bergström",
+                      "plat": "rd",
+                      "round": 2,
+                      "body": "Reading older threads: RedisJSON and the rest of Stack have been under RSALv2/SSPLv1 since 2022, and now the plan is to fold them into core for Redis 8 and kill Stack. Does that mean the thing I downloaded as \"Redis\"…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 2,
+                      "value": 0
+                    },
+                    {
+                      "round": 3,
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.44,
+              "verdict": "0 supporters vs 7 opponents around Redis (1 still undecided) — the population is splitting into camps."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 7,
+                "redditPosts": 12,
+                "twitterEngagement": -3,
+                "redditEngagement": -1,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "RSALv2",
+                  "twitter": 0.16,
+                  "reddit": 0.03,
+                  "divergence": 0.13,
+                  "twPosts": 2,
+                  "rdPosts": 6
+                },
+                {
+                  "entity": "SSPLv1",
+                  "twitter": 0.08,
+                  "reddit": 0,
+                  "divergence": 0.08,
+                  "twPosts": 4,
+                  "rdPosts": 4
+                },
+                {
+                  "entity": "Redis",
+                  "twitter": 0.08,
+                  "reddit": 0.03,
+                  "divergence": 0.05,
+                  "twPosts": 4,
+                  "rdPosts": 10
+                },
+                {
+                  "entity": "Competitive offering",
+                  "twitter": null,
+                  "reddit": 0.05,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 3
+                }
+              ],
+              "maxDivergence": {
+                "entity": "RSALv2",
+                "value": 0.13
+              }
+            },
+            "timeline": [],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_2",
+                  "by": "@elise_defends",
+                  "name": "Elise Koen",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "Redis was the default cache because it was boring and free under BSD. Today it became source-available under two licences that both let Redis decide who gets to compete with it. Calling that \"community edition\" does…",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_8",
+                  "by": "@priya_builds",
+                  "name": "Priya Raghavan",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "The part that will bite us is the boundary of \"internal\". We run Redis for three product teams and one of them is a separate legal entity with its own P&L. The announcement says an organisation includes affiliates and…",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 0,
+                  "kind": "comment"
+                },
+                {
+                  "id": "po_14",
+                  "by": "@mfeld",
+                  "name": "Marcus Feld",
+                  "plat": "tw",
+                  "round": 3,
+                  "body": "We run roughly 400 Redis nodes. From 7.4 the default download is no longer BSD, so every future upgrade becomes a licence decision, not just an ops decision. Pinning on 7.2 forever is not a strategy — security patches…",
+                  "sentiment": 0,
+                  "attrSentiment": 0.32,
+                  "engagement": -1,
+                  "kind": "post"
+                }
+              ],
+              "negative": [
+                {
+                  "id": "po_6",
+                  "by": "@grace_procurement",
+                  "name": "Grace Okafor",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "The announcement frames this as \"nothing changes for internal use\", which is true on its face. But the only sanctioned way to sell hosted Redis is now a Redis partnership, and the definition of a competitive offering…",
+                  "sentiment": 0,
+                  "attrSentiment": -0.32,
+                  "engagement": -1,
+                  "kind": "post"
+                }
+              ],
+              "mixed": [
+                {
+                  "id": "po_1",
+                  "by": "u/tomas_asks",
+                  "name": "Tomás Herrera",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it yourself\" vs \"sell it…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_11",
+                  "by": "u/newb_noah",
+                  "name": "Noah Bergström",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Reading older threads: RedisJSON and the rest of Stack have been under RSALv2/SSPLv1 since 2022, and now the plan is to fold them into core for Redis 8 and kill Stack. Does that mean the thing I downloaded as \"Redis\"…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_3",
+                  "by": "@elise_defends",
+                  "name": "Elise Koen",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Every major licence change like this ends with someone else maintaining the last permissively licensed tree. We did it before and we will do it again. If you maintain infrastructure, start budgeting engineer-time for…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 1
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "u/tomas_asks",
+                "archetype": "pragmatic skeptic",
+                "posts": 2,
+                "engagement": 1
+              },
+              {
+                "handle": "@priya_builds",
+                "archetype": "power user",
+                "posts": 3,
+                "engagement": 0
+              },
+              {
+                "handle": "u/danw_hits",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "@sofiamemes",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "u/newb_noah",
+                "archetype": "curious newcomer",
+                "posts": 3,
+                "engagement": 0
+              },
+              {
+                "handle": "@grace_procurement",
+                "archetype": "industry professional",
+                "posts": 4,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_1",
+                "by": "u/tomas_asks",
+                "plat": "rd",
+                "round": 1,
+                "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_11",
+                "by": "u/newb_noah",
+                "plat": "rd",
+                "round": 2,
+                "body": "Reading older threads: RedisJSON and the rest of Stack have been under RSALv2/SSPLv1 since 2022, and now the plan is to fold them into core for Redis 8 and kill Stack. Does that mean the thing I…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_5",
+                "by": "@grace_procurement",
+                "plat": "tw",
+                "round": 1,
+                "body": "Procurement note for anyone running an approved-licence list: RSALv2 and SSPLv1 are not OSI-approved, so most corporate OSS policies will not clear them automatically. Expect a legal review before…",
+                "engagement": 1,
+                "sentiment": 0.16
+              },
+              {
+                "id": "po_10",
+                "by": "u/tomas_asks",
+                "plat": "rd",
+                "round": 2,
+                "body": "Agreed on the funnel point. One correction though: under RSALv2 you cannot offer it as a managed service at all, while SSPLv1 technically lets you, provided you publish the source of the entire…",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_12",
+                "by": "@grace_procurement",
+                "plat": "tw",
+                "round": 2,
+                "body": "Worse for procurement: SSPLv1 is AGPL-derived with Section 13 rewritten to swallow the whole service. A vendor embedding Redis in a managed offering must open its entire stack, not just the cache.…",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_13",
+                "by": "@grace_procurement",
+                "plat": "rd",
+                "round": 2,
+                "body": "To answer the student question: a free, non-commercial side project that you host yourself is almost certainly fine under both licences. The moment you charge anyone, or expose it as a service to…",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_16",
+                "by": "@priya_builds",
+                "plat": "rd",
+                "round": 3,
+                "body": "The RSALv2/SSPL split is exactly the part people skip. RSALv2 forbids the managed offering outright; SSPLv1 permits it only if you publish the entire service stack. Neither is a comfort blanket. For…",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_19",
+                "by": "u/newb_noah",
+                "plat": "rd",
+                "round": 3,
+                "body": "The FAQ says I can no longer use \"Redis\" or \"for Redis\" in a product name but can call something Redis-compatible. Does that apply to tutorials, example configs, client wrappers and side projects…",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_2",
+                "by": "@elise_defends",
+                "plat": "tw",
+                "round": 1,
+                "body": "Redis was the default cache because it was boring and free under BSD. Today it became source-available under two licences that both let Redis decide who gets to compete with it. Calling that…",
+                "engagement": 0,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_3",
+                "by": "@elise_defends",
+                "plat": "rd",
+                "round": 1,
+                "body": "Every major licence change like this ends with someone else maintaining the last permissively licensed tree. We did it before and we will do it again. If you maintain infrastructure, start budgeting…",
+                "engagement": 0,
+                "sentiment": 0
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_6",
+                "entity": "Redis",
+                "from": -0.85,
+                "to": -0.73
+              },
+              {
+                "personaId": "p_8",
+                "entity": "SSPLv1",
+                "from": -0.85,
+                "to": -0.73
+              },
+              {
+                "personaId": "p_7",
+                "entity": "RSALv2",
+                "from": -0.3,
+                "to": -0.24
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Redis",
+                "from": -0.4,
+                "to": -0.46
+              },
+              {
+                "personaId": "p_1",
+                "entity": "BSD 3-Clause License",
+                "from": 0.8,
+                "to": 0.76
+              },
+              {
+                "personaId": "p_4",
+                "entity": "BSD 3-Clause License",
+                "from": 0.58,
+                "to": 0.62
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Redis",
+                "from": -0.72,
+                "to": -0.69
+              },
+              {
+                "personaId": "p_1",
+                "entity": "RSALv2",
+                "from": -0.8,
+                "to": -0.77
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "Redis",
+              "posts": [
+                {
+                  "id": "po_14",
+                  "by": "@mfeld",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": -1,
+                  "body": "We run roughly 400 Redis nodes. From 7.4 the default download is no longer BSD, so every future upgrade becomes a licence decision, not just an ops decision. Pinning on 7.2 forever is not a strategy…"
+                },
+                {
+                  "id": "po_2",
+                  "by": "@elise_defends",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "Redis was the default cache because it was boring and free under BSD. Today it became source-available under two licences that both let Redis decide who gets to compete with it. Calling that…"
+                },
+                {
+                  "id": "po_6",
+                  "by": "@grace_procurement",
+                  "plat": "rd",
+                  "sentiment": -0.32,
+                  "engagement": -1,
+                  "body": "The announcement frames this as \"nothing changes for internal use\", which is true on its face. But the only sanctioned way to sell hosted Redis is now a Redis partnership, and the definition of a…"
+                }
+              ]
+            },
+            {
+              "entity": "Redis Community Edition",
+              "posts": []
+            },
+            {
+              "entity": "RSALv2",
+              "posts": [
+                {
+                  "id": "po_5",
+                  "by": "@grace_procurement",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 1,
+                  "body": "Procurement note for anyone running an approved-licence list: RSALv2 and SSPLv1 are not OSI-approved, so most corporate OSS policies will not clear them automatically. Expect a legal review before…"
+                },
+                {
+                  "id": "po_1",
+                  "by": "u/tomas_asks",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 1,
+                  "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it…"
+                },
+                {
+                  "id": "po_10",
+                  "by": "u/tomas_asks",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "Agreed on the funnel point. One correction though: under RSALv2 you cannot offer it as a managed service at all, while SSPLv1 technically lets you, provided you publish the source of the entire…"
+                }
+              ]
+            },
+            {
+              "entity": "SSPLv1",
+              "posts": [
+                {
+                  "id": "po_5",
+                  "by": "@grace_procurement",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 1,
+                  "body": "Procurement note for anyone running an approved-licence list: RSALv2 and SSPLv1 are not OSI-approved, so most corporate OSS policies will not clear them automatically. Expect a legal review before…"
+                },
+                {
+                  "id": "po_1",
+                  "by": "u/tomas_asks",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 1,
+                  "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it…"
+                },
+                {
+                  "id": "po_10",
+                  "by": "u/tomas_asks",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "Agreed on the funnel point. One correction though: under RSALv2 you cannot offer it as a managed service at all, while SSPLv1 technically lets you, provided you publish the source of the entire…"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:22:27.933Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

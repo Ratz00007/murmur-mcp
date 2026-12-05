@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_14", "body": "Half the list price is not a gift when the old SnS line item disappears and the entire install base moves to recurring. Show the five-year TCO, not the headline." },
+        { "type": "quote", "parent": "po_15", "body": "Simpler SKUs, yes. Fewer choices dressed up as a win. vSphere Foundation plus the vSAN add-on is the old bundle with the perpetual exit door welded shut." }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "post", "body": "Partner reality check: the quote tool and the credit ledger decide QBR, not the blog post. If your customers carry unredeemed HPP/SPP balances, get the redemption terms in writing this week." },
+        { "type": "comment", "parent": "po_12", "body": "From the partner side, the validated endpoint list is also a margin map. Which endpoints qualify decides where we can resell and where the deal has to go direct. Broadcom controls the route to market as much as the license." },
+        { "type": "upvote", "parent": "po_8" }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "\"Support as defined in contractual commitments\" is the sentence that matters", "body": "The announcement repeats that support continues \"as defined in contractual commitments.\" That is the only promise that survives the end of SnS sales.\n\nSo the question is not whether you can renew SnS. You cannot. The question is what your existing contract actually guarantees: response times, severity coverage, named engineers, and whether any of it survives a trade-in to subscription.\n\nPull the contract, not the FAQ. The FAQ is marketing; the contract is the commitment." }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "quote", "parent": "po_7", "body": "This. Portability plus a halved entry price plus bundled lifecycle support is the strongest enterprise offer VMware has put out since the acquisition closed." },
+        { "type": "post", "body": "If you are still on perpetual, do not panic-buy. Ask for the upgrade pricing incentive in writing, check your effective date, then decide. Subscription done right is leverage, not lock-in." }
+      ]
+    }
+  ]
+}

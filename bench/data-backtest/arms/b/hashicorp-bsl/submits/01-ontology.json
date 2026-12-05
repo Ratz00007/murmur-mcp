@@ -1,0 +1,257 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "HashiCorp",
+        "type": "org",
+        "description": "Infrastructure software company founded by Armon Dadgar and Mitchell; announces it is changing the source code license of its products from MPL 2.0 to BSL 1.1 on all future releases.",
+        "salience": 1.0,
+        "anchors": [
+          "Announces changing its source code license from Mozilla Public License v2.0 (MPL 2.0) to the Business Source License (BSL, also known as BUSL) v1.1 on all future releases of HashiCorp products.",
+          "States HashiCorp APIs, SDKs, and almost all other libraries will remain MPL 2.0.",
+          "Says it invests tens of millions of dollars in research and development in its open source products annually.",
+          "Will continue to publish source code and updates for HashiCorp products to its GitHub repository and distribution channels."
+        ],
+        "motives": [
+          "Ensure continued investment in its community and freely available products.",
+          "Stop vendors from using its OSS and community work for their own commercial goals without material contributions back.",
+          "Preserve its original open-source goals while gaining more control over commercialization."
+        ]
+      },
+      {
+        "name": "Armon Dadgar",
+        "type": "person",
+        "description": "Co-founder of HashiCorp (founded with Mitchell) and author of the announcement adopting the Business Source License.",
+        "salience": 0.85,
+        "anchors": [
+          "Authored the announcement 'HashiCorp adopts Business Source License'.",
+          "Writes 'When Mitchell and I founded HashiCorp, we made the decision to make our products open source because of a few key beliefs'."
+        ],
+        "motives": [
+          "Articulate why HashiCorp is moving from MPL 2.0 to BSL 1.1.",
+          "Minimize impact on community, partners, and customers."
+        ]
+      },
+      {
+        "name": "Mitchell Hashimoto",
+        "type": "person",
+        "description": "Co-founder of HashiCorp, referenced by Armon Dadgar as the other founder ('Mitchell and I founded HashiCorp').",
+        "salience": 0.6,
+        "anchors": [
+          "Referred to as 'Mitchell', co-founder of HashiCorp alongside Armon Dadgar."
+        ],
+        "motives": [
+          "Co-founded HashiCorp on the belief in freely available source code."
+        ]
+      },
+      {
+        "name": "Business Source License 1.1",
+        "type": "topic",
+        "description": "Source-available license (BSL, also known as BUSL) v1.1 adopted by HashiCorp; allows copying, modification, redistribution, non-commercial use, and commercial use under specific conditions.",
+        "salience": 0.95,
+        "anchors": [
+          "Described as 'a source-available license that allows copying, modification, redistribution, non-commercial use, and commercial use under specific conditions'.",
+          "Being adopted by HashiCorp in place of MPL 2.0 on all future releases of HashiCorp products.",
+          "Developed in 2013 by MariaDB; also used by Couchbase, Cockroach Labs, and Sentry.",
+          "HashiCorp's implementation includes additional usage grants that allow broadly permissive use of its source code."
+        ],
+        "motives": [
+          "Enable the commercial sponsor to have more control around commercialization.",
+          "Let HashiCorp share source code widely for free use while restricting competitive offerings."
+        ]
+      },
+      {
+        "name": "Mozilla Public License v2.0",
+        "type": "topic",
+        "description": "The open source license HashiCorp products were previously released under; being replaced by BSL 1.1 for future releases, while APIs, SDKs, and most libraries remain MPL 2.0.",
+        "salience": 0.8,
+        "anchors": [
+          "HashiCorp is changing its source code license from Mozilla Public License v2.0 (MPL 2.0) to BSL 1.1 on all future releases.",
+          "HashiCorp APIs, SDKs, and almost all other libraries will remain MPL 2.0."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Open source",
+        "type": "idea",
+        "description": "Model of freely available source code that HashiCorp says it believes in; the announcement argues commercial open source models need to evolve.",
+        "salience": 0.7,
+        "anchors": [
+          "HashiCorp states it believes strongly in freely available source code so practitioners can download, inspect, and solve their own problems.",
+          "Claims open source has reduced the barrier to copying innovation and selling it through existing distribution channels.",
+          "Says many vendors have shifted increasingly to closed source for this reason, but it did not feel that would preserve its original goals."
+        ],
+        "motives": [
+          "Keep source code freely downloadable, inspectable, and redistributable."
+        ]
+      },
+      {
+        "name": "Commercial open source",
+        "type": "idea",
+        "description": "Business model in which companies fund open source products via commercial customers; HashiCorp says such models need to evolve for the ecosystem to keep providing open software.",
+        "salience": 0.75,
+        "anchors": [
+          "HashiCorp states 'we believe commercial open source models need to evolve for the ecosystem to continue providing open, freely available software'.",
+          "Its open source model was made possible by thousands of commercial customers who partner on mission-critical infrastructure.",
+          "Investment of tens of millions of dollars in R&D annually is funded by commercial efforts."
+        ],
+        "motives": [
+          "Sustain funding for open source products through commercial customers."
+        ]
+      },
+      {
+        "name": "Competitive offerings",
+        "type": "topic",
+        "description": "Competing vendor services built on HashiCorp's community products; the announced change is intended to stop such vendors from incorporating future releases, fixes, or patches.",
+        "salience": 0.8,
+        "anchors": [
+          "End users may copy, modify, and redistribute the code except where providing a competitive offering to HashiCorp.",
+          "Vendors who provide competitive services built on HashiCorp community products will no longer be able to incorporate future releases, bug fixes, or security patches.",
+          "HashiCorp says some vendors take advantage of pure OSS models and community work for their own commercial goals without material contributions back."
+        ],
+        "motives": [
+          "Prevent vendors from building competing commercial services on HashiCorp's OSS without contributing back."
+        ]
+      },
+      {
+        "name": "Cloud service providers",
+        "type": "org",
+        "description": "Cloud providers with which HashiCorp says it partners closely for tight integration; HashiCorp commits to continuing deep support for mutual technologies.",
+        "salience": 0.55,
+        "anchors": [
+          "HashiCorp says its approach enabled it to partner closely with cloud providers to enable tight integration for joint users and customers.",
+          "It will continue to work closely with cloud service providers to ensure deep support for mutual technologies."
+        ],
+        "motives": [
+          "Maintain tight product integrations and joint customer support with HashiCorp."
+        ]
+      },
+      {
+        "name": "Technology partners",
+        "type": "org",
+        "description": "Hundreds of technology partners HashiCorp works closely with; partners can continue to build integrations for joint customers under the new license.",
+        "salience": 0.5,
+        "anchors": [
+          "HashiCorp works closely with hundreds of other technology partners.",
+          "Partners can continue to build integrations for joint customers."
+        ],
+        "motives": [
+          "Continue building integrations around HashiCorp products for shared customers."
+        ]
+      },
+      {
+        "name": "MariaDB",
+        "type": "org",
+        "description": "Company credited with developing the Business Source License in 2013, cited by HashiCorp as following a similar path.",
+        "salience": 0.4,
+        "anchors": [
+          "Cited as having developed the Business Source License in 2013."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Couchbase",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having followed a similar licensing path to BSL.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Couchbase, Cockroach Labs, Sentry, and MariaDB that developed or use the license."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Cockroach Labs",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having followed a similar licensing path to BSL.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Couchbase, Cockroach Labs, Sentry, and MariaDB."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Sentry",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having followed a similar licensing path to BSL.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Couchbase, Cockroach Labs, Sentry, and MariaDB."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Confluent",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having adopted alternative licenses that include restrictions on commercial usage.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Confluent, MongoDB, Elastic, and Redis Labs that adopted alternative licenses restricting commercial usage."
+        ],
+        "motives": []
+      },
+      {
+        "name": "MongoDB",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having adopted alternative licenses that include restrictions on commercial usage.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Confluent, MongoDB, Elastic, and Redis Labs."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Elastic",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having adopted alternative licenses that include restrictions on commercial usage.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Confluent, MongoDB, Elastic, and Redis Labs."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Labs",
+        "type": "org",
+        "description": "Company cited by HashiCorp as having adopted alternative licenses that include restrictions on commercial usage.",
+        "salience": 0.35,
+        "anchors": [
+          "Listed among companies including Confluent, MongoDB, Elastic, and Redis Labs."
+        ],
+        "motives": []
+      },
+      {
+        "name": "GitHub",
+        "type": "product",
+        "description": "Distribution channel where HashiCorp will continue publishing source code and updates for its products.",
+        "salience": 0.45,
+        "anchors": [
+          "HashiCorp will continue to publish source code and updates for its products to its GitHub repository and distribution channels."
+        ],
+        "motives": []
+      },
+      {
+        "name": "HashiCorp APIs, SDKs, and libraries",
+        "type": "product",
+        "description": "HashiCorp's APIs, SDKs, and almost all other libraries, which will remain under MPL 2.0 after the license change.",
+        "salience": 0.6,
+        "anchors": [
+          "HashiCorp APIs, SDKs, and almost all other libraries will remain MPL 2.0."
+        ],
+        "motives": []
+      },
+      {
+        "name": "Community and contributors",
+        "type": "org",
+        "description": "Users, contributors, partners, and customers who participate in and benefit from HashiCorp product work; HashiCorp says its commitment to them has not changed.",
+        "salience": 0.6,
+        "anchors": [
+          "Describes a large community of users, contributors, partners, and customers who participate in and benefit from work on HashiCorp products.",
+          "Says 'Our commitment to our community, partners, and customers has not changed'."
+        ],
+        "motives": [
+          "Continue using, inspecting, modifying, and redistributing HashiCorp source code."
+        ]
+      }
+    ]
+  }
+}

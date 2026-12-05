@@ -1,0 +1,30 @@
+{
+  "generations": [
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "We moderate a 400k-sub community on Toolbox and bots. This pricing change breaks our stack.", "body": "Reddit says mod tools keep free access, but the API limits and the new terms pull the bots we rely on into scope. We run automod helpers, removal-reason bots and a wiki bot; if any of them crosses the free band the per-call price applies to everything above it. Third-party apps handle a chunk of mod actions, and first-party mobile mod tools are not there yet. Some of us will take the sub private before we pay to volunteer." },
+        { "type": "post", "platform": "reddit", "title": "When Apollo and Sync close, moderators lose their best mobile interface too", "body": "A lot of mod work happens on phones. When the third-party clients die, the remaining first-party app has to carry all of it. Reddit says better mobile moderation is coming; communities cannot hold that thought for months while the queue fills up." }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "post", "body": "$0.24 per 1K API calls is not a rounding error for a client with millions of daily users. Multiply it out and the annual bill is bigger than the company's revenue. That is not a tier, it is a closure order." },
+        { "type": "post", "body": "The quiet part is the unauthenticated limit: 10 requests a minute. Small tools without OAuth are throttled before they start, while anything with a client id gets 100. That is a wall dressed up as a free tier." }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "post", "body": "I only open Reddit because of Apollo. If Apollo dies I am not downloading the official app, I just will not be here. Charge the big apps all you like, you are still losing the people like me." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Free bots stay, but the free rate limit is the trap", "body": "I run a moderation bot for a dozen small subs. It is non-commercial and free, so I appreciated the reassurance. Then I read the free tier: 10 queries a minute unauthenticated, 100 with OAuth. A bot doing anything useful crosses that fast, and every call above it is metered. Contact-us is not a business model for a volunteer tool." }
+      ]
+    }
+  ]
+}

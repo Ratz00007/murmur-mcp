@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "reply", "parent": "po_5", "body": "@hannahweiss The continuity clause is doing heavy lifting here. If account, images and repos really survive intact, upgrading is the boring path - which is probably why they bothered to promise it in writing." },
+        { "type": "comment", "parent": "po_4", "body": "Short version: your images are not deleted on day one. If your team misses the deadline, the org loses paid features, Docker keeps the data for 30 days, and you can still pull private images out to another registry during that window. Run the export test now, before anyone panics - a registry mirror is a weekend project if you start early." }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "comment", "parent": "po_2", "body": "'Forced conversion' is generous. A tier that 'no longer exists' cannot be forcibly converted - it can only be terminated. Read the notice again: suspension April 14, deletion 30 days later. They are not selling you anything, they are switching off a legacy entitlement and offering a paid replacement. That distinction matters because 'upgrade or lose access' is a retention tactic, not a product decision." },
+        { "type": "upvote", "parent": "po_4" }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        { "type": "comment", "parent": "po_6", "body": "Thank you, this is the first comment that made the digest-versus-tag thing click. So if our CI references images by mutable tag, moving registries means rewriting every pipeline reference. Can you retrofit digest pinning without rebuilding every image, or is that a rebuild-the-world job?" },
+        { "type": "upvote", "parent": "po_2" }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "reply", "parent": "po_1", "body": "@sofiarun Agree, and the budget line is the quiet part. Nobody models 'vendor changes the tier structure' as a line item. The 30-day window exists so the decision feels reversible - that is the design, not an accident." },
+        { "type": "comment", "parent": "po_4", "body": "Adding one practical note: grep your CI configs and base-image FROM lines for registry hostnames before you touch anything. That tells you the real blast radius in ten minutes. Pulling images out works, but retagging and re-pushing is where teams lose a weekend." }
+      ]
+    }
+  ]
+}

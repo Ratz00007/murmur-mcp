@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_7", "body": "Partner call notes will not say the quiet part: this is a repricing of every install base. Halve the VCF list price, kill perpetual SnS, and every renewal becomes a new negotiation. Model that first." },
+        { "type": "post", "body": "If your org sits on unredeemed HPP/SPP credits, today is the day you find out what they are actually worth. \"We will work with customers\" is not a number." }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "upvote", "parent": "po_8" },
+        { "type": "comment", "parent": "po_8", "body": "Agreed on the credit terms being the real story. One addendum: watch whether vSphere Foundation plus the vSAN add-on prices inside the old vCloud Suite band. If it does, the simplification is a genuine win for mid-market, not just packaging." },
+        { "type": "post", "platform": "reddit", "title": "The BYOS validation list is the actual contract", "body": "Everyone is celebrating bring-your-own-subscription as portability. Read it again: portability applies to \"VMware validated hybrid cloud endpoints.\" That means Broadcom decides where your subscription is allowed to run.\n\nAsk for the validated endpoint list, the recertification cadence, and what happens if an endpoint loses validation mid-term. Until those answers exist, treat BYOS as a pilot carve-out, not a right." }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Trade-in math is where the incentive lives, so demand the formula", "body": "Broadcom says it will help customers trade in perpetual products for subscription with \"upgrade pricing incentives,\" and without collecting the old licenses.\n\nFine. Then publish the exchange rate. What credit does a perpetual vSphere entitlement with active SnS convert to, against VCF or vSphere Foundation subscription? Per socket? Per core? With or without the support tier?\n\nIf the formula stays private, the incentive is whatever the rep needs it to be this quarter." }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "reply", "parent": "po_7", "body": "Finally. Half the list price, bundled support, and BYOS portability. The people mourning perpetual are defending a model that was never coming back." },
+        { "type": "post", "body": "vSphere Foundation plus the vSAN Max add-on is the cleanest mid-market package VMware has shipped in years. Simpler SKUs, better ops, lower entry price. That is what listening to customers looks like." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "like", "parent": "po_9" },
+        { "type": "reply", "parent": "po_7", "body": "wait i barely understand this but \"archive everything before feb 9\" sounds stressful. are the little apps really just gone?" }
+      ]
+    },
+    {
+      "persona": "p_4",
+      "actions": [
+        { "type": "comment", "parent": "po_10", "body": "Agreed, and the reproducibility angle compounds it. Independent verification of platform claims depends on data access that a basic tier may not grant at all." },
+        { "type": "upvote", "parent": "po_10" }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "reply", "parent": "po_7", "body": "Archiving is individual triage. The structural fix is collective: researchers and journalists need a documented, affordable access path, not a scramble before a deadline." },
+        { "type": "comment", "parent": "po_3", "body": "Exactly. The field does not go quiet because the questions stop mattering; it goes quiet because the data moves behind a paywall." }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        { "type": "reply", "parent": "po_6", "body": "same. there was one app i literally opened every day. hoping whoever made it figures something out." },
+        { "type": "like", "parent": "po_9" }
+      ]
+    }
+  ]
+}

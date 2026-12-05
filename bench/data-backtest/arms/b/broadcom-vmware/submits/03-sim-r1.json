@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "post", "body": "Broadcom just ended sale of perpetual VMware licenses and SnS renewals. If your VCF renewal was on the roadmap, it isn't anymore. Budget for subscription or start your exit plan today." },
+        { "type": "post", "body": "The \"trade-in\" program is a leveraged buyout of your install base. Effective dates vary, incentives are vague, and nothing here is free. Read the fine print before you talk to your rep." }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "VCF list price cut in half, portfolio collapses to two primary offers", "body": "Reading the announcement closely: VMware Cloud Foundation keeps its flagship slot but the subscription list price is halved, with enhanced support and lifecycle management folded in. vSphere Foundation is the new mid-market play and vSAN is an add-on that includes vSAN Max.\n\nFor teams drowning in SKUs this is genuinely good. Two offers, clear attach motion, no more HPP/SPP credit archaeology. The catch is the same as always: everything is subscription now, and perpetual SnS renewals end today.\n\nIf you are mid-migration, run the numbers on the halved VCF list price against your current renewal before you commit." },
+        { "type": "post", "platform": "reddit", "title": "Bring-your-own-subscription is the only part of this I'd call clever", "body": "BYOS gives license portability to validated hybrid cloud endpoints running VCF. That is the one concession that acknowledges reality: people want to run VCF elsewhere without repurchasing everything.\n\nStill waiting on which endpoints are actually validated and what the audit surface looks like. Portability that needs a permission slip is not portability." }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Before celebrating the 'half price' VCF, show me the table", "body": "I want three things from Broadcom today and none of them are in the blog post:\n\n1. The actual subscription list price table for VCF and vSphere Foundation, per socket or core, with the old numbers beside the new ones.\n2. The effective-date schedule by region and contract. \"Effective dates will vary\" is not a date.\n3. What happens to SnS on perpetual installs at renewal, in writing, beyond \"as defined in contractual commitments.\"\n\nA 50% cut means nothing if the unit basis changed or the support tier that used to be included is now an attach. Receipts first, hot takes second." },
+        { "type": "post", "platform": "reddit", "title": "HPP/SPP credits: \"honoring existing agreements\" is doing a lot of work", "body": "They say existing agreements are honored and they will help redeem credits on new offerings. Which credits, at what exchange rate, against which SKUs, and for how long?\n\nI have seen \"we will work with customers\" mean a 90-day window and a 20% haircut. Somebody with an outstanding balance should get it in writing before the quarter closes." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "post", "body": "Broadcom/VMware in one line: portfolio cut to VCF + vSphere Foundation, perpetual and SnS sales ended, BYOS portability added. Waiting on the partner call notes before we revise any model." },
+        { "type": "post", "platform": "reddit", "title": "Analyst note: what the VMware simplification actually changes", "body": "Three structural signals worth tracking:\n\n- Price: VCF subscription list price halved, higher support tiers bundled. That is a revenue-per-seat reset, not a discount.\n- Packaging: two primary offers plus attach-ons concentrates the SKU map and pushes every customer toward a single renewal conversation.\n- Motion: perpetual and SnS end-of-sale plus BYOS portability is a controlled conversion, not a forced migration.\n\nWatch the partner margins and the credit redemption terms next. That is where the real story lands." }
+      ]
+    }
+  ]
+}

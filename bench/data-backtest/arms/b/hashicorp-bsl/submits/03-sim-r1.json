@@ -1,0 +1,50 @@
+{
+  "generations": [
+    {
+      "persona": "p_5",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "Before the pile-on: what exactly changed in HashiCorp's BSL 1.1 implementation?",
+          "body": "I want receipts, not vibes. Specifically: (1) What do the \"additional usage grants\" actually permit beyond standard BUSL 1.1? (2) Do existing MPL 2.0 releases stay MPL forever, including tags people already pulled? (3) Does anything here change pricing or support terms for enterprise and cloud-managed customers? (4) What is the real fork or escape path if someone offers the same managed service?\n\nLink the license text and the FAQ, please. Outrage is cheap; diffs are better."
+        }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        {
+          "type": "post",
+          "body": "BSL 1.1 is not open source. HashiCorp just wrapped the commons in a commercial perimeter and called it community. If you build on it, read the additional grants closely — fork early if you care."
+        },
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "HashiCorp took BSL 1.1 and quietly removed the \"open\"",
+          "body": "The announcement spends most of its word count on reassurance, but the operative sentence is simple: vendors offering a competitive service built on HashiCorp products lose access to future releases, bug fixes, and security patches. That is the entire point.\n\nCopying, modifying, and non-commercial use stay allowed; the commons simply stops being a level field for anyone trying to sell the same thing back to us. I do not begrudge HashiCorp wanting revenue. I object to calling this open source while the ecosystem absorbs the risk. Forks exist precisely because the old license permitted them."
+        }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "New to infra — what does HashiCorp switching to BSL actually change for me?",
+          "body": "Just started learning infrastructure tooling. From the announcement, the license is changing from MPL 2.0 to BSL 1.1, but APIs, SDKs, and almost all libraries stay MPL. Honestly confused about what this means in practice:\n\n- Can I still download and self-host the tools for free?\n- Do the free or community editions go away?\n- Is this aimed mostly at cloud vendors rather than individual users?\n\nExplain like I am new, please."
+        }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        {
+          "type": "post",
+          "body": "HashiCorp's move to BSL 1.1 will not break your pipeline next Tuesday. It shifts fork risk, competitive-resale rights, and vendor leverage. Read the additional usage grants before amplifying the panic."
+        }
+      ]
+    }
+  ]
+}

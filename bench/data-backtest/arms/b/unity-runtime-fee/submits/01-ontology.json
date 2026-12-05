@@ -1,0 +1,327 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "Unity",
+        "type": "org",
+        "description": "Unity Technologies, maker of the Unity Engine, announcing a new install-based Runtime Fee plus subscription plan changes.",
+        "salience": 1.0,
+        "anchors": [
+          "Effective January 1, 2024, we will introduce a new Unity Runtime Fee that’s based on game installs.",
+          "We will also add cloud-based asset storage, Unity DevOps tools, and AI at runtime at no extra cost to Unity subscription plans this November."
+        ],
+        "motives": [
+          "grow recurring platform revenue beyond seat subscriptions",
+          "deepen adoption of Unity services across the entire game lifecycle"
+        ]
+      },
+      {
+        "name": "Unity Runtime",
+        "type": "product",
+        "description": "The half of the Unity Engine that executes on player devices and makes Made with Unity games work at scale.",
+        "salience": 0.95,
+        "anchors": [
+          "The Unity Runtime is code that executes on player devices and makes Made with Unity games work at scale, with billions of monthly downloads.",
+          "each time a game is downloaded, the Unity Runtime is also installed"
+        ],
+        "motives": [
+          "justify a per-install fee because it is installed with every download"
+        ]
+      },
+      {
+        "name": "Unity Editor",
+        "type": "product",
+        "description": "The authoring half of the Unity Engine, presented as distinct from the Runtime.",
+        "salience": 0.8,
+        "anchors": [
+          "the Unity Engine is in fact two substantial software components – the Unity Editor and the Unity Runtime"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Unity Runtime Fee",
+        "type": "idea",
+        "description": "A per-new-install charge applied once a game passes revenue and lifetime-install thresholds, effective January 1, 2024 and billed monthly.",
+        "salience": 1.0,
+        "anchors": [
+          "We are introducing a Unity Runtime Fee that is based upon each time a qualifying game is downloaded by an end user.",
+          "The fee applies to new installs beginning January 1, 2024, billed monthly.",
+          "an initial install-based fee allows creators to keep the ongoing financial gains from player engagement, unlike a revenue share"
+        ],
+        "motives": [
+          "monetize runtime distribution at scale",
+          "avoid taking a cut of ongoing player-engagement revenue"
+        ]
+      },
+      {
+        "name": "Unity Personal",
+        "type": "product",
+        "description": "Entry subscription plan; offered to anyone regardless of revenue, with lower thresholds and the highest per-install rates.",
+        "salience": 0.85,
+        "anchors": [
+          "Unity Personal and Unity Plus: Those that have made $200,000 USD or more in the last 12 months AND have at least 200,000 lifetime game installs.",
+          "we will offer Unity Personal to anyone regardless of how much revenue they make",
+          "Unity Personal will include the Unity Asset Manager free tier (10GB storage total)"
+        ],
+        "motives": [
+          "stay accessible to small and new creators while capturing fees only after significant success"
+        ]
+      },
+      {
+        "name": "Unity Plus",
+        "type": "product",
+        "description": "Legacy mid-tier subscription being retired for new subscribers, folded into the Personal/Pro threshold table.",
+        "salience": 0.7,
+        "anchors": [
+          "Unity Plus is being retired for new subscribers effective today, September 12, 2023",
+          "Existing subscribers do not need to take immediate action and will receive an email mid-October with an offer to upgrade to Unity Pro, for one year, at the current Unity Plus price."
+        ],
+        "motives": [
+          "simplify the number of plans offered"
+        ]
+      },
+      {
+        "name": "Unity Pro",
+        "type": "product",
+        "description": "Mid-tier subscription with higher thresholds and steeply discounted per-install rates that fall with volume.",
+        "salience": 0.85,
+        "anchors": [
+          "Unity Pro and Unity Enterprise: Those that have made $1,000,000 USD or more in the last 12 months AND have at least 1,000,000 lifetime game installs.",
+          "Unity Pro and Unity Enterprise subscribers will be eligible for volume discounts that rapidly reduce the per-install cost"
+        ],
+        "motives": [
+          "offset license cost through per-install savings as a game grows"
+        ]
+      },
+      {
+        "name": "Unity Enterprise",
+        "type": "product",
+        "description": "Top-tier subscription with custom roles, SSO, pooled storage, and the lowest per-install rates.",
+        "salience": 0.8,
+        "anchors": [
+          "Unity Enterprise will include the Unity Asset Manager (120GB of storage per seat, pooled for a team to share)",
+          "Team Administration tools, including custom roles and SSO, provide a higher degree of control."
+        ],
+        "motives": [
+          "serve large studios needing governance and control"
+        ]
+      },
+      {
+        "name": "Revenue threshold",
+        "type": "topic",
+        "description": "Minimum revenue over the last 12 months a game must pass before the Runtime Fee applies: $200k for Personal/Plus, $1M for Pro/Enterprise.",
+        "salience": 0.9,
+        "anchors": [
+          "Revenue Threshold (last 12 months) | $200,000 (USD) | $1,000,000 (USD) | $1,000,000 (USD)",
+          "the game has passed a minimum revenue threshold in the last 12 months"
+        ],
+        "motives": [
+          "exempt creators who have yet to find scale"
+        ]
+      },
+      {
+        "name": "Lifetime install threshold",
+        "type": "topic",
+        "description": "Minimum lifetime installs a game must pass before the Runtime Fee applies: 200,000 for Personal/Plus, 1,000,000 for Pro/Enterprise.",
+        "salience": 0.9,
+        "anchors": [
+          "Install Threshold (lifetime) | 200,000 | 1,000,000 | 1,000,000",
+          "the game has passed a minimum lifetime install count"
+        ],
+        "motives": [
+          "target only games that have reached significant success"
+        ]
+      },
+      {
+        "name": "Volume discount tiers",
+        "type": "idea",
+        "description": "Tiered per-install rates that drop sharply as monthly new installs grow, for Pro and Enterprise subscribers.",
+        "salience": 0.85,
+        "anchors": [
+          "To adjust for scale, Unity Pro and Unity Enterprise subscribers will be eligible for volume discounts that rapidly reduce the per-install cost of the Unity Runtime Fee.",
+          "1,000,001+ | $0.20 per new install | $0.02 per new install | $0.01 per new install"
+        ],
+        "motives": [
+          "reward larger studios with lower marginal runtime costs"
+        ]
+      },
+      {
+        "name": "Emerging market rate",
+        "type": "topic",
+        "description": "Reduced flat per-install rates for installs in emerging gaming regions such as India.",
+        "salience": 0.75,
+        "anchors": [
+          "Emerging market rate (if thresholds are met): 1+ | $0.02 per new install | $0.01 per new install | $0.005 per new install",
+          "emerging gaming regions such as India"
+        ],
+        "motives": [
+          "account for variability of game monetization between established and emerging regions"
+        ]
+      },
+      {
+        "name": "Unity services fee credits",
+        "type": "idea",
+        "description": "Credits toward the Runtime Fee for adopting Unity services beyond the Editor, such as Unity Gaming Services or LevelPlay mediation.",
+        "salience": 0.7,
+        "anchors": [
+          "Qualifying customers may be eligible for credits toward the Unity Runtime Fee based on the adoption of Unity services beyond the Editor",
+          "Please reach out to your account manager to learn more."
+        ],
+        "motives": [
+          "drive deeper partnership and service adoption across the game lifecycle"
+        ]
+      },
+      {
+        "name": "Unity Gaming Services",
+        "type": "product",
+        "description": "Unity's live-operations service suite, cited as a path to Runtime Fee credits for mobile ad-supported games.",
+        "salience": 0.55,
+        "anchors": [
+          "such as Unity Gaming Services or Unity LevelPlay mediation for mobile ad-supported games"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Unity LevelPlay",
+        "type": "product",
+        "description": "Unity's ad mediation offering, cited as a path to Runtime Fee credits for mobile ad-supported games.",
+        "salience": 0.5,
+        "anchors": [
+          "Unity LevelPlay mediation for mobile ad-supported games"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Unity Sentis",
+        "type": "product",
+        "description": "Runtime AI feature included in all plans, embedding a running AI model inside a game without extra cloud-compute cost or latency.",
+        "salience": 0.75,
+        "anchors": [
+          "All Unity plans will get Unity Sentis, which enables you to embed a running AI model in the Unity Runtime",
+          "without needing to pay additional cloud-compute costs or introducing latency"
+        ],
+        "motives": [
+          "add headline value to subscriptions at no seat-price increase"
+        ]
+      },
+      {
+        "name": "Unity Asset Manager",
+        "type": "product",
+        "description": "Cloud-based asset management included in plans at tiered pooled storage: 10GB free, 50GB/seat Pro, 120GB/seat Enterprise.",
+        "salience": 0.6,
+        "anchors": [
+          "cloud-based asset management (Unity Asset Manager)",
+          "Unity Pro will include the Unity Asset Manager (50GB of storage per seat, pooled for a team to share)"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Unity DevOps",
+        "type": "product",
+        "description": "Collaboration and build tooling included with plan-specific seats, storage, and Windows build minutes.",
+        "salience": 0.6,
+        "anchors": [
+          "better collaboration (Unity DevOps)",
+          "a maximum of 3 Unity DevOps seats featuring 5GB of storage and 200 Windows build minutes"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Team Administration",
+        "type": "product",
+        "description": "Role and access controls included in plans, with custom roles and SSO reserved for Enterprise.",
+        "salience": 0.45,
+        "anchors": [
+          "role and access controls (Team Administration)",
+          "Team Administration base roles"
+        ],
+        "motives": []
+      },
+      {
+        "name": "No seat price increase",
+        "type": "idea",
+        "description": "Commitment that the November subscription updates add capabilities without raising seat prices.",
+        "salience": 0.7,
+        "anchors": [
+          "These new tools and services will come with no increase in seat prices",
+          "New services and tools. No seat price changes."
+        ],
+        "motives": [
+          "soften the pricing backlash while layering on runtime fees"
+        ]
+      },
+      {
+        "name": "Unity Plus retirement",
+        "type": "event",
+        "description": "Unity Plus stopped selling to new subscribers on September 12, 2023; existing subscribers get a mid-October upgrade offer.",
+        "salience": 0.65,
+        "anchors": [
+          "Unity Plus is being retired for new subscribers effective today, September 12, 2023",
+          "will receive an email mid-October with an offer to upgrade to Unity Pro, for one year, at the current Unity Plus price"
+        ],
+        "motives": []
+      },
+      {
+        "name": "November 2023 subscription updates",
+        "type": "event",
+        "description": "Rollout of Sentis, Asset Manager, DevOps, and Team Administration across plans in November 2023.",
+        "salience": 0.7,
+        "anchors": [
+          "This November, we will update some of the Unity subscription plans to add extra value."
+        ],
+        "motives": []
+      },
+      {
+        "name": "January 1 2024 fee start",
+        "type": "event",
+        "description": "The Runtime Fee begins applying to new installs on January 1, 2024, billed monthly.",
+        "salience": 0.9,
+        "anchors": [
+          "Effective January 1, 2024, we will introduce a new Unity Runtime Fee",
+          "The fee applies to new installs beginning January 1, 2024, billed monthly."
+        ],
+        "motives": []
+      },
+      {
+        "name": "North America",
+        "type": "place",
+        "description": "Established gaming region referenced as having different monetization variability than emerging markets.",
+        "salience": 0.4,
+        "anchors": [
+          "more established regions like North America and Europe versus emerging gaming regions such as India"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Europe",
+        "type": "place",
+        "description": "Established gaming region referenced alongside North America in the pricing discussion.",
+        "salience": 0.4,
+        "anchors": [
+          "more established regions like North America and Europe versus emerging gaming regions such as India"
+        ],
+        "motives": []
+      },
+      {
+        "name": "India",
+        "type": "place",
+        "description": "Named example of an emerging gaming region qualifying for reduced per-install rates.",
+        "salience": 0.45,
+        "anchors": [
+          "emerging gaming regions such as India"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Made with Unity games",
+        "type": "topic",
+        "description": "Games built on the Unity Runtime, the unit to which the per-install fee attaches.",
+        "salience": 0.6,
+        "anchors": [
+          "makes Made with Unity games work at scale, with billions of monthly downloads"
+        ],
+        "motives": []
+      }
+    ]
+  }
+}

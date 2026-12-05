@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_7", "body": "@sofiarun 'The boring path' is doing a lot of work here. I have watched three registries promise 'everything stays intact'. Two of them had a migration tax buried three menus deep." },
+        { "type": "quote", "parent": "po_1", "body": "The rates were the product. Take the rates away and it was never a free tier - it was a demo with a renewal date." }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "comment", "parent": "po_10", "body": "You can retrofit digests without rebuilding: pull by tag once, then re-tag the resolved digest internally and rewrite the pipeline references. It is mechanical, not theological. The expensive part is mutable tags that live only in CI variables - those you hunt down one by one. Budget a day, not a quarter." },
+        { "type": "upvote", "parent": "po_8" }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "reply", "parent": "po_11", "body": "@hannahweiss 'Feels reversible' is exactly right, and that is what bothers me. A deadline that is easy to reverse is a deadline designed to be ignored until it is not." },
+        { "type": "comment", "parent": "po_9", "body": "Calling it termination rather than conversion is a fair correction - I will take it. But termination with a paid replacement and a 30-day restore window is still a commercial lever, whatever we name it. 'Sunsetting' sounds inevitable and 'retention tactic' sounds chosen. Both are true at once." }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "post", "body": "Unpopular: Docker ending a legacy free tier is not a betrayal, it is a bill coming due. The frustration is real and the email is clumsy - but 'we carried your first release' is not a business model. Budget for the registry like you budget for the CDN." },
+        { "type": "like", "parent": "po_7" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "result": {
+    "entities": [
+      { "name": "Twitter", "type": "org", "description": "The social platform whose API access policy is changing; vendor of the announced change.", "salience": 1.0, "anchors": ["Twitter Dev (@TwitterDev) posted the announcement", "Twitter data are among the world's most powerful data sets"], "motives": ["monetize API access", "replace free access with a paid tier"] },
+      { "name": "Twitter Dev", "type": "org", "description": "Official developer-facing account that published the change notice on the platform.", "salience": 0.85, "anchors": ["Twitter Dev (@TwitterDev) authored the announcement"], "motives": ["communicate platform policy changes to builders"] },
+      { "name": "Twitter API v2", "type": "product", "description": "Current major version of the Twitter API whose free access ends under the new policy.", "salience": 0.95, "anchors": ["free access to the Twitter API, both v2 and v1.1 will no longer be supported"], "motives": [] },
+      { "name": "Twitter API v1.1", "type": "product", "description": "Legacy version of the Twitter API also losing free access.", "salience": 0.8, "anchors": ["free access to the Twitter API, both v2 and v1.1 will no longer be supported"], "motives": [] },
+      { "name": "paid basic tier", "type": "product", "description": "The paid offering that replaces free API access, priced and scoped details promised later.", "salience": 0.9, "anchors": ["A paid basic tier will be available instead", "more details on what you can expect next week"], "motives": [] },
+      { "name": "free API access", "type": "idea", "description": "The existing zero-cost access model being withdrawn as of February 9.", "salience": 0.9, "anchors": ["we will no longer support free access to the Twitter API"], "motives": [] },
+      { "name": "API developers", "type": "topic", "description": "Builders who create applications on top of Twitter's API and face the new paid requirement.", "salience": 0.8, "anchors": ["so you can continue to build with us"], "motives": ["keep building on the platform affordably"] },
+      { "name": "researchers", "type": "topic", "description": "Academic and public-interest users of Twitter data for study and monitoring.", "salience": 0.7, "anchors": ["Twitter data are among the world's most powerful data sets"], "motives": ["access data for research"] },
+      { "name": "third-party clients", "type": "topic", "description": "Consumer applications built on the Twitter API that depend on affordable access.", "salience": 0.65, "anchors": ["fast & comprehensive access so you can continue to build with us"], "motives": ["survive at consumer price points"] },
+      { "name": "Twitter data", "type": "topic", "description": "The corpus of tweets described as one of the world's most powerful datasets.", "salience": 0.7, "anchors": ["hundreds of millions of people have sent over a trillion Tweets", "billions more every week"], "motives": [] },
+      { "name": "February 9", "type": "event", "description": "Effective date when free API access support ends.", "salience": 0.85, "anchors": ["Starting February 9, we will no longer support free access"], "motives": [] },
+      { "name": "price uncertainty", "type": "idea", "description": "Gap in the announcement: the cost and limits of the basic tier are not yet stated.", "salience": 0.75, "anchors": ["We'll be back with more details on what you can expect next week"], "motives": [] }
+    ]
+  }
+}

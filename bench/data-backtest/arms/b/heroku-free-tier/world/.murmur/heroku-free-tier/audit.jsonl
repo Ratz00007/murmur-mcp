@@ -1,0 +1,18 @@
+{"ts":"2026-11-22T04:13:44.425Z","world":"w_48352344","op":"world_init","name":"heroku-free-tier"}
+{"ts":"2026-11-22T04:13:44.443Z","world":"w_48352344","op":"seed_add","source":"text","ref":"heroku-free-tier announcement"}
+{"ts":"2026-11-22T04:13:44.450Z","world":"w_48352344","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:44.460Z","world":"w_48352344","op":"ontology_plan","taskId":"t_1","tokens":450}
+{"ts":"2026-11-22T04:15:24.543Z","world":"w_48352344","op":"ontology_submit","taskId":"t_1","inserted":24,"rejected":0}
+{"ts":"2026-11-22T04:15:24.578Z","world":"w_48352344","op":"graph_build","relations":28,"tensions":19,"communities":18}
+{"ts":"2026-11-22T04:15:24.588Z","world":"w_48352344","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:17:07.085Z","world":"w_48352344","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":15}
+{"ts":"2026-11-22T04:17:07.114Z","world":"w_48352344","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:17:50.007Z","world":"w_48352344","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":9,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:17:50.032Z","world":"w_48352344","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:18:47.073Z","world":"w_48352344","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":8,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:18:47.101Z","world":"w_48352344","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:19:44.756Z","world":"w_48352344","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":9,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:19:44.819Z","world":"w_48352344","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:21:47.224Z","world":"w_48352344","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":2}
+{"ts":"2026-11-22T04:23:06.362Z","world":"w_48352344","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:23:06.376Z","world":"w_48352344","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\heroku-free-tier\\dossier-1.md"}

@@ -1,0 +1,84 @@
+{
+  "draft": {
+    "objections": [
+      {
+        "label": "Sentiment signal is miscalibrated and far too thin",
+        "steelman": "The measured positivity is partly a scoring artifact: po_1 (\"...start your exit plan today\") is scored +0.32, po_9 (\"...every renewal becomes a new negotiation\") is +0.32, po_14 advocacy is +0.32, while hostile information demands po_5 and po_12 score 0.0. On a base of 22 posts from 8 personas and only 5 engagement events, the Broadcom readings (+0.11, +0.16) carry almost no statistical weight, and a corrected attribution could leave the baseline flat-to-negative.",
+        "blastRadius": "high",
+        "threatenedDecision": "Treating the round 1-3 sentiment uptick as evidence that the subscription pivot is landing well.",
+        "postIds": ["po_1", "po_9", "po_12"]
+      },
+      {
+        "label": "Halved list price hides unpublished total-cost terms",
+        "steelman": "Every price-sensitive ask went unanswered: po_5 wants the actual VCF and vSphere Foundation list-price table with old numbers beside new, po_10 demands to know what unredeemed HPP/SPP credits are actually worth, and po_13 asks for the perpetual trade-in exchange rate. Folding enhanced support and lifecycle management into the SKU while ending perpetual SnS means the effective cost per socket can rise even as the headline halves, and no buyer can compute TCO from what was published.",
+        "blastRadius": "high",
+        "threatenedDecision": "Announcing the price reset as a customer win and anchoring the launch narrative on the halved headline.",
+        "postIds": ["po_5", "po_10", "po_13"]
+      },
+      {
+        "label": "Killing perpetual and SnS forces immediate exit planning",
+        "steelman": "po_1 instructs affected customers to \"budget for subscription or start your exit plan today,\" po_9 frames the move as a repricing of every install base where each renewal becomes a new negotiation, and po_22 counsels getting the upgrade-pricing incentive in writing before deciding anything. The installed base is being converted into recurring revenue under unilateral repricing power, which is precisely the condition that pushes pragmatic buyers toward alternatives.",
+        "blastRadius": "high",
+        "threatenedDecision": "Assuming renewal retention holds because the entry price dropped.",
+        "postIds": ["po_1", "po_9", "po_22"]
+      },
+      {
+        "label": "BYOS \"portability\" is gated by Broadcom-approved endpoints",
+        "steelman": "po_12 reads the fine print: portability applies only to \"VMware validated hybrid cloud endpoints,\" so Broadcom decides where a subscription may be used. po_19 shows the same list doubles as a channel margin map that determines where partners can resell and where deals go direct. The portability message therefore advertises customer freedom while the vendor retains control of both the eligible destinations and the route to market.",
+        "blastRadius": "medium",
+        "threatenedDecision": "Leading the campaign with BYOS portability as proof the subscription model is customer-friendly.",
+        "postIds": ["po_12", "po_19", "po_14"]
+      },
+      {
+        "label": "Opposition out-posts support and undecideds lean negative",
+        "steelman": "The opponents faction holds 2 personas, 10 posts, and average stance -0.6, led by @danawhipipe (-0.7, 6 posts) and u/okettering (-0.51, 4 posts), against a single supporter with 4 posts; the 5 undecided personas average -0.16. Volume and conviction are concentrated on the critical side, and polarization already sits at 31/100, so the room is not predisposed to accept the pivot on the announcement's own terms.",
+        "blastRadius": "medium",
+        "threatenedDecision": "Planning a low-resistance launch that assumes silent-majority acceptance.",
+        "postIds": ["po_9", "po_13", "po_5"]
+      },
+      {
+        "label": "Momentum rests on one persona; projection turns negative",
+        "steelman": "The \"accelerating\" momentum (second-half engagement 6 vs first-half -1) is carried by @priyargh's four posts and 7 engagement events, while Broadcom's own sentiment projection slopes -0.06 and reaches -0.08 by round 5, with round-4/5 p10 sensitivity at -0.1/-0.19. Strip the loudest advocate and the trend line points down immediately after the announcement window.",
+        "blastRadius": "medium",
+        "threatenedDecision": "Timing the ship decision on the current upward momentum reading.",
+        "postIds": ["po_14", "po_22", "po_9"]
+      }
+    ],
+    "strongestCritic": {
+      "handle": "@danawhipipe",
+      "sentence": "\"Partner call notes will not say the quiet part: this is a repricing of every install base. Halve the VCF list price, kill perpetual SnS, and every renewal becomes a new negotiation. Model that first.\""
+    },
+    "counterCase": "Stated fairly, the case for shipping is strong: the change genuinely lowers the entry price and simplifies a notoriously complex portfolio. po_3 records VCF keeping its flagship slot at a halved list price with enhanced support and lifecycle management folded in, po_8 calls the pricing a revenue-per-seat reset rather than a discount, and po_15 praises vSphere Foundation plus vSAN Max as the cleanest mid-market package in years. Against that, the entire negative signal is 10 posts from 2 personas out of 22 total posts with five engagement events, zero escalation chains, and a low-stakes controversy score of 12; po_22 even closes by telling perpetual holdouts to negotiate in writing rather than flee. The critics' concrete asks in po_5, po_10, and po_13 are unanswered pre-launch clarifications, not rejections, and a vendor confident in its math can publish the price table, credit valuation, and exchange rate and convert the sharpest skeptics into validators. Doing nothing preserves the packaging complexity and unpredictable renewal exposure that generated the criticism in the first place.",
+    "weakestClaim": {
+      "claim": "Round-over-round sentiment and momentum are improving, so the current launch window is safe.",
+      "breakingQuestion": "With @priyargh's four posts removed, does any positive sentiment remain, and does the round 4-5 projection (slope -0.06, p10 -0.1 and -0.19) show the improvement reversing immediately after the announcement?"
+    },
+    "testPlan": [
+      {
+        "question": "Will Broadcom publish the full VCF and vSphere Foundation price table, the HPP/SPP credit valuation, and the perpetual trade-in exchange rate before general availability?",
+        "discriminates": "Decides whether the hidden-TCO objection is a launch blocker or a solvable pre-launch clarification.",
+        "wouldNotShipIf": "No published numbers within two weeks of GA, leaving buyers unable to verify the halved-price claim."
+      },
+      {
+        "question": "What exactly qualifies as a \"VMware validated hybrid cloud endpoint,\" and what is the process for adding a customer or partner environment?",
+        "discriminates": "Decides whether the BYOS portability objection destroys the portability narrative or merely narrows it.",
+        "wouldNotShipIf": "Only Broadcom-controlled first-party endpoints qualify, making the portability claim marketing-only."
+      },
+      {
+        "question": "Has total-cost-of-ownership and renewal-risk modeling been run for the installed perpetual base that loses SnS?",
+        "discriminates": "Decides whether the forced-exit objection reflects a real retention threat or a hypothetical one.",
+        "wouldNotShipIf": "Models show a double-digit effective cost increase or forced migration for a material share of accounts."
+      },
+      {
+        "question": "Is the simulated panel of 8 personas and 22 posts accepted as launch evidence, or does the decision require a larger buyer panel?",
+        "discriminates": "Decides whether the thin-sample objection invalidates the whole sentiment readout.",
+        "wouldNotShipIf": "Stakeholders do not accept the panel, forcing a larger study before the ship decision."
+      },
+      {
+        "question": "What sentiment-attribution check catches obviously negative posts scored positive (for example po_1 at +0.32) before the next readout?",
+        "discriminates": "Decides whether the miscalibration objection can be fixed or permanently discredits the metric.",
+        "wouldNotShipIf": "No calibration or manual-adjudication step exists, so sentiment reporting stays untrusted."
+      }
+    ]
+  }
+}

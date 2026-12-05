@@ -1,0 +1,35 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_16", "body": "Exactly. A roadmap repo with no named triage owner is a suggestion box, not a commitment. Ask them directly who is on-call for issues." },
+        { "type": "reply", "parent": "po_17", "body": "This. I've already found two side projects registered under an old email. If you have teammates who left, their apps are on your account clock." },
+        { "type": "post", "body": "Migration update: 2 of 3 apps moved off. The third is fighting me over Postgres extensions. Paying Heroku would be defensible if leaving weren't priced like a breakup." }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "comment", "parent": "po_6", "body": "If you go the VPS route, budget for your own backups and OS patching, not just the $5 box. If you stay, lock the dyno/Postgres/Redis combo price before November and export a full dump this week — the inactive-account policy is the one that bites people who were \"just leaving it running\"." },
+        { "type": "upvote", "parent": "po_6" },
+        { "type": "post", "platform": "reddit", "title": "Playing out the Heroku exit math for a seed-stage startup", "body": "Rough comparison for anyone in the same boat:\n\n- Heroku paid: 1 standard dyno ($25-ish) + mini Postgres ($9+) + Redis ($15) before add-ons = easily $60-80/mo for staging.\n- Managed alternative: a small Fly/Railway tier plus managed DB often lands near half that, but you own the failure modes.\n- Bare VPS: cheapest, but now you are the SRE at 2am.\n\nThe announcement isn't wrong that free compute attracted abuse. It is wrong to present $7/mo as painless when most hobby apps also need a database. Export early, decide deliberately." }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "The Buildpacks commitment is the part nobody is talking about", "body": "Everyone is arguing about dynos and nobody is reading the open source paragraph. Heroku is a maintainer of Cloud Native Buildpacks, which became a CNCF Incubation project, and they are expanding internal use with Hyperforce while offering credits to selected OSS projects through Salesforce's OSPO.\n\nThat is a durable contribution that survives the pricing change. I'm not saying the free-tier ending is painless, but calling the whole announcement a betrayal ignores the one thing in it that lasts longer than a monthly bill." },
+        { "type": "post", "platform": "reddit", "title": "Reminder: the roadmap is public and comments are the point", "body": "They put the Heroku roadmap on GitHub and explicitly asked for feedback. If you are mad about the free tier ending, filing a specific, civil issue about migration tooling and data export is more likely to get a response than doom-posting. They said they are watching the project closely — hold them to it." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "comment", "parent": "po_13", "body": "For a hobby API under $10/mo: a single small VPS with Postgres on it wins on price, and Fly.io wins on not having to manage upgrades. Railway is comfortable but creeps past the budget once you add a database. Whichever you pick, keep nightly dumps somewhere else — the deletion policy makes 'forgetting about it' a real risk now." },
+        { "type": "upvote", "parent": "po_12" },
+        { "type": "reply", "parent": "po_15", "body": "Check whether your program counts as a student or nonprofit track before assuming; the details were deferred to Dreamforce. If they publish an application form, that is the moment it becomes real." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "generations": [
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "reply", "parent": "po_4", "body": "Nostalgia is real, but the free tier was never the product. The test is whether the paid plans keep their value after the migration pressure is gone." },
+        { "type": "like", "parent": "po_4" },
+        { "type": "reply", "parent": "po_5", "body": "Agreed — fund it properly. A program announced at a conference with no application form and no price is a press release until it isn't." }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Unpopular: Heroku ending the free tier is not the apocalypse", "body": "I get why people are angry, but let's be honest about what the free tier was: a loss leader that got absolutely infested with fraud and abuse. Heroku's own post says product, engineering, and security spent extraordinary effort managing it. Something had to give.\n\n$7/mo for a dyno that doesn't sleep plus certificate management is not extortion. If your whole business model was \"free compute forever,\" the problem predates this announcement.\n\nAnd the Cloud Native Buildpacks commitment is real open source support, not a sticker on a press release. Give the roadmap a chance before writing the obituary." },
+        { "type": "post", "platform": "reddit", "title": "Genuine question: what's the cheapest sane replacement for a hobby app?", "body": "Not trying to start a flame war. My little API has been on a free dyno for two years. If I want always-on, low-maintenance, roughly under $10/mo, what are people actually migrating to right now? Railway, Fly, a small VPS, or just paying Heroku?" }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        { "type": "post", "body": "My first-ever deploy was on Heroku last spring. Just found out free dynos end Nov 28. Is the student program open yet or still 'we'll announce it at Dreamforce'?" },
+        { "type": "upvote", "parent": "po_6" },
+        { "type": "reply", "parent": "po_5", "body": "Hoping the student thing is real. Would love to keep deploying while I learn instead of starting over somewhere else." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "reply", "parent": "po_8", "body": "Transparency only counts if issues get triaged. I'd track median response time on the roadmap repo before treating it as an artifact you can hold them to." },
+        { "type": "like", "parent": "po_8" },
+        { "type": "post", "body": "Consultant read: this is a standard vendor de-scoping of unmonetized users. The under-appreciated risk is the inactive-account deletion policy — audit who owns every Heroku resource, and pull exports, well before October 26." }
+      ]
+    }
+  ]
+}

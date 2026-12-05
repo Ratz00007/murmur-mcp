@@ -1,0 +1,33 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "post", "body": "Heroku just killed the free tier. Dynos, Postgres, Redis, gone November 28. I have three side projects to migrate and now a very long weekend ahead." },
+        { "type": "post", "body": "Framing it as \"mission critical\" is fine. What stings is that the abuse problem they created by leaving the door open is now my migration bill. Salesforce saw the spreadsheet." },
+        { "type": "post", "body": "Deleting inactive accounts after a year is the quiet part. People who built things and wandered off are about to find out what \"storage\" meant. Read your export docs now." }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "post", "body": "Heroku ending free plans feels like the end of an era. Half my first-ever deploys were on there." },
+        { "type": "post", "body": "At least the student/nonprofit thing sounds genuinely good? I hope they actually fund it instead of announcing it at a conference." }
+      ]
+    },
+    {
+      "persona": "p_4",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Heroku is shutting down free dynos and free Postgres/Redis next month", "body": "Just read the announcement. Free plans stop November 28, inactive accounts get deleted from October 26 if idle over a year. Cheapest paid dyno is $7/mo, Postgres $9, Redis $15.\n\nMy weekend app lives there. Not really mad, it was always going to happen, but curious how everyone else is handling it. Moving to a cheap VPS or just paying?" }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "post", "body": "Doing the Heroku math: 1 hobby dyno + mini Postgres = ~$16/mo before bandwidth or backups. That's a real product, not a free one. Fine for them to say so, but don't call it \"low-cost\" without context." },
+        { "type": "post", "body": "The GitHub public roadmap is the one thing here I'd take seriously. Transparency is cheap, comments are visible, and it's the only artifact I can hold them to. I'll be watching issue response times." },
+        { "type": "post", "body": "\"Focus on mission critical\" is doing a lot of work in that post. Translation: accounts that pay matter more than accounts that don't. Both true and badly communicated." }
+      ]
+    }
+  ]
+}

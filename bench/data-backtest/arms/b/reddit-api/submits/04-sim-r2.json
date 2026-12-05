@@ -1,0 +1,34 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_3", "body": "Exactly. And the worst part is the developer cannot audit what counts as a call. Reddit holds the counters, the analytics are a black box, and the bill is real either way." },
+        { "type": "post", "body": "Apollo shutting down is not a failing app making a business choice. It is Reddit choosing to tax a product into oblivion. The 'less than a dollar a user' line assumes the user base survives the change." },
+        { "type": "repost", "parent": "po_5" }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Reddit's free-access promise for mod tools expires the day the terms say otherwise", "body": "The announcement says the tools communities rely on keep free access, but it replaces the Data API Terms and Developer Terms in the same breath. A promise that lives in a blog post and not in the contract is a policy, not a guarantee. Moderators are being asked to trust the same company that just told Apollo the pricing does not work." },
+        { "type": "post", "platform": "reddit", "title": "When Apollo, Sync and Reddit is Fun die, the official app inherits our communities", "body": "I mod from my phone between shifts. So do thousands of others. When the third-party clients shut down, that traffic lands on first-party tools Reddit itself admits are not ready yet. That is not an ecosystem transition, it is a forced migration." }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        { "type": "reply", "parent": "po_3", "body": "The per-call price is defensible if heavy scraping should pay for itself. The credibility problem is that the free and paid lines were drawn after contracts were signed, and developers cannot verify the usage counters." },
+        { "type": "post", "platform": "reddit", "title": "The real risk here is the precedent, not the price", "body": "Reddit can charge what it likes for a new tier. What it cannot do is tell developers the rules they built under were replaced mid-flight and expect them to keep investing. A platform that reserves the right to reprice API access after the fact has raised the cost of building on it permanently." },
+        { "type": "like", "parent": "po_5" }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Mod bots get a hallway pass, but the corridor is metered", "body": "The announcement invites free bots to contact Reddit if they exceed the free limits. Contact-us is not a service level. My bot serves small subs that cannot pay a platform for the privilege of volunteer labour, and we will keep talking does not keep it running." },
+        { "type": "comment", "parent": "po_1", "body": "This. The line about exempting mod tools never says which tools, at what volume, or for how long. We are one terms update away from our stack becoming a cost centre." }
+      ]
+    }
+  ]
+}

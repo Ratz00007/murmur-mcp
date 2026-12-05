@@ -1,0 +1,341 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "VMware by Broadcom",
+        "type": "org",
+        "description": "Broadcom's VMware business unit, formed after Broadcom closed its acquisition of VMware; announced a simplified portfolio and a shift to subscription-only licensing.",
+        "salience": 0.95,
+        "anchors": [
+          "Broadcom's close of the VMware acquisition has brought together two engineering-first, innovation-centric teams",
+          "Today, VMware by Broadcom has reached a new milestone",
+          "Going forward, the division will feature two primary offers"
+        ],
+        "motives": [
+          "simplify its portfolio and go-to-market",
+          "complete the transition to subscription offerings"
+        ]
+      },
+      {
+        "name": "Broadcom",
+        "type": "org",
+        "description": "Infrastructure technology company that acquired VMware and is driving the VMware portfolio simplification and subscription transition.",
+        "salience": 0.9,
+        "anchors": [
+          "Broadcom's close of the VMware acquisition",
+          "Broadcom will work with customers to help them trade in their perpetual products",
+          "to help build the world's leading infrastructure technology company"
+        ],
+        "motives": [
+          "build the world's leading infrastructure technology company",
+          "accelerate the transition to a subscription business model"
+        ]
+      },
+      {
+        "name": "Krish Prasad",
+        "type": "person",
+        "description": "Senior Vice President and General Manager of the VMware Cloud Foundation Division; named author of the announcement.",
+        "salience": 0.85,
+        "anchors": [
+          "Krish Prasad, Senior Vice President and General Manager, VMware Cloud Foundation Division"
+        ],
+        "motives": [
+          "communicate the portfolio simplification",
+          "guide customers and partners through the subscription transition"
+        ]
+      },
+      {
+        "name": "VMware Cloud Foundation Division",
+        "type": "org",
+        "description": "Division responsible for VMware Cloud Foundation; the portfolio changes announced apply across all VMware by Broadcom divisions.",
+        "salience": 0.7,
+        "anchors": [
+          "Krish Prasad, Senior Vice President and General Manager, VMware Cloud Foundation Division",
+          "Today, we're announcing specific changes coming to the VMware Cloud Foundation division portfolio",
+          "The portfolio simplification across all VMware by Broadcom divisions"
+        ],
+        "motives": [
+          "reduce offer and go-to-market complexity"
+        ]
+      },
+      {
+        "name": "VMware Cloud Foundation",
+        "type": "product",
+        "description": "Flagship enterprise-class hybrid cloud solution for business-critical and modern applications; subscription list price reduced by half with higher support service levels added.",
+        "salience": 0.95,
+        "anchors": [
+          "we've reduced the previous subscription list price by half",
+          "added higher support service levels including enhanced support for activating the solution and lifecycle management",
+          "license portability to VMware validated hybrid cloud endpoints running VMware Cloud Foundation"
+        ],
+        "motives": [
+          "allow more customers to benefit from the solution"
+        ]
+      },
+      {
+        "name": "VMware vSphere Foundation",
+        "type": "product",
+        "description": "New simplified enterprise-grade workload platform for mid-sized to smaller customers, combining vSphere with intelligent operations management.",
+        "salience": 0.9,
+        "anchors": [
+          "combines our full-featured server virtualization platform, vSphere with intelligent operations management",
+          "deliver the best performance, availability, and efficiency with greater visibility and insights",
+          "we offer VMware vSAN as an add-on to vSphere Foundation"
+        ],
+        "motives": [
+          "serve mid-sized to smaller customers with a simpler offer"
+        ]
+      },
+      {
+        "name": "VMware vSphere",
+        "type": "product",
+        "description": "Full-featured server virtualization platform integrated into vSphere Foundation; also sold as vSphere Standard and vSphere Essentials Plus.",
+        "salience": 0.8,
+        "anchors": [
+          "combines our full-featured server virtualization platform, vSphere",
+          "we offer VMware vSphere Standard and VMware vSphere Essentials Plus for deployments with more limited requirements",
+          "VMware vSphere listed among products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware vSAN",
+        "type": "product",
+        "description": "HCI storage offering available as an add-on to vSphere Foundation, including all vSAN capabilities such as vSAN Max.",
+        "salience": 0.7,
+        "anchors": [
+          "For customers seeking an HCI solution, we offer VMware vSAN as an add-on to vSphere Foundation",
+          "which includes all the capabilities of vSAN including vSAN Max"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware NSX",
+        "type": "product",
+        "description": "Networking product listed among those impacted by the new licensing policy.",
+        "salience": 0.6,
+        "anchors": [
+          "VMware NSX appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware HCX",
+        "type": "product",
+        "description": "Workload mobility product listed among those impacted by the new licensing policy.",
+        "salience": 0.55,
+        "anchors": [
+          "VMware HCX appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Site Recovery Manager",
+        "type": "product",
+        "description": "Disaster recovery product listed among those impacted by the new licensing policy.",
+        "salience": 0.55,
+        "anchors": [
+          "VMware Site Recovery Manager appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware vCloud Suite",
+        "type": "product",
+        "description": "Suite listed among the products impacted by the new licensing policy.",
+        "salience": 0.5,
+        "anchors": [
+          "VMware vCloud Suite appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Suite",
+        "type": "product",
+        "description": "Management suite listed among the products impacted by the new licensing policy.",
+        "salience": 0.6,
+        "anchors": [
+          "VMware Aria Suite appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Universal",
+        "type": "product",
+        "description": "Aria licensing/consumption offering listed among products impacted by the new licensing policy.",
+        "salience": 0.55,
+        "anchors": [
+          "VMware Aria Universal appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Automation",
+        "type": "product",
+        "description": "Automation offering listed among products impacted by the new licensing policy.",
+        "salience": 0.5,
+        "anchors": [
+          "VMware Aria Automation appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Operations",
+        "type": "product",
+        "description": "Operations management offering listed among products impacted by the new licensing policy.",
+        "salience": 0.5,
+        "anchors": [
+          "VMware Aria Operations appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Operations for Logs",
+        "type": "product",
+        "description": "Log analytics offering listed among products impacted by the new licensing policy.",
+        "salience": 0.45,
+        "anchors": [
+          "VMware Aria Operations for Logs appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware Aria Operations for Networks",
+        "type": "product",
+        "description": "Network observability offering listed among products impacted by the new licensing policy.",
+        "salience": 0.45,
+        "anchors": [
+          "VMware Aria Operations for Networks appears in the list of products impacted by the new licensing policy"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware vSphere Standard",
+        "type": "product",
+        "description": "vSphere edition offered for deployments with more limited requirements.",
+        "salience": 0.5,
+        "anchors": [
+          "we offer VMware vSphere Standard and VMware vSphere Essentials Plus for deployments with more limited requirements"
+        ],
+        "motives": []
+      },
+      {
+        "name": "VMware vSphere Essentials Plus",
+        "type": "product",
+        "description": "vSphere bundle offered for deployments with more limited requirements.",
+        "salience": 0.45,
+        "anchors": [
+          "we offer VMware vSphere Standard and VMware vSphere Essentials Plus for deployments with more limited requirements"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Subscription licensing model",
+        "type": "idea",
+        "description": "Recurring licensing approach that becomes the sole purchasing path for VMware by Broadcom offerings after the end of sale of perpetual licenses.",
+        "salience": 0.95,
+        "anchors": [
+          "Complete the transition of all VMware by Broadcom solutions to subscription licenses",
+          "the industry has already embraced subscription as the standard for cloud consumption",
+          "Offerings will solely be available as subscriptions or as term licenses"
+        ],
+        "motives": [
+          "deliver continuous innovation and predictable investments"
+        ]
+      },
+      {
+        "name": "Perpetual licenses",
+        "type": "topic",
+        "description": "Legacy license model whose sale ends; existing customers may continue using perpetual licenses with active support contracts.",
+        "salience": 0.85,
+        "anchors": [
+          "beginning today, we will no longer sell perpetual licenses",
+          "Yes, customers can continue to use perpetual licenses that they've purchased for products",
+          "customers will not be able to purchase new perpetual licenses after their effective date"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Support and Subscription (SnS) renewals",
+        "type": "topic",
+        "description": "Renewal mechanism for perpetual offerings whose sale ends; support continues only as defined in contractual commitments.",
+        "salience": 0.8,
+        "anchors": [
+          "ending the sale of Support and Subscription (SnS) renewals for perpetual offerings beginning today",
+          "customers cannot renew their SnS contracts for perpetual licensed products after today",
+          "We will continue to provide support as defined in contractual commitments"
+        ],
+        "motives": []
+      },
+      {
+        "name": "HPP/SPP credits",
+        "type": "topic",
+        "description": "Hybrid Purchase Program / Subscription Purchase Program credits whose sale ends; existing agreements are honored and redemption on new offerings is supported.",
+        "salience": 0.7,
+        "anchors": [
+          "hybrid purchase program/subscription purchase program (HPP/SPP) credits beginning today",
+          "We are honoring existing agreements and will work with our customers to help with the redemption of credits on our new offerings"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Bring-your-own-subscription license option",
+        "type": "idea",
+        "description": "License option introduced alongside the transition, providing license portability to VMware validated hybrid cloud endpoints running VMware Cloud Foundation.",
+        "salience": 0.75,
+        "anchors": [
+          "introducing a bring-your-own-subscription license option",
+          "providing license portability to VMware validated hybrid cloud endpoints running VMware Cloud Foundation"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Portfolio simplification",
+        "type": "event",
+        "description": "Announced reduction of the VMware Cloud Foundation division to two primary offers plus optional advanced add-ons, driven by customer and partner feedback about complexity.",
+        "salience": 0.9,
+        "anchors": [
+          "A dramatic simplification of our product portfolio",
+          "customer and partner feedback over the years telling us our offers and go-to-market are too complex",
+          "Both VMware Cloud Foundation and VMware vSphere Foundation will have optional advanced add-on offers"
+        ],
+        "motives": [
+          "allow customers of all sizes to gain more value for their investments"
+        ]
+      },
+      {
+        "name": "Private AI",
+        "type": "product",
+        "description": "Advanced service and offering announced as coming soon for the simplified portfolio.",
+        "salience": 0.5,
+        "anchors": [
+          "Additional advanced services and offerings, including Private AI, will be available soon"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Perpetual trade-in program",
+        "type": "idea",
+        "description": "Program under which Broadcom works with customers to exchange perpetual products for new subscription products with upgrade pricing incentives.",
+        "salience": 0.7,
+        "anchors": [
+          "Broadcom will work with customers to help them trade in their perpetual products in exchange for the new subscription products, with upgrade pricing incentives",
+          "Broadcom does not require customers to submit their perpetual licenses when they trade in"
+        ],
+        "motives": [
+          "move customers onto subscription offerings"
+        ]
+      },
+      {
+        "name": "VMware validated hybrid cloud endpoints",
+        "type": "place",
+        "description": "Validated hybrid cloud environments eligible for license portability under the bring-your-own-subscription option when running VMware Cloud Foundation.",
+        "salience": 0.6,
+        "anchors": [
+          "VMware validated hybrid cloud endpoints running VMware Cloud Foundation"
+        ],
+        "motives": []
+      }
+    ]
+  }
+}

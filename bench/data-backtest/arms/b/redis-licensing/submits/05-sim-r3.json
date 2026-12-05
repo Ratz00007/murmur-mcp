@@ -1,0 +1,58 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        {
+          "type": "post",
+          "body": "We run roughly 400 Redis nodes. From 7.4 the default download is no longer BSD, so every future upgrade becomes a licence decision, not just an ops decision. Pinning on 7.2 forever is not a strategy — security patches end at Community Edition 9.0."
+        },
+        {
+          "type": "reply",
+          "parent": "po_5",
+          "body": "And it lands on teams that thought they were just users. If legal cannot clear SSPLv1, you stay on 7.2 or you pay. There is no third option in that sentence."
+        }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "comment",
+          "parent": "po_10",
+          "body": "The RSALv2/SSPL split is exactly the part people skip. RSALv2 forbids the managed offering outright; SSPLv1 permits it only if you publish the entire service stack. Neither is a comfort blanket. For us the practical outcome is simple: internal caching stays, anything exposed to a customer needs a business decision before we touch 7.4."
+        },
+        {
+          "type": "upvote",
+          "parent": "po_11"
+        }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_5",
+          "body": "\"Community edition\" is marketing. Neither licence is OSI-approved, so any policy written against OSI-approved software now excludes Redis by definition. That is the procurement cliff in one line."
+        },
+        {
+          "type": "comment",
+          "parent": "po_6",
+          "body": "The partnership funnel is the product. Redis is not really selling a cache any more, it is selling permission to compete in the cache market. The honest response is to fund the fork and keep the last BSD tree alive."
+        }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "What does the new Redis naming rule actually reach?",
+          "body": "The FAQ says I can no longer use \"Redis\" or \"for Redis\" in a product name but can call something Redis-compatible. Does that apply to tutorials, example configs, client wrappers and side projects that mention Redis? If the trademark reach extends beyond commercial products, this is a much bigger cleanup than the licence itself, and nobody is budgeting for it."
+        }
+      ]
+    }
+  ]
+}

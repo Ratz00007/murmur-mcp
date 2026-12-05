@@ -1,0 +1,67 @@
+{
+  "generations": [
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_15",
+          "body": "Protecting revenue is exactly why the project will still exist in five years. Treating \"the company wants to survive\" as the scandal is a strange hill."
+        },
+        {
+          "type": "reply",
+          "parent": "po_13",
+          "body": "Forking is always an option. Paying for support is also an option. Pretending those are equivalent is the actual con."
+        }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "HashiCorp BSL: what is confirmed versus still vague",
+          "body": "Separating the two, because the thread keeps blending them.\n\nConfirmed: future releases move from MPL 2.0 to BSL 1.1; APIs, SDKs, and almost all libraries stay MPL; non-commercial use, copying, modification, and redistribution remain allowed except for competing offerings; competitors lose future releases, fixes, and patches; existing releases are unaffected going forward.\n\nStill vague: the exact scope of the additional usage grants; whether ordinary internal commercial use needs any extra permission; the conversion date and whether older tags stay MPL forever; how enforcement actually works against a large cloud reseller.\n\nArgue about the vague list. The confirmed list is already enough to plan around."
+        },
+        {
+          "type": "comment",
+          "parent": "po_14",
+          "platform": "reddit",
+          "body": "\"Pay or fork\" is a real fork in the road for most teams. How wide the paid path is depends entirely on the grant text and the conversion date. That is the receipt I am still waiting for."
+        }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        {
+          "type": "upvote",
+          "parent": "po_1",
+          "platform": "reddit"
+        },
+        {
+          "type": "comment",
+          "parent": "po_1",
+          "platform": "reddit",
+          "body": "Following this. If anyone has the actual grant text or LICENSE diff, please drop it here. Trying to learn what \"additional usage grants\" means in practice before I pick tooling for a first project."
+        }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_15",
+          "body": "The goal is sustainable maintenance, not sabotage. The grants keep internal use and non-commercial use broadly permitted; the restriction is narrow and aimed at resellers. Read that section before declaring the commons dead."
+        },
+        {
+          "type": "reply",
+          "parent": "po_6",
+          "body": "Relicensing future releases is a business decision, not a broken promise. MPL gave them no leverage against a reseller undercutting them. That is the entire story."
+        }
+      ]
+    }
+  ]
+}

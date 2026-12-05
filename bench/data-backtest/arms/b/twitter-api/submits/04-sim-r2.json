@@ -1,0 +1,32 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_1", "body": "I run three bots and a dashboard on this API. \"Basic tier\" tells me nothing about whether any of them survive. February 9 is a kill date, not a migration plan." },
+        { "type": "post", "body": "Start archiving everything you need from the free API now. Feb 9 isn't a negotiation; it's a cliff. Assume no grace period until they publish the actual limits." }
+      ]
+    },
+    {
+      "persona": "p_4",
+      "actions": [
+        { "type": "comment", "parent": "po_5", "body": "The lockout framing is right, but the research case is worse than procurement: reproducibility. A decade of published findings cannot be re-run if the underlying data sits behind a paywall we cannot afford." },
+        { "type": "upvote", "parent": "po_5" }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        { "type": "reply", "parent": "po_1", "body": "And it is not just devs. Journalists and watchdogs use this data for disasters and elections. A paywall does not only break apps, it blinds the public record." },
+        { "type": "post", "platform": "reddit", "title": "The Twitter API paywall is an accountability problem, not just a developer problem", "body": "People are framing this as indie apps losing a free toy. The bigger loss is monitoring: election integrity, disaster response, human-rights documentation. Those actors do not have an enterprise budget line. If the basic tier prices them out, the record gets quieter exactly where it matters." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "comment", "parent": "po_2", "body": "Same question here. If the rate card is not public yet there is no way to model next quarter's costs. February 9 leaves no runway to rebuild or renegotiate." },
+        { "type": "upvote", "parent": "po_2" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "generations": [
+    {
+      "persona": "p_5",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "What exactly changes on the ground with Redis going RSALv2/SSPLv1?",
+          "body": "Reading the announcement closely: internal use stays permitted, but anyone embedding or hosting Redis as a competitive offering needs a separate deal with Redis. So the practical split is \"run it yourself\" vs \"sell it to others\". Two questions I have not seen answered: does SSPLv1's Section 13 really reach the monitoring and backup layers of a managed service, and who decides whether my product 'significantly overlaps' Redis Enterprise? If the answer to the second is 'Redis decides', then the licence is not really permissions, it is a business development funnel."
+        }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        {
+          "type": "post",
+          "body": "Redis was the default cache because it was boring and free under BSD. Today it became source-available under two licences that both let Redis decide who gets to compete with it. Calling that \"community edition\" does not make it open source. The word matters."
+        },
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "This is the moment to fund a real fork, not to wait for Redis's goodwill",
+          "body": "Every major licence change like this ends with someone else maintaining the last permissively licensed tree. We did it before and we will do it again. If you maintain infrastructure, start budgeting engineer-time for an exit path now, while 7.2 is still BSD and still gets security patches."
+        }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "New dev here: what counts as a \"competitive offering\" for a student project?",
+          "body": "I just deployed my first little cache for a course project and now everyone is saying the licence changed. The post says commercialising the software or providing it as a managed service is not allowed under RSALv2. My thing is free and nobody pays me. Is that fine, or do I need to worry? Also, if I later put it into a startup, do I have to retroactively stop?"
+        }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        {
+          "type": "post",
+          "body": "Procurement note for anyone running an approved-licence list: RSALv2 and SSPLv1 are not OSI-approved, so most corporate OSS policies will not clear them automatically. Expect a legal review before any upgrade past 7.2, and expect some teams to simply pin to the BSD release."
+        },
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "The part that worries me is the partnership funnel, not the code",
+          "body": "The announcement frames this as \"nothing changes for internal use\", which is true on its face. But the only sanctioned way to sell hosted Redis is now a Redis partnership, and the definition of a competitive offering is written by Redis. That concentrates who may operate in the managed-cache market. Legal risk here is less about copying code and more about being told you are competing."
+        }
+      ]
+    }
+  ]
+}

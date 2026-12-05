@@ -1,0 +1,18 @@
+{"ts":"2026-11-22T04:13:09.211Z","world":"w_e37fd991","op":"world_init","name":"broadcom-vmware"}
+{"ts":"2026-11-22T04:13:09.237Z","world":"w_e37fd991","op":"seed_add","source":"text","ref":"broadcom-vmware announcement"}
+{"ts":"2026-11-22T04:13:09.245Z","world":"w_e37fd991","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:09.257Z","world":"w_e37fd991","op":"ontology_plan","taskId":"t_1","tokens":450}
+{"ts":"2026-11-22T04:15:28.266Z","world":"w_e37fd991","op":"ontology_submit","taskId":"t_1","inserted":29,"rejected":0}
+{"ts":"2026-11-22T04:15:28.320Z","world":"w_e37fd991","op":"graph_build","relations":64,"tensions":1,"communities":23}
+{"ts":"2026-11-22T04:15:28.339Z","world":"w_e37fd991","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:17:48.598Z","world":"w_e37fd991","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":17}
+{"ts":"2026-11-22T04:17:48.621Z","world":"w_e37fd991","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:18:54.490Z","world":"w_e37fd991","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":8,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:18:54.533Z","world":"w_e37fd991","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:19:53.785Z","world":"w_e37fd991","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":7,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:19:53.821Z","world":"w_e37fd991","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:20:54.737Z","world":"w_e37fd991","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":7,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:20:54.788Z","world":"w_e37fd991","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:25:47.852Z","world":"w_e37fd991","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":1}
+{"ts":"2026-11-22T04:26:35.881Z","world":"w_e37fd991","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:26:35.900Z","world":"w_e37fd991","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\broadcom-vmware\\dossier-1.md"}

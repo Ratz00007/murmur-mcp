@@ -1,0 +1,17 @@
+{"ts":"2026-11-22T04:13:02.872Z","world":"w_e6420a77","op":"world_init","name":"hashicorp-bsl"}
+{"ts":"2026-11-22T04:13:02.892Z","world":"w_e6420a77","op":"seed_add","source":"text","ref":"hashicorp-bsl announcement"}
+{"ts":"2026-11-22T04:13:02.899Z","world":"w_e6420a77","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:02.909Z","world":"w_e6420a77","op":"ontology_plan","taskId":"t_1","tokens":476}
+{"ts":"2026-11-22T04:14:53.942Z","world":"w_e6420a77","op":"ontology_submit","taskId":"t_1","inserted":21,"rejected":0}
+{"ts":"2026-11-22T04:14:53.970Z","world":"w_e6420a77","op":"graph_build","relations":34,"tensions":2,"communities":17}
+{"ts":"2026-11-22T04:14:53.981Z","world":"w_e6420a77","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:16:17.264Z","world":"w_e6420a77","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":17}
+{"ts":"2026-11-22T04:16:17.287Z","world":"w_e6420a77","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:17:20.574Z","world":"w_e6420a77","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":5,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:17:20.599Z","world":"w_e6420a77","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:18:21.928Z","world":"w_e6420a77","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":10,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:18:21.965Z","world":"w_e6420a77","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:19:17.142Z","world":"w_e6420a77","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":7,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:19:17.198Z","world":"w_e6420a77","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:21:30.755Z","world":"w_e6420a77","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:21:30.777Z","world":"w_e6420a77","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\hashicorp-bsl\\dossier-1.md"}

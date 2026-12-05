@@ -1,0 +1,86 @@
+{
+  "result": {
+    "personas": [
+      {
+        "name": "Maya Chen",
+        "handle": "@mayachen",
+        "archetype": "power user",
+        "bio": "iOS developer and daily Apollo user; the API change just killed my favorite app.",
+        "traits": { "openness": 0.8, "conscientiousness": 0.6, "extraversion": 0.8, "agreeableness": 0.4, "emotionalStability": 0.5 },
+        "stances": { "Reddit": -0.9, "API pricing": -0.9, "Premium Enterprise API": -0.8, "Apollo": 0.9, "Third-party apps": 0.8, "Data API": -0.6, "Free Data API": 0.5, "Accessibility apps": 0.6, "Moderation tools": 0.4, "Large-scale data use": -0.3 },
+        "platform": "twitter",
+        "activity": 0.9
+      },
+      {
+        "name": "Darius Cole",
+        "handle": "u/dariuscole",
+        "archetype": "power user",
+        "bio": "Mod of a 400k-sub community; runs bots and Toolbox workflows for a living-cum-hobby.",
+        "traits": { "openness": 0.6, "conscientiousness": 0.8, "extraversion": 0.7, "agreeableness": 0.4, "emotionalStability": 0.6 },
+        "stances": { "Reddit": -0.7, "API pricing": -0.8, "Moderators": 0.8, "Moderation tools": 0.8, "Mod bots": 0.7, "Mobile moderation": -0.4, "Third-party apps": 0.6 },
+        "platform": "reddit",
+        "activity": 0.85
+      },
+      {
+        "name": "Priya Nair",
+        "handle": "@priyanair",
+        "archetype": "pragmatic skeptic",
+        "bio": "Product analyst; wants the actual unit math before anyone calls this fair or predatory.",
+        "traits": { "openness": 0.7, "conscientiousness": 0.8, "extraversion": 0.6, "agreeableness": 0.5, "emotionalStability": 0.7 },
+        "stances": { "API pricing": -0.6, "Premium Enterprise API": -0.7, "Reddit": -0.4, "Large-scale data use": -0.5, "Developers": -0.2, "Free Data API": 0.2, "API rate limits": -0.3, "Data API Terms": -0.2 },
+        "platform": "twitter",
+        "activity": 0.7
+      },
+      {
+        "name": "Tom Okafor",
+        "handle": "u/tomokafor",
+        "archetype": "passionate advocate",
+        "bio": "Screen-reader user; RedReader is how I actually get through Reddit every day.",
+        "traits": { "openness": 0.7, "conscientiousness": 0.6, "extraversion": 0.6, "agreeableness": 0.5, "emotionalStability": 0.4 },
+        "stances": { "Accessibility apps": 0.9, "RedReader": 0.8, "Dystopia": 0.8, "Reddit": -0.6, "API pricing": -0.7, "Third-party apps": 0.6, "Moderators": 0.3 },
+        "platform": "reddit",
+        "activity": 0.75
+      },
+      {
+        "name": "Lena Fischer",
+        "handle": "@lenafischer",
+        "archetype": "casual scroller",
+        "bio": "Just here for the subreddits; didn't know third-party apps were a thing until they died.",
+        "traits": { "openness": 0.5, "conscientiousness": 0.4, "extraversion": 0.6, "agreeableness": 0.7, "emotionalStability": 0.6 },
+        "stances": { "Reddit": -0.5, "Third-party apps": 0.6, "Apollo": 0.5, "API pricing": -0.4, "Developers": 0.2, "Sync": 0.4, "Reddit is Fun": 0.3 },
+        "platform": "twitter",
+        "activity": 0.5
+      },
+      {
+        "name": "Marcus Bell",
+        "handle": "u/marcusbell",
+        "archetype": "curious newcomer",
+        "bio": "New to Reddit this year; Sync was my first client and now it's going away.",
+        "traits": { "openness": 0.8, "conscientiousness": 0.4, "extraversion": 0.5, "agreeableness": 0.6, "emotionalStability": 0.5 },
+        "stances": { "Sync": 0.8, "Third-party apps": 0.6, "Reddit": -0.4, "API pricing": -0.5, "Developer Platform": 0.2, "Free Data API": 0.2 },
+        "platform": "reddit",
+        "activity": 0.55
+      },
+      {
+        "name": "Ines Duarte",
+        "handle": "@inesduarte",
+        "archetype": "industry professional",
+        "bio": "Platform economist; has shipped pricing changes and knows where the bodies are buried.",
+        "traits": { "openness": 0.7, "conscientiousness": 0.9, "extraversion": 0.5, "agreeableness": 0.5, "emotionalStability": 0.8 },
+        "stances": { "Reddit": -0.3, "API pricing": -0.2, "Premium Enterprise API": -0.3, "Large-scale data use": -0.1, "Third-party apps": 0.3, "Moderators": 0.3, "Data API Terms": -0.3, "Developers": 0.1 },
+        "platform": "both",
+        "activity": 0.6
+      },
+      {
+        "name": "Sam Whitfield",
+        "handle": "u/samwhitfield",
+        "archetype": "pragmatic skeptic",
+        "bio": "Maintains a free mod bot used by a dozen small subs; reading the announcement like a contract.",
+        "traits": { "openness": 0.6, "conscientiousness": 0.8, "extraversion": 0.5, "agreeableness": 0.6, "emotionalStability": 0.6 },
+        "stances": { "Mod bots": 0.9, "Moderation tools": 0.7, "Reddit": -0.5, "API rate limits": -0.6, "OAuth authentication": -0.2, "Free Data API": 0.3, "Developers": 0.3, "API pricing": -0.4 },
+        "platform": "reddit",
+        "activity": 0.65
+      }
+    ]
+  }
+}

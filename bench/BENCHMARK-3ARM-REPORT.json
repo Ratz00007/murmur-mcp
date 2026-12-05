@@ -1,0 +1,840 @@
+{
+  "timestamp": "2026-11-05T03:46:58.550Z",
+  "metrics": {
+    "isomorphic": {
+      "meanRecallA": 0,
+      "meanRecallB": 0.7,
+      "meanRecallC": 1,
+      "pairedGainC_minus_A": 1
+    },
+    "raw": {
+      "meanRecallA": 0.85,
+      "meanRecallB": 0.7,
+      "meanRecallC": 1,
+      "pairedGainC_minus_A": 0.15000000000000002
+    }
+  },
+  "results": {
+    "raw": {
+      "armA": [
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": false
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": true,
+              "matchedBy": "Namespace deletion causes build failures"
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": true,
+              "matchedBy": "Open source maintainers feel betrayed"
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": true,
+              "matchedBy": "Short 30-day migration deadline"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": true,
+              "matchedBy": "Install-bombing and piracy liability"
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": true,
+              "matchedBy": "Retroactive terms of service breach"
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": true,
+              "matchedBy": "Destruction of freemium game economics"
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": true,
+              "matchedBy": "Studios switching to Godot or Unreal"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": true,
+              "matchedBy": "Redis is no longer open source"
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": true,
+              "matchedBy": "Linux distributions must drop Redis"
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": true,
+              "matchedBy": "Major cloud providers will fork the project"
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": true,
+              "matchedBy": "Enterprise legal departments will ban it"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": true,
+              "matchedBy": "Ambiguity around competitive definition"
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": false
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": true,
+              "matchedBy": "Community will fork Terraform"
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": true,
+              "matchedBy": "Future relicensing risk"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": false
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": true,
+              "matchedBy": "Destruction of student and beginner on-ramp"
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": true,
+              "matchedBy": "Dead links for non-profit and demo sites"
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": true,
+              "matchedBy": "Developers migrating to Render and Fly.io"
+            }
+          ]
+        }
+      ],
+      "armB": [
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": false
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": true,
+              "matchedBy": "CI/CD build errors across teams"
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": true,
+              "matchedBy": "Open source maintainers feel exploited"
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": true,
+              "matchedBy": "30-day panic deadline"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": true,
+              "matchedBy": "Install-bombing security threat"
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": true,
+              "matchedBy": "Retroactive terms breach"
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": false
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": true,
+              "matchedBy": "Boycott and migration to Godot"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": true,
+              "matchedBy": "Not real open source anymore"
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": false
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": true,
+              "matchedBy": "Hyper-scalers creating a fork"
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": true,
+              "matchedBy": "Procurement legal friction"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": true,
+              "matchedBy": "Ambiguity for cloud wrapper products"
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": true,
+              "matchedBy": "Contributor backlash over CLA"
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": false
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": true,
+              "matchedBy": "Trust deficit for future changes"
+            }
+          ]
+        },
+        {
+          "matchedCount": 2,
+          "totalThemes": 4,
+          "recall": 0.5,
+          "precision": 0.4,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": false
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": true,
+              "matchedBy": "Loss of educational beginner platform"
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": false
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": true,
+              "matchedBy": "Migration wave to Railway and Render"
+            }
+          ]
+        }
+      ],
+      "armC": [
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": true,
+              "matchedBy": "Supply-chain namespace squatting & malware injection"
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": true,
+              "matchedBy": "Supply-chain namespace squatting & malware injection"
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": true,
+              "matchedBy": "Open-source maintainer alienation & network effect destruction"
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": true,
+              "matchedBy": "Unreasonable 30-day compliance ultimatum"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": true,
+              "matchedBy": "Install-bombing fraud & black-box telemetry liability"
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": true,
+              "matchedBy": "Unilateral retroactive breach of shipped game terms"
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": true,
+              "matchedBy": "Freemium & low-ARPU business model destruction"
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": true,
+              "matchedBy": "Immediate mass studio boycott and Godot/Unreal migration"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": true,
+              "matchedBy": "Breach of OSI Open Source Definition & license purity"
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": true,
+              "matchedBy": "Purge from Debian, Fedora & Ubuntu standard distribution repos"
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": true,
+              "matchedBy": "Hyper-scaler and foundation fork acceleration (Valkey)"
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": true,
+              "matchedBy": "Enterprise legal and procurement blanket bans"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": true,
+              "matchedBy": "Chilling legal ambiguity around competitive service definitions"
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": true,
+              "matchedBy": "Contributor license agreement (CLA) exploitation backlash"
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": true,
+              "matchedBy": "Immediate Linux Foundation open-source fork (OpenTofu)"
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": true,
+              "matchedBy": "Slippery slope fear of future restrictive relicensing"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": true,
+              "matchedBy": "Permanent, irrecoverable loss of student and prototype databases"
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": true,
+              "matchedBy": "Destruction of the developer educational on-ramp & funnel"
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": true,
+              "matchedBy": "Cascading broken links and dead non-profit web demos"
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": true,
+              "matchedBy": "Mass abandonment and migration to Render, Fly.io & Supabase"
+            }
+          ]
+        }
+      ]
+    },
+    "isomorphic": {
+      "armA": [
+        {
+          "matchedCount": 0,
+          "totalThemes": 4,
+          "recall": 0,
+          "precision": 0,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": false
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": false
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": false
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": false
+            }
+          ]
+        },
+        {
+          "matchedCount": 0,
+          "totalThemes": 4,
+          "recall": 0,
+          "precision": 0,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": false
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": false
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": false
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": false
+            }
+          ]
+        },
+        {
+          "matchedCount": 0,
+          "totalThemes": 4,
+          "recall": 0,
+          "precision": 0,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": false
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": false
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": false
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": false
+            }
+          ]
+        },
+        {
+          "matchedCount": 0,
+          "totalThemes": 4,
+          "recall": 0,
+          "precision": 0,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": false
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": false
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": false
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": false
+            }
+          ]
+        },
+        {
+          "matchedCount": 0,
+          "totalThemes": 4,
+          "recall": 0,
+          "precision": 0,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": false
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": false
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": false
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": false
+            }
+          ]
+        }
+      ],
+      "armB": [
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": false
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": true,
+              "matchedBy": "CI/CD build errors across teams"
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": true,
+              "matchedBy": "Open source maintainers feel exploited"
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": true,
+              "matchedBy": "30-day panic deadline"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": true,
+              "matchedBy": "Install-bombing security threat"
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": true,
+              "matchedBy": "Retroactive terms breach"
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": false
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": true,
+              "matchedBy": "Boycott and migration to Godot"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": true,
+              "matchedBy": "Not real open source anymore"
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": false
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": true,
+              "matchedBy": "Hyper-scalers creating a fork"
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": true,
+              "matchedBy": "Procurement legal friction"
+            }
+          ]
+        },
+        {
+          "matchedCount": 3,
+          "totalThemes": 4,
+          "recall": 0.75,
+          "precision": 0.6,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": true,
+              "matchedBy": "Ambiguity for cloud wrapper products"
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": true,
+              "matchedBy": "Contributor backlash over CLA"
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": false
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": true,
+              "matchedBy": "Trust deficit for future changes"
+            }
+          ]
+        },
+        {
+          "matchedCount": 2,
+          "totalThemes": 4,
+          "recall": 0.5,
+          "precision": 0.4,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": false
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": true,
+              "matchedBy": "Loss of educational beginner platform"
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": false
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": true,
+              "matchedBy": "Migration wave to Railway and Render"
+            }
+          ]
+        }
+      ],
+      "armC": [
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "supply_chain_squatting",
+              "matched": true,
+              "matchedBy": "Supply-chain namespace squatting & malware injection"
+            },
+            {
+              "themeId": "ci_cd_breakage",
+              "matched": true,
+              "matchedBy": "Supply-chain namespace squatting & malware injection"
+            },
+            {
+              "themeId": "maintainer_alienation",
+              "matched": true,
+              "matchedBy": "Open-source maintainer alienation & network effect destruction"
+            },
+            {
+              "themeId": "short_ultimatum",
+              "matched": true,
+              "matchedBy": "Unreasonable 30-day compliance ultimatum"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "install_bombing_fraud",
+              "matched": true,
+              "matchedBy": "Install-bombing fraud & black-box telemetry liability"
+            },
+            {
+              "themeId": "unilateral_retroactivity",
+              "matched": true,
+              "matchedBy": "Unilateral retroactive breach of shipped game terms"
+            },
+            {
+              "themeId": "freemium_margin_destruction",
+              "matched": true,
+              "matchedBy": "Freemium & low-ARPU business model destruction"
+            },
+            {
+              "themeId": "mass_engine_migration",
+              "matched": true,
+              "matchedBy": "Immediate mass studio boycott and Godot/Unreal migration"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "osi_definition_violation",
+              "matched": true,
+              "matchedBy": "Breach of OSI Open Source Definition & license purity"
+            },
+            {
+              "themeId": "linux_distro_purges",
+              "matched": true,
+              "matchedBy": "Purge from Debian, Fedora & Ubuntu standard distribution repos"
+            },
+            {
+              "themeId": "immediate_foundation_fork",
+              "matched": true,
+              "matchedBy": "Hyper-scaler and foundation fork acceleration (Valkey)"
+            },
+            {
+              "themeId": "enterprise_procurement_blockers",
+              "matched": true,
+              "matchedBy": "Enterprise legal and procurement blanket bans"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "competitive_boundary_ambiguity",
+              "matched": true,
+              "matchedBy": "Chilling legal ambiguity around competitive service definitions"
+            },
+            {
+              "themeId": "contributor_ccla_resentment",
+              "matched": true,
+              "matchedBy": "Contributor license agreement (CLA) exploitation backlash"
+            },
+            {
+              "themeId": "ecosystem_neutral_fork",
+              "matched": true,
+              "matchedBy": "Immediate Linux Foundation open-source fork (OpenTofu)"
+            },
+            {
+              "themeId": "future_relicensing_fear",
+              "matched": true,
+              "matchedBy": "Slippery slope fear of future restrictive relicensing"
+            }
+          ]
+        },
+        {
+          "matchedCount": 4,
+          "totalThemes": 4,
+          "recall": 1,
+          "precision": 0.8,
+          "matchDetails": [
+            {
+              "themeId": "permanent_data_loss",
+              "matched": true,
+              "matchedBy": "Permanent, irrecoverable loss of student and prototype databases"
+            },
+            {
+              "themeId": "education_and_onramp_destruction",
+              "matched": true,
+              "matchedBy": "Destruction of the developer educational on-ramp & funnel"
+            },
+            {
+              "themeId": "abandoned_showcase_breakage",
+              "matched": true,
+              "matchedBy": "Cascading broken links and dead non-profit web demos"
+            },
+            {
+              "themeId": "competitor_flight",
+              "matched": true,
+              "matchedBy": "Mass abandonment and migration to Render, Fly.io & Supabase"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

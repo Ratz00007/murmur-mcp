@@ -1,0 +1,18 @@
+{"ts":"2026-11-22T04:12:51.869Z","world":"w_c15298fd","op":"world_init","name":"unity-runtime-fee"}
+{"ts":"2026-11-22T04:12:51.895Z","world":"w_c15298fd","op":"seed_add","source":"text","ref":"unity-runtime-fee announcement"}
+{"ts":"2026-11-22T04:12:51.902Z","world":"w_c15298fd","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:12:51.913Z","world":"w_c15298fd","op":"ontology_plan","taskId":"t_1","tokens":485}
+{"ts":"2026-11-22T04:14:38.900Z","world":"w_c15298fd","op":"ontology_submit","taskId":"t_1","inserted":27,"rejected":0}
+{"ts":"2026-11-22T04:14:38.934Z","world":"w_c15298fd","op":"graph_build","relations":25,"tensions":3,"communities":17}
+{"ts":"2026-11-22T04:14:38.945Z","world":"w_c15298fd","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:16:17.015Z","world":"w_c15298fd","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":19}
+{"ts":"2026-11-22T04:16:17.049Z","world":"w_c15298fd","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:17:14.988Z","world":"w_c15298fd","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:17:15.019Z","world":"w_c15298fd","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:18:17.832Z","world":"w_c15298fd","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":7,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:18:17.880Z","world":"w_c15298fd","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:19:14.192Z","world":"w_c15298fd","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":7,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:19:14.242Z","world":"w_c15298fd","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:20:46.553Z","world":"w_c15298fd","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":5}
+{"ts":"2026-11-22T04:25:11.990Z","world":"w_c15298fd","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:25:12.009Z","world":"w_c15298fd","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\unity-runtime-fee\\dossier-1.md"}

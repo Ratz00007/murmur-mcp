@@ -1,0 +1,355 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "Redis",
+        "type": "org",
+        "description": "Maintainer of the Redis codebase and publisher of the licensing change; sells Redis Enterprise Software and Redis Cloud.",
+        "salience": 1.0,
+        "anchors": [
+          "Redis is the maintainer of the Redis code",
+          "Redis announced a transition from the BSD 3-Clause License",
+          "Redis plans to continue to provide security updates under the current security policy",
+          "Redis remains open to accepting future contributions"
+        ],
+        "motives": [
+          "sustainably fund development of free core software",
+          "stop cloud providers commoditizing its investments without paying",
+          "unify core Redis with Redis Stack packaging"
+        ]
+      },
+      {
+        "name": "Redis Community Edition",
+        "type": "product",
+        "description": "The freely available, source-available build of Redis starting with v7.4; replaced the former 'Redis OSS' label.",
+        "salience": 0.95,
+        "anchors": [
+          "Starting with Redis v7.4, open and freely available versions are referred to as Redis Community Edition",
+          "Both the RSALv2 and SSPL v1 licenses provide open and free access to the underlying source code of Redis Community Edition",
+          "Redis Community Edition is available per our current security policy"
+        ],
+        "motives": [
+          "remain a free downloadable package for developers",
+          "unify core Redis with previously separate Stack capabilities"
+        ]
+      },
+      {
+        "name": "RSALv2",
+        "type": "topic",
+        "description": "Redis Source Available License version 2: a permissive non-copyleft license that forbids commercialising the software as a managed service and forbids removing notices.",
+        "salience": 0.95,
+        "anchors": [
+          "RSALv2 is a permissive non-copyleft license allowing use, copy, distribute, make available, and prepare derivative works",
+          "Under RSALv2 you may not commercialize the software or provide it to others as a managed service",
+          "Neither RSALv2 nor SSPL is an OSI-approved license"
+        ],
+        "motives": [
+          "let ordinary developers keep using Redis permissively",
+          "block hosted competitive offerings"
+        ]
+      },
+      {
+        "name": "SSPLv1",
+        "type": "topic",
+        "description": "Server Side Public License version 1, published by MongoDB and based on AGPL with a modified Section 13 covering the whole service stack.",
+        "salience": 0.95,
+        "anchors": [
+          "SSPLv1 requires that if you provide the product as a service you must publicly release any modifications and the source code of your management layers under SSPL",
+          "The SSPL is based on the GNU Affero General Public License (AGPL), with a modified Section 13",
+          "MongoDB is the publisher of this license",
+          "Your modified version consists of the original software and your modifications"
+        ],
+        "motives": [
+          "copyleft leverage over hosted services built on Redis"
+        ]
+      },
+      {
+        "name": "BSD 3-Clause License",
+        "type": "topic",
+        "description": "The original permissive open-source license for Redis; releases before the change stay BSD permanently.",
+        "salience": 0.85,
+        "anchors": [
+          "Redis will no longer be distributed under the three-clause Berkeley Software Distribution (BSD)",
+          "The license change is not retroactive; all source code and releases prior to the change remain under the 3-clause BSD license",
+          "Redis v7.2 and prior releases will continue to be called Redis OSS"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Stack",
+        "type": "product",
+        "description": "Former distribution bundling Redis with search, JSON, vector, probabilistic and time-series modules; being folded into core Redis and end-of-lifed at Redis 8.",
+        "salience": 0.85,
+        "anchors": [
+          "More than 50% of redis.io downloads from Redis 6 and beyond come from Redis Stack",
+          "We are also announcing the end of life for Redis Stack once Redis 8 is available",
+          "Redis modules including RedisJSON were released under the dual licenses on Nov. 15, 2022"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Enterprise Software",
+        "type": "product",
+        "description": "Redis's commercial on-premises product, one of the two commercial versions named in the competitive-offering definition.",
+        "salience": 0.75,
+        "anchors": [
+          "Hosting or embedding Redis as part of a solution sold competitively against Redis Enterprise Software or Redis Cloud is a competitive offering",
+          "There is no change for existing Redis Enterprise customers"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Cloud",
+        "type": "product",
+        "description": "Redis's managed cloud service; the other commercial product named in the competitive-offering definition.",
+        "salience": 0.75,
+        "anchors": [
+          "Redis Cloud is named alongside Redis Enterprise Software as the commercial versions competitors would be sold against"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Cloud service providers",
+        "type": "org",
+        "description": "The largest cloud vendors whose managed Redis offerings Redis says channel most of its commercial sales and commoditize its work.",
+        "salience": 0.85,
+        "anchors": [
+          "The majority of Redis' commercial sales are channeled through the largest cloud service providers",
+          "Cloud service providers hosting Redis offerings will no longer be permitted to use the source code of Redis free of charge",
+          "Cloud service providers will be able to deliver Redis 7.4 only after agreeing to licensing terms with Redis"
+        ],
+        "motives": [
+          "keep offering managed Redis at low cost",
+          "avoid committing to per-instance licence fees"
+        ]
+      },
+      {
+        "name": "Competitive offering",
+        "type": "topic",
+        "description": "A product sold to third parties, including via paid support, derived from the Redis codebase and significantly overlapping a Redis commercial product.",
+        "salience": 0.8,
+        "anchors": [
+          "A competitive offering is a product sold to third parties, including through paid support arrangements",
+          "It is derived from the Redis code-base and significantly overlaps the capabilities of a Redis commercial product",
+          "Organizations providing competitive offerings to Redis will no longer be permitted to use new versions of the source code free of charge"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Open Source Initiative definition",
+        "type": "idea",
+        "description": "The OSI definition of open source, which Redis acknowledges its Community Edition no longer meets.",
+        "salience": 0.7,
+        "anchors": [
+          "Redis openly acknowledges that this change means Redis is no longer open source under the OSI definition",
+          "Neither RSALv2 nor SSPL is an OSI-approved license",
+          "It does not meet the definition of open source as defined by OSI"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Managed-service lock-in",
+        "type": "idea",
+        "description": "The concern that the only compliant way to run Redis commercially is a Redis partnership or commercial agreement.",
+        "salience": 0.7,
+        "anchors": [
+          "Integration and managed service provider partners can continue delivering solutions by entering into a partnership with Redis",
+          "Commercial licensing terms are available and can enable use cases beyond the RSALv2 or SSPLv1 license limitations",
+          "Partners will receive exclusive access to forthcoming Redis technologies protected under the dual license"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Partner Program",
+        "type": "org",
+        "description": "Redis's partner channel giving managed service providers and system integrators access to future releases under the dual license.",
+        "salience": 0.6,
+        "anchors": [
+          "Redis will continue to support its vast partner ecosystem including managed service providers and system integrators",
+          "Community and Enterprise level partners will continue to benefit from incentives, technical training, certification, and sales training"
+        ],
+        "motives": [
+          "channel future releases through partners rather than free public distribution"
+        ]
+      },
+      {
+        "name": "Julia Liuson",
+        "type": "person",
+        "description": "President, Developer Division at Microsoft; quoted endorsing continued collaboration on Azure Cache for Redis.",
+        "salience": 0.55,
+        "anchors": [
+          "Julia Liuson, President, Developer Division at Microsoft, said the collaboration continues to support integrated solutions like Azure Cache for Redis"
+        ],
+        "motives": [
+          "keep Azure Cache for Redis integration intact"
+        ]
+      },
+      {
+        "name": "Microsoft",
+        "type": "org",
+        "description": "Cloud vendor and Redis partner; its Azure Cache for Redis offering is named as covered by the continuing collaboration.",
+        "salience": 0.55,
+        "anchors": [
+          "Microsoft customers get exclusive access to expanded features within Redis offerings",
+          "Azure Cache for Redis is named as an integrated solution the collaboration supports"
+        ],
+        "motives": [
+          "preserve a managed Redis service for Azure customers"
+        ]
+      },
+      {
+        "name": "Azure Cache for Redis",
+        "type": "product",
+        "description": "Microsoft's managed Redis service, cited as an example of an integrated solution unaffected for existing arrangements.",
+        "salience": 0.5,
+        "anchors": [
+          "Our collaboration continues to support integrated solutions like Azure Cache for Redis"
+        ],
+        "motives": []
+      },
+      {
+        "name": "MongoDB",
+        "type": "org",
+        "description": "Publisher of the SSPL, the copyleft license Redis adopts as one of its two options.",
+        "salience": 0.5,
+        "anchors": [
+          "MongoDB is the publisher of this license",
+          "You can find their original FAQ about the license here"
+        ],
+        "motives": []
+      },
+      {
+        "name": "GNU Affero General Public License",
+        "type": "topic",
+        "description": "AGPL, the base license for SSPL with Section 13 modified to cover the entire service stack.",
+        "salience": 0.5,
+        "anchors": [
+          "The SSPL is based on the GNU Affero General Public License (AGPL), with a modified Section 13"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis client libraries",
+        "type": "product",
+        "description": "Language-specific clients maintained under Redis's responsibility; explicitly unaffected and remaining open source licensed.",
+        "salience": 0.55,
+        "anchors": [
+          "All the Redis client libraries under the responsibility of Redis will remain open source licensed",
+          "Other permissively licensed technologies associated with Redis such as various language-specific client libraries are unaffected"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis Input-Output Tool",
+        "type": "product",
+        "description": "Redis integration tooling hosted under redis-developer, cited as remaining an open source project.",
+        "salience": 0.4,
+        "anchors": [
+          "Integration tooling such as the Redis Input-Output Tool is listed among Redis's open source projects"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Terraform and Pulumi providers",
+        "type": "product",
+        "description": "Infrastructure-as-code providers associated with Redis that the announcement says are unaffected by the change.",
+        "salience": 0.4,
+        "anchors": [
+          "Various language-specific client libraries, Terraform and Pulumi providers, and more are unaffected by this change"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Unified data models and processing engines",
+        "type": "topic",
+        "description": "Search, JSON, vector, probabilistic and time-series capabilities formerly only in Redis Stack, moving into core Redis from Redis 8.",
+        "salience": 0.6,
+        "anchors": [
+          "Future Redis source-available releases will unify core Redis with Redis Stack, including search, JSON, vector, probabilistic, and time-series data models",
+          "Starting with Redis 8 we plan to include these by default",
+          "These were previously licensed under the RSALv2 or SSPLv1 as part of Redis Stack"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Redis trademark policy",
+        "type": "topic",
+        "description": "Updated rules barring use of 'Redis' or 'for Redis' in product names while permitting descriptive compatibility claims.",
+        "salience": 0.5,
+        "anchors": [
+          "You can no longer use Redis or for Redis in your product name",
+          "You can use the name Redis in your product descriptions or specify that your product is Redis-compatible or based on legacy-Redis"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Contributor License Agreement",
+        "type": "topic",
+        "description": "Redis now requires contributors to accept a CLA before a contribution is considered.",
+        "salience": 0.4,
+        "anchors": [
+          "Acceptance of the contributor license agreement (CLA) by the contributor is necessary in order for us to consider the contribution",
+          "Redis remains open to accepting future contributions as it has done with its source available modules"
+        ],
+        "motives": []
+      },
+      {
+        "name": "System integrator partners",
+        "type": "org",
+        "description": "Consulting and professional-services partners that help deploy and operate Redis products; explicitly told they are not deterred.",
+        "salience": 0.45,
+        "anchors": [
+          "We have a large ecosystem of systems integrator partners that provide consulting and professional services",
+          "Yes, you can continue to provide professional services around Redis products"
+        ],
+        "motives": [
+          "keep selling deployment and operations services"
+        ]
+      },
+      {
+        "name": "Internal hosting by organisations",
+        "type": "idea",
+        "description": "Self-hosting Redis inside one organisation, including across divisions and affiliates, which both licenses permit.",
+        "salience": 0.45,
+        "anchors": [
+          "The terms of the RSALv2 or SSPLv1 allow for all non-production and production usage except competitive offerings to third parties",
+          "An organization includes its affiliates and subsidiaries; one division can host Redis for another internal division"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Security patch backporting",
+        "type": "topic",
+        "description": "Critical fixes backported to pre-change BSD releases until Redis Community Edition 9.0, then only under the dual license.",
+        "salience": 0.45,
+        "anchors": [
+          "Redis will continue to backport critical security patches to existing versions under the 3-clause license until Redis Community Edition 9.0 is released",
+          "Any patches after that date will be provided under the new dual license"
+        ],
+        "motives": []
+      },
+      {
+        "name": "Grandfathering of pre-existing offerings",
+        "type": "topic",
+        "description": "A user already shipping a product is not treated as competitive if Redis later releases a competing offering, provided the used version predates it.",
+        "salience": 0.4,
+        "anchors": [
+          "If Redis creates an offering in the future competitive with a product you already offer in production, your continued use will not be considered a violation as long as the version you are using was released before Redis released its new offering"
+        ],
+        "motives": []
+      },
+      {
+        "name": "License mixing and redistribution",
+        "type": "topic",
+        "description": "Rules on combining Redis code with Apache, MPL and GPL code, including sublicensing notices and strong-copyleft incompatibility.",
+        "salience": 0.35,
+        "anchors": [
+          "Each component keeps its own license and you do not mix RSALv2 or SSPLv1 code with strong copyleft licensed code such as GPL",
+          "With some permissive licenses like Apache you may provide the whole program under RSALv2 or SSPLv1 with a notice for the Apache portion",
+          "The SSPL license does not grant you the right to redistribute under another license"
+        ],
+        "motives": []
+      }
+    ]
+  }
+}

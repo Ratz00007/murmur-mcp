@@ -1,0 +1,799 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_c15298fd",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: unity-runtime-fee",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3233,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 27,
+            "totalPosts": 20,
+            "totalEngagement": 12,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 4,
+                "reddit": 2,
+                "engagement": 2,
+                "sentimentByEntity": {
+                  "Unity": 0,
+                  "Unity Runtime": 0,
+                  "Unity Runtime Fee": 0,
+                  "Revenue threshold": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 5,
+                "reddit": 2,
+                "engagement": 6,
+                "sentimentByEntity": {
+                  "Unity": 0.09
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 5,
+                "reddit": 2,
+                "engagement": 4,
+                "sentimentByEntity": {
+                  "Unity": 0.32
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "Unity",
+                "type": "org",
+                "first": 0,
+                "last": 0.32,
+                "delta": 0.32,
+                "volume": 6,
+                "peakRound": 1,
+                "direction": "up"
+              },
+              {
+                "entity": "Unity Runtime Fee",
+                "type": "idea",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 1,
+                "peakRound": 1,
+                "direction": "flat"
+              },
+              {
+                "entity": "Unity Runtime",
+                "type": "product",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 1,
+                "peakRound": 1,
+                "direction": "flat"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "Unity",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0
+                  },
+                  {
+                    "round": 2,
+                    "value": 0.09
+                  },
+                  {
+                    "round": 3,
+                    "value": 0.32
+                  }
+                ]
+              },
+              {
+                "entity": "Unity Runtime Fee",
+                "type": "idea",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Unity Runtime",
+                "type": "product",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Lifetime install threshold",
+                "type": "topic",
+                "curve": []
+              },
+              {
+                "entity": "January 1 2024 fee start",
+                "type": "event",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Unity",
+              "slope": 0.16,
+              "direction": "up",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": 0.46
+                },
+                {
+                  "round": 5,
+                  "value": 0.62
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 2,
+                "p10": 0.09,
+                "p50": 0.09,
+                "p90": 0.09
+              },
+              {
+                "round": 3,
+                "p10": 0.32,
+                "p50": 0.32,
+                "p90": 0.32
+              },
+              {
+                "round": 4,
+                "p10": 0.36,
+                "p50": 0.37,
+                "p90": 0.47
+              },
+              {
+                "round": 5,
+                "p10": 0.47,
+                "p50": 0.49,
+                "p90": 0.64
+              }
+            ],
+            "momentum": {
+              "firstHalf": 2,
+              "secondHalf": 10,
+              "pct": 4,
+              "trend": "accelerating"
+            },
+            "controversy": {
+              "score": 15,
+              "label": "low-stakes",
+              "drivers": [
+                {
+                  "label": "polarization 38/100",
+                  "value": 0.38,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts 0%",
+                  "value": 0,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Unity",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Unity",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": 0.3,
+                  "posts": 0,
+                  "engagement": 0,
+                  "leaders": [
+                    {
+                      "handle": "u/devonmakes",
+                      "archetype": "curious newcomer",
+                      "stance": 0.3,
+                      "posts": 0,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [],
+                  "sentimentByRound": []
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Unity",
+                  "size": 3,
+                  "share": 0.38,
+                  "avgStance": -0.52,
+                  "posts": 12,
+                  "engagement": 8,
+                  "leaders": [
+                    {
+                      "handle": "@tombeckett",
+                      "archetype": "power user",
+                      "stance": -0.63,
+                      "posts": 7,
+                      "engagement": 7
+                    },
+                    {
+                      "handle": "u/priya_builds",
+                      "archetype": "power user",
+                      "stance": -0.3,
+                      "posts": 3,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "@markd_dev",
+                      "archetype": "power user",
+                      "stance": -0.64,
+                      "posts": 2,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_3",
+                      "by": "u/priya_builds",
+                      "name": "Priya Nair",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "We're a small hyper-casual port shop in Bengaluru. On the Personal/Plus side we'd eventually cross $200k revenue and 200k lifetime installs, then owe $0.20 per new install. At 50k new installs a month that's…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_1",
+                      "by": "@markd_dev",
+                      "name": "Marcus Delgado",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a subscription, it is a tax…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 4,
+                  "share": 0.5,
+                  "avgStance": 0.01,
+                  "posts": 8,
+                  "engagement": 8,
+                  "leaders": [
+                    {
+                      "handle": "u/eli_grant",
+                      "archetype": "industry professional",
+                      "stance": 0.14,
+                      "posts": 4,
+                      "engagement": 4
+                    },
+                    {
+                      "handle": "@aisha_ug",
+                      "archetype": "passionate advocate",
+                      "stance": 0.18,
+                      "posts": 2,
+                      "engagement": 2
+                    },
+                    {
+                      "handle": "@sofiplays",
+                      "archetype": "casual scroller",
+                      "stance": -0.08,
+                      "posts": 1,
+                      "engagement": 1
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_6",
+                      "by": "u/lena_k_games",
+                      "name": "Lena Kowalski",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "Trying to build the worksheet before we react. Ambiguities I want pinned down: is the $1M revenue threshold trailing-12-months or calendar year? Lifetime installs counted from launch, and does a reinstall count? The…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_10",
+                      "by": "@aisha_ug",
+                      "name": "Aisha Rahman",
+                      "plat": "tw",
+                      "round": 2,
+                      "body": "With respect, it isn't rent. We pay because the runtime keeps being updated, secured, and ported for a decade. Where I'd agree: the comms were awful, and the country list for emerging-market rates is still unpublished.…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": -1,
+                      "kind": "reply"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0
+                    },
+                    {
+                      "round": 2,
+                      "value": 0.32
+                    },
+                    {
+                      "round": 3,
+                      "value": 0.32
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.38,
+              "verdict": "1 supporter vs 3 opponents around Unity (4 still undecided) — the population is splitting into camps."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 14,
+                "redditPosts": 6,
+                "twitterEngagement": 13,
+                "redditEngagement": 3,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "Unity",
+                  "twitter": 0.11,
+                  "reddit": 0.06,
+                  "divergence": 0.05,
+                  "twPosts": 3,
+                  "rdPosts": 3
+                },
+                {
+                  "entity": "Revenue threshold",
+                  "twitter": null,
+                  "reddit": 0,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "Unity Runtime",
+                  "twitter": 0,
+                  "reddit": null,
+                  "divergence": 0,
+                  "twPosts": 1,
+                  "rdPosts": 0
+                },
+                {
+                  "entity": "Unity Runtime Fee",
+                  "twitter": 0,
+                  "reddit": null,
+                  "divergence": 0,
+                  "twPosts": 1,
+                  "rdPosts": 0
+                }
+              ],
+              "maxDivergence": {
+                "entity": "Unity",
+                "value": 0.05
+              }
+            },
+            "timeline": [
+              {
+                "round": 1,
+                "kind": "rally",
+                "text": "First strong endorsement: @markd_dev — \"The emerging-market rate of $0.02 looks generous until you notice it still scales with every single install. A…\"",
+                "postIds": [
+                  "po_2"
+                ]
+              },
+              {
+                "round": 3,
+                "kind": "flashpoint",
+                "text": "First strong criticism: @tombeckett — \"Correct. And the worst part is the measurement: they count the installs, they bill on their own count, and you argue…\"",
+                "postIds": [
+                  "po_16"
+                ]
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_12",
+                  "by": "u/eli_grant",
+                  "name": "Elias Grant",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Stripping out the outrage: Unity is converting a fixed subscription into a variable cost that scales with installs past the thresholds. For studios with high install counts and thin ARPU, the Personal/Plus $0.20 line…",
+                  "sentiment": 0.17,
+                  "attrSentiment": 0.63,
+                  "engagement": 1,
+                  "kind": "post"
+                }
+              ],
+              "negative": [],
+              "mixed": [
+                {
+                  "id": "po_3",
+                  "by": "u/priya_builds",
+                  "name": "Priya Nair",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "We're a small hyper-casual port shop in Bengaluru. On the Personal/Plus side we'd eventually cross $200k revenue and 200k lifetime installs, then owe $0.20 per new install. At 50k new installs a month that's…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_6",
+                  "by": "u/lena_k_games",
+                  "name": "Lena Kowalski",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Trying to build the worksheet before we react. Ambiguities I want pinned down: is the $1M revenue threshold trailing-12-months or calendar year? Lifetime installs counted from launch, and does a reinstall count? The…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_1",
+                  "by": "@markd_dev",
+                  "name": "Marcus Delgado",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a subscription, it is a tax…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@tombeckett",
+                "archetype": "power user",
+                "posts": 7,
+                "engagement": 7
+              },
+              {
+                "handle": "u/eli_grant",
+                "archetype": "industry professional",
+                "posts": 4,
+                "engagement": 4
+              },
+              {
+                "handle": "@aisha_ug",
+                "archetype": "passionate advocate",
+                "posts": 2,
+                "engagement": 2
+              },
+              {
+                "handle": "u/priya_builds",
+                "archetype": "power user",
+                "posts": 3,
+                "engagement": 1
+              },
+              {
+                "handle": "u/lena_k_games",
+                "archetype": "pragmatic skeptic",
+                "posts": 1,
+                "engagement": 1
+              },
+              {
+                "handle": "@sofiplays",
+                "archetype": "casual scroller",
+                "posts": 1,
+                "engagement": 1
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_11",
+                "by": "@aisha_ug",
+                "plat": "tw",
+                "round": 2,
+                "body": "The $0.20 Personal rate is real and it hurts. One pushback: calling it a tax skips that Pro drops to $0.02 at volume, which is how most of our studio's installs actually get priced.",
+                "engagement": 3,
+                "sentiment": 0
+              },
+              {
+                "id": "po_13",
+                "by": "u/eli_grant",
+                "plat": "tw",
+                "round": 2,
+                "body": "Rate-card complexity is a symptom, not the disease. The disease is that a studio's marginal cost now scales with installs instead of seats. That is a different business wearing the old logo.",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_15",
+                "by": "@tombeckett",
+                "plat": "tw",
+                "round": 3,
+                "body": "Updated, secured, and ported is what the subscription already paid for. Charging per install on top of seats is double-counting, and you know it.",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_8",
+                "by": "@tombeckett",
+                "plat": "tw",
+                "round": 2,
+                "body": "Tax on distribution is exactly right. The runtime ships whether the game sells or not, and now you pay per unit of attention you generate. That is not a license, it is a variable cost on your own…",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_12",
+                "by": "u/eli_grant",
+                "plat": "rd",
+                "round": 2,
+                "body": "Stripping out the outrage: Unity is converting a fixed subscription into a variable cost that scales with installs past the thresholds. For studios with high install counts and thin ARPU, the…",
+                "engagement": 1,
+                "sentiment": 0.17
+              },
+              {
+                "id": "po_18",
+                "by": "@sofiplays",
+                "plat": "tw",
+                "round": 3,
+                "body": "wow I did not realize it was per install, forever?? that sounds genuinely scary for tiny devs. guess I need to actually read the announcement instead of just reacting.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_19",
+                "by": "u/eli_grant",
+                "plat": "tw",
+                "round": 3,
+                "body": "Agreed on the measurement problem: Unity counts installs, bills on its own count, and disputes route through their support. That asymmetry is worth pricing into any contract review.",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_3",
+                "by": "u/priya_builds",
+                "plat": "rd",
+                "round": 1,
+                "body": "We're a small hyper-casual port shop in Bengaluru. On the Personal/Plus side we'd eventually cross $200k revenue and 200k lifetime installs, then owe $0.20 per new install. At 50k new installs a…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_4",
+                "by": "@tombeckett",
+                "plat": "tw",
+                "round": 1,
+                "body": "A runtime fee is just a revenue share wearing a trenchcoat. Same money leaving the studio, except now it is counted per install by the platform that owns the runtime. Call it rent.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_5",
+                "by": "@tombeckett",
+                "plat": "tw",
+                "round": 1,
+                "body": "The volume discounts are the tell. You only need a four-tier rate card when the opening ask was absurd. Nobody needs a whole table to say we'll take less money.",
+                "engagement": 1,
+                "sentiment": 0
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_3",
+                "entity": "Unity Sentis",
+                "from": -0.17,
+                "to": -0.09
+              },
+              {
+                "personaId": "p_7",
+                "entity": "Unity",
+                "from": 0.4,
+                "to": 0.32
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Unity services fee credits",
+                "from": 0.3,
+                "to": 0.38
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Unity",
+                "from": 0,
+                "to": 0.08
+              },
+              {
+                "personaId": "p_7",
+                "entity": "Unity services fee credits",
+                "from": 0.7,
+                "to": 0.62
+              },
+              {
+                "personaId": "p_3",
+                "entity": "Unity Gaming Services",
+                "from": -0.38,
+                "to": -0.31
+              },
+              {
+                "personaId": "p_5",
+                "entity": "Unity Gaming Services",
+                "from": -0.04,
+                "to": -0.11
+              },
+              {
+                "personaId": "p_3",
+                "entity": "Unity LevelPlay",
+                "from": -0.28,
+                "to": -0.24
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "Unity",
+              "posts": [
+                {
+                  "id": "po_12",
+                  "by": "u/eli_grant",
+                  "plat": "rd",
+                  "sentiment": 0.63,
+                  "engagement": 1,
+                  "body": "Stripping out the outrage: Unity is converting a fixed subscription into a variable cost that scales with installs past the thresholds. For studios with high install counts and thin ARPU, the…"
+                },
+                {
+                  "id": "po_19",
+                  "by": "u/eli_grant",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 1,
+                  "body": "Agreed on the measurement problem: Unity counts installs, bills on its own count, and disputes route through their support. That asymmetry is worth pricing into any contract review."
+                },
+                {
+                  "id": "po_1",
+                  "by": "@markd_dev",
+                  "plat": "tw",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a…"
+                }
+              ]
+            },
+            {
+              "entity": "Unity Runtime Fee",
+              "posts": [
+                {
+                  "id": "po_1",
+                  "by": "@markd_dev",
+                  "plat": "tw",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a…"
+                }
+              ]
+            },
+            {
+              "entity": "Unity Runtime",
+              "posts": [
+                {
+                  "id": "po_1",
+                  "by": "@markd_dev",
+                  "plat": "tw",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a…"
+                }
+              ]
+            },
+            {
+              "entity": "Lifetime install threshold",
+              "posts": []
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:19:14.241Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

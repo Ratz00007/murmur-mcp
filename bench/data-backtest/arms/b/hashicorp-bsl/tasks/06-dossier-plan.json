@@ -1,0 +1,795 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_e6420a77",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: hashicorp-bsl",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3367,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 21,
+            "totalPosts": 22,
+            "totalEngagement": 3,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 2,
+                "reddit": 3,
+                "engagement": -1,
+                "sentimentByEntity": {
+                  "HashiCorp": 0,
+                  "Open source": -0.16
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 6,
+                "reddit": 4,
+                "engagement": 1,
+                "sentimentByEntity": {
+                  "HashiCorp": 0.29,
+                  "Open source": -0.32
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 4,
+                "reddit": 3,
+                "engagement": 3,
+                "sentimentByEntity": {
+                  "HashiCorp": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "HashiCorp",
+                "type": "org",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 8,
+                "peakRound": 1,
+                "direction": "flat"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "HashiCorp",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0
+                  },
+                  {
+                    "round": 2,
+                    "value": 0.29
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Business Source License 1.1",
+                "type": "topic",
+                "curve": []
+              },
+              {
+                "entity": "Armon Dadgar",
+                "type": "person",
+                "curve": []
+              },
+              {
+                "entity": "Mozilla Public License v2.0",
+                "type": "topic",
+                "curve": []
+              },
+              {
+                "entity": "Competitive offerings",
+                "type": "topic",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "HashiCorp",
+              "slope": 0,
+              "direction": "flat",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": 0.1
+                },
+                {
+                  "round": 5,
+                  "value": 0.1
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 2,
+                "p10": 0.29,
+                "p50": 0.29,
+                "p90": 0.29
+              },
+              {
+                "round": 3,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 4,
+                "p10": 0.06,
+                "p50": 0.15,
+                "p90": 0.2
+              },
+              {
+                "round": 5,
+                "p10": 0.05,
+                "p50": 0.17,
+                "p90": 0.26
+              }
+            ],
+            "momentum": {
+              "firstHalf": -1,
+              "secondHalf": 4,
+              "pct": 5,
+              "trend": "accelerating"
+            },
+            "controversy": {
+              "score": 0,
+              "label": "low-stakes",
+              "drivers": [
+                {
+                  "label": "polarization 38/100",
+                  "value": 0.38,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts -50%",
+                  "value": -0.5,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "HashiCorp",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of HashiCorp",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": 0.6,
+                  "posts": 4,
+                  "engagement": -1,
+                  "leaders": [
+                    {
+                      "handle": "@mchen_infra",
+                      "archetype": "power user",
+                      "stance": 0.6,
+                      "posts": 4,
+                      "engagement": -1
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_10",
+                      "by": "@mchen_infra",
+                      "name": "Marcus Chen",
+                      "plat": "tw",
+                      "round": 2,
+                      "body": "Hot take: HashiCorp moving to BSL 1.1 is boring and correct. If a cloud vendor can repackage your project and undercut you, you were never going to monetize it anyway.",
+                      "sentiment": 0,
+                      "attrSentiment": -0.32,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 2,
+                      "value": -0.32
+                    }
+                  ]
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of HashiCorp",
+                  "size": 3,
+                  "share": 0.38,
+                  "avgStance": -0.67,
+                  "posts": 13,
+                  "engagement": 4,
+                  "leaders": [
+                    {
+                      "handle": "@evasquez_asks",
+                      "archetype": "pragmatic skeptic",
+                      "stance": -0.3,
+                      "posts": 5,
+                      "engagement": 3
+                    },
+                    {
+                      "handle": "@grace_muller",
+                      "archetype": "passionate advocate",
+                      "stance": -0.87,
+                      "posts": 5,
+                      "engagement": 2
+                    },
+                    {
+                      "handle": "@danawhits",
+                      "archetype": "power user",
+                      "stance": -0.83,
+                      "posts": 3,
+                      "engagement": -1
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_1",
+                      "by": "@evasquez_asks",
+                      "name": "Elena Vasquez",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "I want receipts, not vibes. Specifically: (1) What do the \"additional usage grants\" actually permit beyond standard BUSL 1.1? (2) Do existing MPL 2.0 releases stay MPL forever, including tags people already pulled? (3)…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_2",
+                      "by": "@grace_muller",
+                      "name": "Grace Muller",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "BSL 1.1 is not open source. HashiCorp just wrapped the commons in a commercial perimeter and called it community. If you build on it, read the additional grants closely — fork early if you care.",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 1,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0.19
+                    },
+                    {
+                      "round": 2,
+                      "value": 0.58
+                    },
+                    {
+                      "round": 3,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 4,
+                  "share": 0.5,
+                  "avgStance": -0.12,
+                  "posts": 5,
+                  "engagement": 1,
+                  "leaders": [
+                    {
+                      "handle": "@nadia_karim",
+                      "archetype": "industry professional",
+                      "stance": -0.14,
+                      "posts": 3,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "@priya_scrolls",
+                      "archetype": "casual scroller",
+                      "stance": -0.16,
+                      "posts": 0,
+                      "engagement": 0
+                    },
+                    {
+                      "handle": "@sam_newtoinfra",
+                      "archetype": "curious newcomer",
+                      "stance": -0.1,
+                      "posts": 2,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_4",
+                      "by": "@sam_newtoinfra",
+                      "name": "Sam Delacroix",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "Just started learning infrastructure tooling. From the announcement, the license is changing from MPL 2.0 to BSL 1.1, but APIs, SDKs, and almost all libraries stay MPL. Honestly confused about what this means in…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": -1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_5",
+                      "by": "@nadia_karim",
+                      "name": "Nadia Karim",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "HashiCorp's move to BSL 1.1 will not break your pipeline next Tuesday. It shifts fork risk, competitive-resale rights, and vendor leverage. Read the additional usage grants before amplifying the panic.",
+                      "sentiment": 0,
+                      "attrSentiment": -0.32,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": -0.16
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.38,
+              "verdict": "1 supporter vs 3 opponents around HashiCorp (4 still undecided) — the population is splitting into camps."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 12,
+                "redditPosts": 10,
+                "twitterEngagement": 2,
+                "redditEngagement": 2,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "HashiCorp",
+                  "twitter": 0.14,
+                  "reddit": -0.04,
+                  "divergence": 0.18,
+                  "twPosts": 4,
+                  "rdPosts": 4
+                },
+                {
+                  "entity": "Open source",
+                  "twitter": -0.16,
+                  "reddit": -0.16,
+                  "divergence": 0,
+                  "twPosts": 2,
+                  "rdPosts": 1
+                }
+              ],
+              "maxDivergence": {
+                "entity": "HashiCorp",
+                "value": 0.18
+              }
+            },
+            "timeline": [
+              {
+                "round": 2,
+                "kind": "flashpoint",
+                "text": "First strong criticism: @grace_muller — \"Fork risk is exactly the point. They moved that risk onto everyone who depended on their community releases, then…\"",
+                "postIds": [
+                  "po_13"
+                ]
+              },
+              {
+                "round": 2,
+                "kind": "rally",
+                "text": "First strong endorsement: @danawhits — \"HashiCorp did not \"evolve\" anything. They relicensed future releases, bug fixes, and security patches so that no…\"",
+                "postIds": [
+                  "po_6"
+                ]
+              },
+              {
+                "round": 2,
+                "kind": "shift",
+                "text": "@danawhits shifted on HashiCorp: -0.91 → -0.76",
+                "postIds": []
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_3",
+                  "by": "@grace_muller",
+                  "name": "Grace Muller",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "The announcement spends most of its word count on reassurance, but the operative sentence is simple: vendors offering a competitive service built on HashiCorp products lose access to future releases, bug fixes, and…",
+                  "sentiment": -0.16,
+                  "attrSentiment": 0.58,
+                  "engagement": -1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_6",
+                  "by": "@danawhits",
+                  "name": "Dana Whitfield",
+                  "plat": "tw",
+                  "round": 2,
+                  "body": "HashiCorp did not \"evolve\" anything. They relicensed future releases, bug fixes, and security patches so that no competitor can ship them. Read the operative paragraph, not the reassurance.",
+                  "sentiment": 0.58,
+                  "attrSentiment": 0.58,
+                  "engagement": -1,
+                  "kind": "post"
+                }
+              ],
+              "negative": [
+                {
+                  "id": "po_5",
+                  "by": "@nadia_karim",
+                  "name": "Nadia Karim",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "HashiCorp's move to BSL 1.1 will not break your pipeline next Tuesday. It shifts fork risk, competitive-resale rights, and vendor leverage. Read the additional usage grants before amplifying the panic.",
+                  "sentiment": 0,
+                  "attrSentiment": -0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_10",
+                  "by": "@mchen_infra",
+                  "name": "Marcus Chen",
+                  "plat": "tw",
+                  "round": 2,
+                  "body": "Hot take: HashiCorp moving to BSL 1.1 is boring and correct. If a cloud vendor can repackage your project and undercut you, you were never going to monetize it anyway.",
+                  "sentiment": 0,
+                  "attrSentiment": -0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ],
+              "mixed": [
+                {
+                  "id": "po_1",
+                  "by": "@evasquez_asks",
+                  "name": "Elena Vasquez",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "I want receipts, not vibes. Specifically: (1) What do the \"additional usage grants\" actually permit beyond standard BUSL 1.1? (2) Do existing MPL 2.0 releases stay MPL forever, including tags people already pulled? (3)…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_2",
+                  "by": "@grace_muller",
+                  "name": "Grace Muller",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "BSL 1.1 is not open source. HashiCorp just wrapped the commons in a commercial perimeter and called it community. If you build on it, read the additional grants closely — fork early if you care.",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_4",
+                  "by": "@sam_newtoinfra",
+                  "name": "Sam Delacroix",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Just started learning infrastructure tooling. From the announcement, the license is changing from MPL 2.0 to BSL 1.1, but APIs, SDKs, and almost all libraries stay MPL. Honestly confused about what this means in…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": -1,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@evasquez_asks",
+                "archetype": "pragmatic skeptic",
+                "posts": 5,
+                "engagement": 3
+              },
+              {
+                "handle": "@grace_muller",
+                "archetype": "passionate advocate",
+                "posts": 5,
+                "engagement": 2
+              },
+              {
+                "handle": "@nadia_karim",
+                "archetype": "industry professional",
+                "posts": 3,
+                "engagement": 1
+              },
+              {
+                "handle": "@priya_scrolls",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "@tom_ok",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "@sam_newtoinfra",
+                "archetype": "curious newcomer",
+                "posts": 2,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_15",
+                "by": "@grace_muller",
+                "plat": "tw",
+                "round": 2,
+                "body": "Every \"it is still source available\" defense skips the same sentence: competitors lose future fixes and security patches. Ask why that sentence exists if protecting revenue is not the goal.",
+                "engagement": 2,
+                "sentiment": 0.58
+              },
+              {
+                "id": "po_1",
+                "by": "@evasquez_asks",
+                "plat": "rd",
+                "round": 1,
+                "body": "I want receipts, not vibes. Specifically: (1) What do the \"additional usage grants\" actually permit beyond standard BUSL 1.1? (2) Do existing MPL 2.0 releases stay MPL forever, including tags people…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_11",
+                "by": "@evasquez_asks",
+                "plat": "rd",
+                "round": 2,
+                "body": "Practical answer: existing MPL 2.0 releases stay MPL; new releases go BSL 1.1, while APIs, SDKs, and most libraries remain MPL. Non-commercial use and ordinary internal commercial use are generally…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_12",
+                "by": "@evasquez_asks",
+                "plat": "rd",
+                "round": 2,
+                "body": "Agree the label matters, but \"quietly removed the open\" oversells it. The operative change is about competing services and future patches, and the announcement states that plainly. The fight is over…",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_16",
+                "by": "@mchen_infra",
+                "plat": "tw",
+                "round": 3,
+                "body": "Protecting revenue is exactly why the project will still exist in five years. Treating \"the company wants to survive\" as the scandal is a strange hill.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_2",
+                "by": "@grace_muller",
+                "plat": "tw",
+                "round": 1,
+                "body": "BSL 1.1 is not open source. HashiCorp just wrapped the commons in a commercial perimeter and called it community. If you build on it, read the additional grants closely — fork early if you care.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_20",
+                "by": "@sam_newtoinfra",
+                "plat": "rd",
+                "round": 3,
+                "body": "Following this. If anyone has the actual grant text or LICENSE diff, please drop it here. Trying to learn what \"additional usage grants\" means in practice before I pick tooling for a first project.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_22",
+                "by": "@nadia_karim",
+                "plat": "tw",
+                "round": 3,
+                "body": "Relicensing future releases is a business decision, not a broken promise. MPL gave them no leverage against a reseller undercutting them. That is the entire story.",
+                "engagement": 1,
+                "sentiment": 0.38
+              },
+              {
+                "id": "po_10",
+                "by": "@mchen_infra",
+                "plat": "tw",
+                "round": 2,
+                "body": "Hot take: HashiCorp moving to BSL 1.1 is boring and correct. If a cloud vendor can repackage your project and undercut you, you were never going to monetize it anyway.",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_13",
+                "by": "@grace_muller",
+                "plat": "tw",
+                "round": 2,
+                "body": "Fork risk is exactly the point. They moved that risk onto everyone who depended on their community releases, then asked us to call it continuity.",
+                "engagement": 0,
+                "sentiment": -0.58
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_1",
+                "entity": "HashiCorp",
+                "from": -0.91,
+                "to": -0.76
+              },
+              {
+                "personaId": "p_6",
+                "entity": "Open source",
+                "from": 1,
+                "to": 0.87
+              },
+              {
+                "personaId": "p_2",
+                "entity": "Open source",
+                "from": 0.4,
+                "to": 0.33
+              },
+              {
+                "personaId": "p_3",
+                "entity": "Open source",
+                "from": 0.42,
+                "to": 0.49
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Open source",
+                "from": 0.75,
+                "to": 0.68
+              },
+              {
+                "personaId": "p_3",
+                "entity": "HashiCorp APIs, SDKs, and libraries",
+                "from": 0,
+                "to": 0.06
+              },
+              {
+                "personaId": "p_8",
+                "entity": "HashiCorp APIs, SDKs, and libraries",
+                "from": 0.3,
+                "to": 0.24
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Mitchell Hashimoto",
+                "from": -0.3,
+                "to": -0.25
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "HashiCorp",
+              "posts": [
+                {
+                  "id": "po_3",
+                  "by": "@grace_muller",
+                  "plat": "rd",
+                  "sentiment": 0.58,
+                  "engagement": -1,
+                  "body": "The announcement spends most of its word count on reassurance, but the operative sentence is simple: vendors offering a competitive service built on HashiCorp products lose access to future…"
+                },
+                {
+                  "id": "po_6",
+                  "by": "@danawhits",
+                  "plat": "tw",
+                  "sentiment": 0.58,
+                  "engagement": -1,
+                  "body": "HashiCorp did not \"evolve\" anything. They relicensed future releases, bug fixes, and security patches so that no competitor can ship them. Read the operative paragraph, not the reassurance."
+                },
+                {
+                  "id": "po_10",
+                  "by": "@mchen_infra",
+                  "plat": "tw",
+                  "sentiment": -0.32,
+                  "engagement": 0,
+                  "body": "Hot take: HashiCorp moving to BSL 1.1 is boring and correct. If a cloud vendor can repackage your project and undercut you, you were never going to monetize it anyway."
+                }
+              ]
+            },
+            {
+              "entity": "Business Source License 1.1",
+              "posts": []
+            },
+            {
+              "entity": "Armon Dadgar",
+              "posts": []
+            },
+            {
+              "entity": "Mozilla Public License v2.0",
+              "posts": []
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:19:17.196Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

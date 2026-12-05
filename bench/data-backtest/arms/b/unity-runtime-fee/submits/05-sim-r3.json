@@ -1,0 +1,74 @@
+{
+  "generations": [
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "comment",
+          "platform": "reddit",
+          "parent": "po_12",
+          "body": "Cleanest framing I have seen so far. One correction from the mobile side: at thin ARPU the $0.20 Personal line does not just squeeze margin, it makes catalog titles unshippable past 200k installs. That is not a rounding detail, that is an exit ramp."
+        },
+        {
+          "type": "upvote",
+          "platform": "reddit",
+          "parent": "po_12"
+        }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_10",
+          "body": "Updated, secured, and ported is what the subscription already paid for. Charging per install on top of seats is double-counting, and you know it."
+        },
+        {
+          "type": "reply",
+          "parent": "po_13",
+          "body": "Correct. And the worst part is the measurement: they count the installs, they bill on their own count, and you argue with their support. Who audits the meter?"
+        },
+        {
+          "type": "post",
+          "body": "Two different prices for the same runtime depending on which country the install lands in is going to get gamed hard. Grey-market storefronts exist for exactly this."
+        }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_1",
+          "body": "wow I did not realize it was per install, forever?? that sounds genuinely scary for tiny devs. guess I need to actually read the announcement instead of just reacting."
+        },
+        {
+          "type": "like",
+          "parent": "po_11"
+        }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_8",
+          "body": "Agreed on the measurement problem: Unity counts installs, bills on its own count, and disputes route through their support. That asymmetry is worth pricing into any contract review."
+        },
+        {
+          "type": "comment",
+          "platform": "reddit",
+          "parent": "po_6",
+          "body": "This wants to be a community worksheet. The threshold definitions are the load-bearing piece; once revenue window and install definition are fixed, the rest is arithmetic."
+        },
+        {
+          "type": "upvote",
+          "platform": "reddit",
+          "parent": "po_3"
+        }
+      ]
+    }
+  ]
+}

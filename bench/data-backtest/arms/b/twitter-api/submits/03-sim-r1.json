@@ -1,0 +1,29 @@
+{
+  "generations": [
+    {
+      "persona": "p_2",
+      "actions": [
+        { "type": "post", "body": "Free Twitter API access ends Feb 9. The entire announcement gives us zero pricing: no per-call rate, no cap, no v1.1 migration window. \"A paid basic tier\" is not a plan, it's a placeholder." },
+        { "type": "post", "platform": "reddit", "title": "What does the paid Twitter API basic tier actually include?", "body": "Trying to model this for our infra budget and there is nothing to model against. Does anyone know if the basic tier covers v2 only or both versions, what the request cap is, and whether existing free integrations get any grace period past February 9?" }
+      ]
+    },
+    {
+      "persona": "p_4",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Losing free Twitter API access threatens a decade of public-interest research", "body": "My lab has used Twitter data for ten years of published work on misinformation, disaster response, and public health. Free v2/v1.1 access ending means the research agenda now depends on whatever a \"basic\" paid tier permits. If the price exceeds a typical grant line item, an entire field goes quiet. This is bigger than indie app breakage." }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        { "type": "post", "body": "ok so all the little twitter apps i actually liked are probably just dead now? cool. cool cool cool." }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "post", "platform": "reddit", "title": "Twitter API paywall: price hike or lockout?", "body": "We run a small SaaS that pulls mentions for support routing. A paid basic tier is fine if it is proportional; the worry is that there is no tier between hobbyist and enterprise. Either way, February 9 gives us no time to rebuild. Show me the pricing table and I'll show you whether this survives procurement." }
+      ]
+    }
+  ]
+}

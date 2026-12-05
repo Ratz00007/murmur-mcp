@@ -1,0 +1,75 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        {
+          "type": "post",
+          "body": "HashiCorp did not \"evolve\" anything. They relicensed future releases, bug fixes, and security patches so that no competitor can ship them. Read the operative paragraph, not the reassurance."
+        },
+        {
+          "type": "reply",
+          "parent": "po_5",
+          "body": "Measured takes are fine, but this is not abstract. Anyone running a competing managed service just lost access to future fixes and security patches. That is the feature, not a bug."
+        },
+        {
+          "type": "comment",
+          "parent": "po_4",
+          "platform": "reddit",
+          "body": "Short version: you can still download and self-host the free releases, and APIs/SDKs/libraries stay MPL. What changes is that future releases, bug fixes, and security patches are BSL — and vendors offering a competing hosted service lose them. Forks matter more now, and your upgrade path just narrowed."
+        }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_2",
+          "body": "Source-available is not open source, agreed. It is also a company deciding that reselling its work as a managed service is not free forever. That is a business model, not a betrayal."
+        },
+        {
+          "type": "post",
+          "body": "Hot take: HashiCorp moving to BSL 1.1 is boring and correct. If a cloud vendor can repackage your project and undercut you, you were never going to monetize it anyway."
+        }
+      ]
+    },
+    {
+      "persona": "p_5",
+      "actions": [
+        {
+          "type": "comment",
+          "parent": "po_4",
+          "platform": "reddit",
+          "body": "Practical answer: existing MPL 2.0 releases stay MPL; new releases go BSL 1.1, while APIs, SDKs, and most libraries remain MPL. Non-commercial use and ordinary internal commercial use are generally allowed; the restriction targets offering a competing service. What to watch is the extra usage grant text and the conversion date, not the FAQ summary."
+        },
+        {
+          "type": "comment",
+          "parent": "po_3",
+          "platform": "reddit",
+          "body": "Agree the label matters, but \"quietly removed the open\" oversells it. The operative change is about competing services and future patches, and the announcement states that plainly. The fight is over the grant details, not the adjectives."
+        }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_5",
+          "body": "Fork risk is exactly the point. They moved that risk onto everyone who depended on their community releases, then asked us to call it continuity."
+        },
+        {
+          "type": "comment",
+          "parent": "po_4",
+          "platform": "reddit",
+          "body": "The releases you already run do not change retroactively. What changes is your future: fixes and security patches now arrive under a license that excludes competitors. Assume you will either pay for support or maintain a fork. Both are real costs."
+        },
+        {
+          "type": "post",
+          "body": "Every \"it is still source available\" defense skips the same sentence: competitors lose future fixes and security patches. Ask why that sentence exists if protecting revenue is not the goal."
+        }
+      ]
+    }
+  ]
+}

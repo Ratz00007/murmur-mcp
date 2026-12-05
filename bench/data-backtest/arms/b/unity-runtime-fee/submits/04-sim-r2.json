@@ -1,0 +1,66 @@
+{
+  "generations": [
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "comment",
+          "platform": "reddit",
+          "parent": "po_6",
+          "body": "Good list. Adding another ambiguity: what counts as an install? A reinstall on the same device, a restore to a new phone, a store-driven re-download. The FAQ wording will decide whether live titles with heavy churn get billed twice for the same player."
+        },
+        {
+          "type": "upvote",
+          "platform": "reddit",
+          "parent": "po_6"
+        }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        {
+          "type": "quote",
+          "parent": "po_1",
+          "body": "Tax on distribution is exactly right. The runtime ships whether the game sells or not, and now you pay per unit of attention you generate. That is not a license, it is a variable cost on your own success."
+        },
+        {
+          "type": "reply",
+          "parent": "po_2",
+          "body": "Agreed, and the emerging-market tier is the saddest part: they know the base rate is unpayable at scale in those regions, so they built a second table instead of fixing the first one."
+        }
+      ]
+    },
+    {
+      "persona": "p_7",
+      "actions": [
+        {
+          "type": "reply",
+          "parent": "po_4",
+          "body": "With respect, it isn't rent. We pay because the runtime keeps being updated, secured, and ported for a decade. Where I'd agree: the comms were awful, and the country list for emerging-market rates is still unpublished. That part is on Unity."
+        },
+        {
+          "type": "reply",
+          "parent": "po_1",
+          "body": "The $0.20 Personal rate is real and it hurts. One pushback: calling it a tax skips that Pro drops to $0.02 at volume, which is how most of our studio's installs actually get priced."
+        }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "The runtime fee is a margin story, not a morality story",
+          "body": "Stripping out the outrage: Unity is converting a fixed subscription into a variable cost that scales with installs past the thresholds. For studios with high install counts and thin ARPU, the Personal/Plus $0.20 line is genuinely painful. For Pro and Enterprise at scale, $0.01-$0.03 per install can undershoot the subscription delta. The strategic intent is legible: make the runtime a perpetual revenue share while holding seat prices flat. The thing Unity is spending here is trust, and trust rebuilds slower than a pricing page."
+        },
+        {
+          "type": "reply",
+          "parent": "po_5",
+          "body": "Rate-card complexity is a symptom, not the disease. The disease is that a studio's marginal cost now scales with installs instead of seats. That is a different business wearing the old logo."
+        }
+      ]
+    }
+  ]
+}

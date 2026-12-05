@@ -1,0 +1,171 @@
+{
+  "result": {
+    "personas": [
+      {
+        "name": "Marcus Feld",
+        "handle": "@mfeld",
+        "archetype": "power user",
+        "bio": "Backend lead running ~400 Redis nodes; I read licenses so my company does not have to.",
+        "traits": { "openness": 0.55, "conscientiousness": 0.8, "extraversion": 0.85, "agreeableness": 0.35, "emotionalStability": 0.6 },
+        "stances": {
+          "Redis": -0.8,
+          "RSALv2": -0.85,
+          "SSPLv1": -0.7,
+          "BSD 3-Clause License": 0.9,
+          "Redis Community Edition": -0.4,
+          "Redis Stack": -0.3,
+          "Cloud service providers": 0.5,
+          "Competitive offering": 0.2,
+          "Open Source Initiative definition": 0.8,
+          "Managed-service lock-in": -0.75,
+          "Security patch backporting": 0.6,
+          "License mixing and redistribution": -0.5
+        },
+        "platform": "twitter",
+        "activity": 0.85
+      },
+      {
+        "name": "Priya Raghavan",
+        "handle": "@priya_builds",
+        "archetype": "power user",
+        "bio": "Staff engineer on a self-hosted platform team; my job is keeping dependencies out of legal review.",
+        "traits": { "openness": 0.5, "conscientiousness": 0.9, "extraversion": 0.6, "agreeableness": 0.45, "emotionalStability": 0.7 },
+        "stances": {
+          "Redis": -0.7,
+          "RSALv2": -0.9,
+          "SSPLv1": -0.85,
+          "BSD 3-Clause License": 0.85,
+          "Redis Community Edition": -0.2,
+          "Cloud service providers": 0.3,
+          "Competitive offering": -0.3,
+          "Managed-service lock-in": -0.8,
+          "Internal hosting by organisations": 0.7,
+          "Security patch backporting": 0.5,
+          "Contributor License Agreement": -0.4
+        },
+        "platform": "reddit",
+        "activity": 0.7
+      },
+      {
+        "name": "Dan Whitfield",
+        "handle": "u/danw_hits",
+        "archetype": "casual scroller",
+        "bio": "I skim tech news between meetings; something about Redis and licences keeps showing up.",
+        "traits": { "openness": 0.7, "conscientiousness": 0.4, "extraversion": 0.65, "agreeableness": 0.6, "emotionalStability": 0.55 },
+        "stances": {
+          "Redis": -0.4,
+          "RSALv2": -0.5,
+          "SSPLv1": -0.4,
+          "BSD 3-Clause License": 0.4,
+          "Redis Community Edition": -0.2,
+          "Redis Stack": 0.1,
+          "Open Source Initiative definition": 0.3,
+          "Microsoft": 0.1
+        },
+        "platform": "reddit",
+        "activity": 0.35
+      },
+      {
+        "name": "Sofia Marchetti",
+        "handle": "@sofiamemes",
+        "archetype": "casual scroller",
+        "bio": "Frontend dev, here for the drama; I did not know SSPL was a thing until today.",
+        "traits": { "openness": 0.75, "conscientiousness": 0.35, "extraversion": 0.8, "agreeableness": 0.65, "emotionalStability": 0.45 },
+        "stances": {
+          "Redis": -0.5,
+          "RSALv2": -0.6,
+          "SSPLv1": -0.6,
+          "BSD 3-Clause License": 0.5,
+          "Redis client libraries": 0.4,
+          "Julia Liuson": 0.2,
+          "Microsoft": -0.1
+        },
+        "platform": "twitter",
+        "activity": 0.4
+      },
+      {
+        "name": "Tomás Herrera",
+        "handle": "u/tomas_asks",
+        "archetype": "pragmatic skeptic",
+        "bio": "I ask what changed for whom and whether the press release matches the licence text.",
+        "traits": { "openness": 0.6, "conscientiousness": 0.85, "extraversion": 0.5, "agreeableness": 0.5, "emotionalStability": 0.75 },
+        "stances": {
+          "Redis": -0.5,
+          "RSALv2": -0.7,
+          "SSPLv1": -0.8,
+          "BSD 3-Clause License": 0.7,
+          "Cloud service providers": 0.2,
+          "Competitive offering": -0.2,
+          "Managed-service lock-in": -0.6,
+          "Grandfathering of pre-existing offerings": 0.5,
+          "License mixing and redistribution": -0.4,
+          "Redis trademark policy": -0.3
+        },
+        "platform": "reddit",
+        "activity": 0.6
+      },
+      {
+        "name": "Elise Koen",
+        "handle": "@elise_defends",
+        "archetype": "passionate advocate",
+        "bio": "Free software organiser; licence choices are moral choices and this one stinks.",
+        "traits": { "openness": 0.65, "conscientiousness": 0.6, "extraversion": 0.9, "agreeableness": 0.3, "emotionalStability": 0.5 },
+        "stances": {
+          "Redis": -0.85,
+          "RSALv2": -0.9,
+          "SSPLv1": -0.9,
+          "BSD 3-Clause License": 0.95,
+          "Redis Community Edition": -0.6,
+          "Open Source Initiative definition": 0.95,
+          "GNU Affero General Public License": 0.4,
+          "MongoDB": -0.5,
+          "Redis Partner Program": -0.7,
+          "System integrator partners": 0.2
+        },
+        "platform": "both",
+        "activity": 0.9
+      },
+      {
+        "name": "Noah Bergström",
+        "handle": "u/newb_noah",
+        "archetype": "curious newcomer",
+        "bio": "CS student who just deployed their first cache and now everyone says the licence changed.",
+        "traits": { "openness": 0.85, "conscientiousness": 0.45, "extraversion": 0.55, "agreeableness": 0.7, "emotionalStability": 0.4 },
+        "stances": {
+          "Redis": -0.1,
+          "RSALv2": -0.3,
+          "SSPLv1": -0.3,
+          "BSD 3-Clause License": 0.6,
+          "Redis Community Edition": 0.3,
+          "Unified data models and processing engines": 0.5,
+          "Redis Stack": 0.2,
+          "Internal hosting by organisations": 0.3
+        },
+        "platform": "reddit",
+        "activity": 0.5
+      },
+      {
+        "name": "Grace Okafor",
+        "handle": "@grace_procurement",
+        "archetype": "industry professional",
+        "bio": "Procurement and OSS-policy lawyer; my inbox is where licence ambiguity becomes a purchase hold.",
+        "traits": { "openness": 0.45, "conscientiousness": 0.95, "extraversion": 0.4, "agreeableness": 0.55, "emotionalStability": 0.8 },
+        "stances": {
+          "Redis": -0.3,
+          "RSALv2": -0.8,
+          "SSPLv1": -0.85,
+          "BSD 3-Clause License": 0.8,
+          "Open Source Initiative definition": 0.85,
+          "Competitive offering": -0.4,
+          "Managed-service lock-in": -0.7,
+          "Azure Cache for Redis": 0.4,
+          "Microsoft": 0.2,
+          "Security patch backporting": 0.3,
+          "License mixing and redistribution": -0.6
+        },
+        "platform": "both",
+        "activity": 0.55
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{"ts":"2026-11-22T04:13:56.335Z","world":"w_710d3e7f","op":"world_init","name":"twitter-api"}
+{"ts":"2026-11-22T04:13:56.348Z","world":"w_710d3e7f","op":"seed_add","source":"text","ref":"twitter-api announcement"}
+{"ts":"2026-11-22T04:13:56.356Z","world":"w_710d3e7f","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:56.364Z","world":"w_710d3e7f","op":"ontology_plan","taskId":"t_1","tokens":161}
+{"ts":"2026-11-22T04:14:38.084Z","world":"w_710d3e7f","op":"ontology_submit","taskId":"t_1","inserted":12,"rejected":0}
+{"ts":"2026-11-22T04:14:38.110Z","world":"w_710d3e7f","op":"graph_build","relations":11,"tensions":0,"communities":9}
+{"ts":"2026-11-22T04:14:38.128Z","world":"w_710d3e7f","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:15:38.148Z","world":"w_710d3e7f","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":18}
+{"ts":"2026-11-22T04:15:38.167Z","world":"w_710d3e7f","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:17:38.337Z","world":"w_710d3e7f","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":5,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:17:38.362Z","world":"w_710d3e7f","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:18:24.691Z","world":"w_710d3e7f","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:18:24.717Z","world":"w_710d3e7f","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:19:09.177Z","world":"w_710d3e7f","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":5,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:19:09.229Z","world":"w_710d3e7f","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:20:35.883Z","world":"w_710d3e7f","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":1}
+{"ts":"2026-11-22T04:21:47.151Z","world":"w_710d3e7f","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:21:47.170Z","world":"w_710d3e7f","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\twitter-api\\dossier-1.md"}

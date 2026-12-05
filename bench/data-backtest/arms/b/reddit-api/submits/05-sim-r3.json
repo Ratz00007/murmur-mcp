@@ -1,0 +1,35 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        { "type": "reply", "parent": "po_12", "body": "Charging scrapers is fine. Charging developers who cannot audit the meter is not. Whether this is defensible depends entirely on whose counter you trust." },
+        { "type": "post", "body": "The accessibility carve-out is the tell. Reddit admits the price would break users who cannot pay, grants an exemption, then acts surprised the rest of the ecosystem calls it a shutdown." },
+        { "type": "like", "parent": "po_4" }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        { "type": "reply", "parent": "po_8", "body": "The auditability point is the one I would put in front of a board. A business cannot run on a meter it cannot read, and a developer cannot optimise what Reddit will not show them." },
+        { "type": "post", "body": "Genuine question for anyone who has priced API tiers: what is a developer supposed to do when the per-call bill scales with usage they do not control and the counter lives on the vendor's side?" },
+        { "type": "like", "parent": "po_12" }
+      ]
+    },
+    {
+      "persona": "p_6",
+      "actions": [
+        { "type": "comment", "parent": "po_11", "body": "I am the casual user this is about. Sync was the only Reddit app I liked and now it is gone before I got used to anything else. I do not understand why Reddit needs to charge for something that used to be free." },
+        { "type": "post", "platform": "reddit", "title": "New to Reddit and already watching the apps disappear", "body": "I joined this year and picked Sync because it felt clean. Now it is shutting down over API pricing. Where do the people who just want to read go, and why did nobody ask us first?" },
+        { "type": "upvote", "parent": "po_11" }
+      ]
+    },
+    {
+      "persona": "p_8",
+      "actions": [
+        { "type": "comment", "parent": "po_13", "body": "Precedent is the right frame. Today it is API pricing; the same terms machinery can narrow the bot exemption, change what counts as commercial, or redefine moderator access. None of that needs a new announcement." },
+        { "type": "post", "platform": "reddit", "title": "The exemption list is doing a lot of quiet work", "body": "Read the announcement closely: mods keep free access, bots should contact us, accessibility apps are exempt. Three carve-outs means three groups had to negotiate. Everyone else is reading a price list and deciding whether to stay." }
+      ]
+    }
+  ]
+}

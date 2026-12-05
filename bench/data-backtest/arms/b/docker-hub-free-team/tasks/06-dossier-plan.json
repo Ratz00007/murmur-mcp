@@ -1,0 +1,767 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_b2256f7c",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: docker-hub-free-team",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3200,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 16,
+            "totalPosts": 18,
+            "totalEngagement": 10,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 2,
+                "reddit": 4,
+                "engagement": 0,
+                "sentimentByEntity": {
+                  "Docker": 0.07,
+                  "Container images": 0.32
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 2,
+                "reddit": 4,
+                "engagement": 7,
+                "sentimentByEntity": {
+                  "Docker": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 4,
+                "reddit": 2,
+                "engagement": 3,
+                "sentimentByEntity": {
+                  "Docker": 0.73
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "Docker",
+                "type": "org",
+                "first": 0.07,
+                "last": 0.73,
+                "delta": 0.66,
+                "volume": 8,
+                "peakRound": 1,
+                "direction": "up"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "Docker",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.07
+                  },
+                  {
+                    "round": 2,
+                    "value": 0
+                  },
+                  {
+                    "round": 3,
+                    "value": 0.73
+                  }
+                ]
+              },
+              {
+                "entity": "Free Team organization",
+                "type": "product",
+                "curve": []
+              },
+              {
+                "entity": "Docker Hub",
+                "type": "product",
+                "curve": []
+              },
+              {
+                "entity": "Private repositories",
+                "type": "topic",
+                "curve": []
+              },
+              {
+                "entity": "April 14, 2023 suspension deadline",
+                "type": "event",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Docker",
+              "slope": 0.33,
+              "direction": "up",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": 0.93
+                },
+                {
+                  "round": 5,
+                  "value": 1
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0.07,
+                "p50": 0.07,
+                "p90": 0.07
+              },
+              {
+                "round": 2,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 3,
+                "p10": 0.73,
+                "p50": 0.73,
+                "p90": 0.73
+              },
+              {
+                "round": 4,
+                "p10": 0.89,
+                "p50": 0.95,
+                "p90": 1
+              },
+              {
+                "round": 5,
+                "p10": 1,
+                "p50": 1,
+                "p90": 1
+              }
+            ],
+            "momentum": {
+              "firstHalf": 0,
+              "secondHalf": 10,
+              "pct": 1,
+              "trend": "accelerating"
+            },
+            "controversy": {
+              "score": 32,
+              "label": "simmering",
+              "drivers": [
+                {
+                  "label": "polarization 81/100",
+                  "value": 0.81,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts 0%",
+                  "value": 0,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Docker",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Docker",
+                  "size": 3,
+                  "share": 0.38,
+                  "avgStance": 0.25,
+                  "posts": 11,
+                  "engagement": 7,
+                  "leaders": [
+                    {
+                      "handle": "@sofiarun",
+                      "archetype": "power user",
+                      "stance": 0.23,
+                      "posts": 6,
+                      "engagement": 7
+                    },
+                    {
+                      "handle": "@gracekim",
+                      "archetype": "passionate advocate",
+                      "stance": 0.28,
+                      "posts": 1,
+                      "engagement": 0
+                    },
+                    {
+                      "handle": "@hannahweiss",
+                      "archetype": "industry professional",
+                      "stance": 0.23,
+                      "posts": 4,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_2",
+                      "by": "@sofiarun",
+                      "name": "Sofia Ramirez",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "Quick math from someone who runs infra budgets. If you own a legacy Free Team org, you have three paths before the April cutoff: upgrade to Team, export every private image to another registry, or ride out the 30-day…",
+                      "sentiment": 0.32,
+                      "attrSentiment": 0.32,
+                      "engagement": 1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_18",
+                      "by": "@gracekim",
+                      "name": "Grace Kim",
+                      "plat": "tw",
+                      "round": 3,
+                      "body": "Unpopular: Docker ending a legacy free tier is not a betrayal, it is a bill coming due. The frustration is real and the email is clumsy - but 'we carried your first release' is not a business model. Budget for the…",
+                      "sentiment": 0.73,
+                      "attrSentiment": 0.26,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": -0.03
+                    },
+                    {
+                      "round": 2,
+                      "value": 0
+                    },
+                    {
+                      "round": 3,
+                      "value": 0.26
+                    }
+                  ]
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Docker",
+                  "size": 4,
+                  "share": 0.5,
+                  "avgStance": -0.46,
+                  "posts": 5,
+                  "engagement": 4,
+                  "leaders": [
+                    {
+                      "handle": "@mayabuilds",
+                      "archetype": "power user",
+                      "stance": -0.7,
+                      "posts": 2,
+                      "engagement": 3
+                    },
+                    {
+                      "handle": "u/priyanair",
+                      "archetype": "pragmatic skeptic",
+                      "stance": -0.55,
+                      "posts": 2,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "@tombeckett",
+                      "archetype": "casual scroller",
+                      "stance": -0.24,
+                      "posts": 0,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_3",
+                      "by": "u/priyanair",
+                      "name": "Priya Nair",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "Something here does not add up. A tier cannot simultaneously be legacy and nonexistent while my org is still sitting in it with paid-feature access. Either the entitlements database still honors it, or the notice is a…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 0,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_14",
+                      "by": "@mayabuilds",
+                      "name": "Maya Chen",
+                      "plat": "tw",
+                      "round": 3,
+                      "body": "The rates were the product. Take the rates away and it was never a free tier - it was a demo with a renewal date.",
+                      "sentiment": 0,
+                      "engagement": 2,
+                      "kind": "quote"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": 0.05,
+                  "posts": 2,
+                  "engagement": 3,
+                  "leaders": [
+                    {
+                      "handle": "u/leomartins",
+                      "archetype": "curious newcomer",
+                      "stance": 0.05,
+                      "posts": 2,
+                      "engagement": 3
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_4",
+                      "by": "u/leomartins",
+                      "name": "Leo Martins",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "I started three weeks ago and my team uses a Docker organization for our container images. Someone forwarded me this email about Free Team organizations being shut down. I honestly don't know which tier we are on. If…",
+                      "sentiment": 0.16,
+                      "attrSentiment": 0.32,
+                      "engagement": 1,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0.32
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.81,
+              "verdict": "3 supporters vs 4 opponents around Docker (1 still undecided) — the population is deeply polarized."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 8,
+                "redditPosts": 10,
+                "twitterEngagement": 6,
+                "redditEngagement": 8,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "Docker",
+                  "twitter": 0.35,
+                  "reddit": 0.05,
+                  "divergence": 0.3,
+                  "twPosts": 3,
+                  "rdPosts": 5
+                },
+                {
+                  "entity": "Container images",
+                  "twitter": null,
+                  "reddit": 0.16,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                }
+              ],
+              "maxDivergence": {
+                "entity": "Docker",
+                "value": 0.3
+              }
+            },
+            "timeline": [
+              {
+                "round": 2,
+                "kind": "rally",
+                "text": "First strong endorsement: u/priyanair — \"'Forced conversion' is generous. A tier that 'no longer exists' cannot be forcibly converted - it can only be…\"",
+                "postIds": [
+                  "po_9"
+                ]
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_2",
+                  "by": "@sofiarun",
+                  "name": "Sofia Ramirez",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Quick math from someone who runs infra budgets. If you own a legacy Free Team org, you have three paths before the April cutoff: upgrade to Team, export every private image to another registry, or ride out the 30-day…",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_4",
+                  "by": "u/leomartins",
+                  "name": "Leo Martins",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "I started three weeks ago and my team uses a Docker organization for our container images. Someone forwarded me this email about Free Team organizations being shut down. I honestly don't know which tier we are on. If…",
+                  "sentiment": 0.16,
+                  "attrSentiment": 0.32,
+                  "engagement": 1,
+                  "kind": "post"
+                }
+              ],
+              "negative": [
+                {
+                  "id": "po_6",
+                  "by": "@hannahweiss",
+                  "name": "Hannah Weiss",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Straight answer: this is a forced-conversion motion, not a data emergency. Docker keeps org data for 30 days and lets you restore by upgrading, so the realistic worst case is a busy migration weekend, not lost work.…",
+                  "sentiment": -0.22,
+                  "attrSentiment": -0.76,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ],
+              "mixed": [
+                {
+                  "id": "po_8",
+                  "by": "@sofiarun",
+                  "name": "Sofia Ramirez",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Short version: your images are not deleted on day one. If your team misses the deadline, the org loses paid features, Docker keeps the data for 30 days, and you can still pull private images out to another registry…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 3,
+                  "kind": "comment"
+                },
+                {
+                  "id": "po_3",
+                  "by": "u/priyanair",
+                  "name": "Priya Nair",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Something here does not add up. A tier cannot simultaneously be legacy and nonexistent while my org is still sitting in it with paid-feature access. Either the entitlements database still honors it, or the notice is a…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_5",
+                  "by": "@hannahweiss",
+                  "name": "Hannah Weiss",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "Registry pricing changes are boring until they are your outage. The interesting line in Docker's notice is the 30-day retention window - long enough to negotiate, short enough to force a decision. Read the FAQ, not the…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@sofiarun",
+                "archetype": "power user",
+                "posts": 6,
+                "engagement": 7
+              },
+              {
+                "handle": "@mayabuilds",
+                "archetype": "power user",
+                "posts": 2,
+                "engagement": 3
+              },
+              {
+                "handle": "u/leomartins",
+                "archetype": "curious newcomer",
+                "posts": 2,
+                "engagement": 3
+              },
+              {
+                "handle": "u/priyanair",
+                "archetype": "pragmatic skeptic",
+                "posts": 2,
+                "engagement": 1
+              },
+              {
+                "handle": "u/dokafor",
+                "archetype": "power user",
+                "posts": 1,
+                "engagement": 0
+              },
+              {
+                "handle": "@tombeckett",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_7",
+                "by": "@sofiarun",
+                "plat": "tw",
+                "round": 2,
+                "body": "@hannahweiss The continuity clause is doing heavy lifting here. If account, images and repos really survive intact, upgrading is the boring path - which is probably why they bothered to promise it…",
+                "engagement": 3,
+                "sentiment": 0
+              },
+              {
+                "id": "po_8",
+                "by": "@sofiarun",
+                "plat": "rd",
+                "round": 2,
+                "body": "Short version: your images are not deleted on day one. If your team misses the deadline, the org loses paid features, Docker keeps the data for 30 days, and you can still pull private images out to…",
+                "engagement": 3,
+                "sentiment": 0
+              },
+              {
+                "id": "po_10",
+                "by": "u/leomartins",
+                "plat": "rd",
+                "round": 2,
+                "body": "Thank you, this is the first comment that made the digest-versus-tag thing click. So if our CI references images by mutable tag, moving registries means rewriting every pipeline reference. Can you…",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_14",
+                "by": "@mayabuilds",
+                "plat": "tw",
+                "round": 3,
+                "body": "The rates were the product. Take the rates away and it was never a free tier - it was a demo with a renewal date.",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_13",
+                "by": "@mayabuilds",
+                "plat": "tw",
+                "round": 3,
+                "body": "@sofiarun 'The boring path' is doing a lot of work here. I have watched three registries promise 'everything stays intact'. Two of them had a migration tax buried three menus deep.",
+                "engagement": 1,
+                "sentiment": 0
+              },
+              {
+                "id": "po_2",
+                "by": "@sofiarun",
+                "plat": "rd",
+                "round": 1,
+                "body": "Quick math from someone who runs infra budgets. If you own a legacy Free Team org, you have three paths before the April cutoff: upgrade to Team, export every private image to another registry, or…",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_4",
+                "by": "u/leomartins",
+                "plat": "rd",
+                "round": 1,
+                "body": "I started three weeks ago and my team uses a Docker organization for our container images. Someone forwarded me this email about Free Team organizations being shut down. I honestly don't know which…",
+                "engagement": 1,
+                "sentiment": 0.16
+              },
+              {
+                "id": "po_9",
+                "by": "u/priyanair",
+                "plat": "rd",
+                "round": 2,
+                "body": "'Forced conversion' is generous. A tier that 'no longer exists' cannot be forcibly converted - it can only be terminated. Read the notice again: suspension April 14, deletion 30 days later. They are…",
+                "engagement": 1,
+                "sentiment": 0.58
+              },
+              {
+                "id": "po_1",
+                "by": "@sofiarun",
+                "plat": "tw",
+                "round": 1,
+                "body": "Read Docker's Free Team notice end to end. The part that stings isn't the deadline, it's that the 'legacy' tier had the same rates as Team. Nobody budgets for a price list that changes under them.",
+                "engagement": 0,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_11",
+                "by": "@hannahweiss",
+                "plat": "tw",
+                "round": 2,
+                "body": "@sofiarun Agree, and the budget line is the quiet part. Nobody models 'vendor changes the tier structure' as a line item. The 30-day window exists so the decision feels reversible - that is the…",
+                "engagement": 0,
+                "sentiment": 0
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_1",
+                "entity": "Registry migration",
+                "from": 0.8,
+                "to": 0.74
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Registry migration",
+                "from": 0.5,
+                "to": 0.56
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Account and configuration continuity",
+                "from": 0.55,
+                "to": 0.5
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Rate limits",
+                "from": -0.35,
+                "to": -0.3
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Account and configuration continuity",
+                "from": 0.3,
+                "to": 0.35
+              },
+              {
+                "personaId": "p_6",
+                "entity": "Docker",
+                "from": 0.25,
+                "to": 0.3
+              },
+              {
+                "personaId": "p_8",
+                "entity": "Rate limits",
+                "from": -0.1,
+                "to": -0.15
+              },
+              {
+                "personaId": "p_4",
+                "entity": "April 14, 2023 suspension deadline",
+                "from": -0.19,
+                "to": -0.15
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "Docker",
+              "posts": [
+                {
+                  "id": "po_6",
+                  "by": "@hannahweiss",
+                  "plat": "rd",
+                  "sentiment": -0.76,
+                  "engagement": 0,
+                  "body": "Straight answer: this is a forced-conversion motion, not a data emergency. Docker keeps org data for 30 days and lets you restore by upgrading, so the realistic worst case is a busy migration…"
+                },
+                {
+                  "id": "po_1",
+                  "by": "@sofiarun",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "Read Docker's Free Team notice end to end. The part that stings isn't the deadline, it's that the 'legacy' tier had the same rates as Team. Nobody budgets for a price list that changes under them."
+                },
+                {
+                  "id": "po_2",
+                  "by": "@sofiarun",
+                  "plat": "rd",
+                  "sentiment": 0.32,
+                  "engagement": 1,
+                  "body": "Quick math from someone who runs infra budgets. If you own a legacy Free Team org, you have three paths before the April cutoff: upgrade to Team, export every private image to another registry, or…"
+                }
+              ]
+            },
+            {
+              "entity": "Free Team organization",
+              "posts": []
+            },
+            {
+              "entity": "Docker Hub",
+              "posts": []
+            },
+            {
+              "entity": "Private repositories",
+              "posts": []
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:24:25.772Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

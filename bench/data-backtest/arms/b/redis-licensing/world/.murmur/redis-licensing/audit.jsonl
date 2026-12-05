@@ -1,0 +1,21 @@
+{"ts":"2026-11-22T04:13:49.742Z","world":"w_770c7b53","op":"world_init","name":"redis-licensing"}
+{"ts":"2026-11-22T04:13:49.765Z","world":"w_770c7b53","op":"seed_add","source":"text","ref":"redis-licensing announcement"}
+{"ts":"2026-11-22T04:13:49.774Z","world":"w_770c7b53","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:49.781Z","world":"w_770c7b53","op":"ontology_plan","taskId":"t_1","tokens":476}
+{"ts":"2026-11-22T04:15:12.069Z","world":"w_770c7b53","op":"ontology_submit","taskId":"t_1","inserted":29,"rejected":0}
+{"ts":"2026-11-22T04:15:12.110Z","world":"w_770c7b53","op":"graph_build","relations":21,"tensions":6,"communities":25}
+{"ts":"2026-11-22T04:15:12.121Z","world":"w_770c7b53","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:16:17.175Z","world":"w_770c7b53","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":12}
+{"ts":"2026-11-22T04:16:17.202Z","world":"w_770c7b53","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:17:17.635Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:17:17.664Z","world":"w_770c7b53","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:18:18.194Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_4","round":null,"posts":4,"rejected":1,"advanced":false}
+{"ts":"2026-11-22T04:18:45.872Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_4","round":null,"posts":2,"rejected":3,"advanced":false}
+{"ts":"2026-11-22T04:20:05.832Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_4","round":null,"posts":0,"rejected":1,"advanced":false}
+{"ts":"2026-11-22T04:21:29.196Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":0,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:21:29.242Z","world":"w_770c7b53","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:22:27.826Z","world":"w_770c7b53","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:22:27.935Z","world":"w_770c7b53","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:25:13.293Z","world":"w_770c7b53","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":3}
+{"ts":"2026-11-22T04:33:20.490Z","world":"w_770c7b53","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:33:20.507Z","world":"w_770c7b53","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\redis-licensing\\dossier-1.md"}

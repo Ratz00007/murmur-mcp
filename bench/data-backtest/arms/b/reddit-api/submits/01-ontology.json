@@ -1,0 +1,182 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "Reddit",
+        "type": "org",
+        "description": "The platform operator announcing updated Data API terms, new rate limits and paid access for high-volume third-party apps.",
+        "salience": 1.0,
+        "anchors": ["our updated Data API Terms", "the rate for apps that require higher usage limits"],
+        "motives": ["become a self-sustaining business", "stop subsidizing commercial entities that need large-scale data access"]
+      },
+      {
+        "name": "Data API",
+        "type": "product",
+        "description": "The interface through which third-party apps and moderators read and act on Reddit content.",
+        "salience": 0.95,
+        "anchors": ["use the Data API free of charge", "access to the Data API above the free limits"],
+        "motives": ["stay open enough for mods and small tools", "charge for heavy commercial consumption"]
+      },
+      {
+        "name": "Premium Enterprise API",
+        "type": "product",
+        "description": "Paid tier for apps needing usage above the free limits, priced per thousand calls.",
+        "salience": 0.9,
+        "anchors": ["$0.24 per 1K API calls", "less than $1.00 per user / month for a typical Reddit third-party app"],
+        "motives": ["convert heavy API consumers into revenue"]
+      },
+      {
+        "name": "Free Data API",
+        "type": "product",
+        "description": "No-charge access tier with per-client query limits, which most apps are said to fit within.",
+        "salience": 0.85,
+        "anchors": ["100 queries per minute per OAuth client id", "10 queries per minute if you are not using OAuth authentication"],
+        "motives": ["keep the majority of small apps alive at no cost"]
+      },
+      {
+        "name": "API pricing",
+        "type": "topic",
+        "description": "The per-call cost imposed on third-party apps that exceed free limits, and whether it fits their unit economics.",
+        "salience": 0.9,
+        "anchors": ["this pricing doesn’t work for their businesses", "$0.24 per 1K API calls"],
+        "motives": ["what the community debates: sustainable vs prohibitive"]
+      },
+      {
+        "name": "API rate limits",
+        "type": "topic",
+        "description": "Query-per-minute caps that separate the free tier from paid access.",
+        "salience": 0.75,
+        "anchors": ["100 queries per minute per OAuth client id", "10 queries per minute if you are not using OAuth authentication"],
+        "motives": []
+      },
+      {
+        "name": "OAuth authentication",
+        "type": "topic",
+        "description": "Authentication mode that determines which free rate-limit band an app falls into.",
+        "salience": 0.6,
+        "anchors": ["if you are using OAuth authentication"],
+        "motives": []
+      },
+      {
+        "name": "Third-party apps",
+        "type": "topic",
+        "description": "Independent clients built on Reddit's API, ranging from large consumer apps to small utilities.",
+        "salience": 0.85,
+        "anchors": ["Some apps such as Apollo, Reddit is Fun, and Sync", "over 90% of apps fall into this category"],
+        "motives": ["survive the new per-call economics", "serve users the first-party app does not"]
+      },
+      {
+        "name": "Apollo",
+        "type": "product",
+        "description": "A well-known third-party Reddit client named as closing because the pricing does not work for its business.",
+        "salience": 0.85,
+        "anchors": ["Apollo, Reddit is Fun, and Sync have decided this pricing doesn’t work for their businesses"],
+        "motives": ["remain viable as a paid third-party client"]
+      },
+      {
+        "name": "Reddit is Fun",
+        "type": "product",
+        "description": "A long-running third-party Android client named among apps that will close before pricing takes effect.",
+        "salience": 0.75,
+        "anchors": ["Apollo, Reddit is Fun, and Sync have decided this pricing doesn’t work for their businesses"],
+        "motives": ["preserve an accessible reading experience"]
+      },
+      {
+        "name": "Sync",
+        "type": "product",
+        "description": "A third-party Reddit client named among those that will shut down rather than absorb the new API pricing.",
+        "salience": 0.75,
+        "anchors": ["Apollo, Reddit is Fun, and Sync have decided this pricing doesn’t work for their businesses"],
+        "motives": ["keep serving its existing subscriber base"]
+      },
+      {
+        "name": "RedReader",
+        "type": "product",
+        "description": "An accessibility-focused third-party client that Reddit says will keep free API access.",
+        "salience": 0.7,
+        "anchors": ["apps like RedReader and Dystopia", "accessibility-focused apps and tools will continue to have free access"],
+        "motives": ["remain usable for low-vision and screen-reader users"]
+      },
+      {
+        "name": "Dystopia",
+        "type": "product",
+        "description": "An accessibility-focused third-party client named alongside RedReader as retaining free access.",
+        "salience": 0.65,
+        "anchors": ["apps like RedReader and Dystopia", "non-commercial, accessibility-focused apps and tools will continue to have free access"],
+        "motives": ["serve users who depend on an accessible interface"]
+      },
+      {
+        "name": "Accessibility apps",
+        "type": "topic",
+        "description": "Non-commercial apps built for disabled users, granted continuing free access as an exception.",
+        "salience": 0.7,
+        "anchors": ["non-commercial, accessibility-focused apps and tools will continue to have free access"],
+        "motives": ["avoid losing the only clients some users can operate"]
+      },
+      {
+        "name": "Developer Platform",
+        "type": "product",
+        "description": "New platform for building moderation tools, creative tools and games, described as in closed beta with hundreds of developers.",
+        "salience": 0.65,
+        "anchors": ["Developer Platform is a new platform", "closed beta with hundreds of developers"],
+        "motives": ["absorb developer energy inside Reddit's own surface"]
+      },
+      {
+        "name": "Moderation tools",
+        "type": "topic",
+        "description": "Bots and extensions communities rely on to run large subreddits, whose access Reddit says continues free.",
+        "salience": 0.7,
+        "anchors": ["a bot that requires access to the Data API above the free limits"],
+        "motives": ["keep large communities operable"]
+      },
+      {
+        "name": "Moderators",
+        "type": "topic",
+        "description": "Volunteer community stewards whose tooling depends on API access.",
+        "salience": 0.7,
+        "anchors": ["what these changes mean for moderators and developers"],
+        "motives": ["protect their communities without paying for tooling"]
+      },
+      {
+        "name": "Mod bots",
+        "type": "topic",
+        "description": "Free bots that help moderators and users, which Reddit invites to keep operating.",
+        "salience": 0.6,
+        "anchors": ["please continue to do so", "a bot that requires access to the Data API above the free limits"],
+        "motives": ["keep automated moderation and utility bots running"]
+      },
+      {
+        "name": "Mobile moderation",
+        "type": "topic",
+        "description": "Reddit's stated push to improve moderation tools on mobile, where third-party app usage is concentrated.",
+        "salience": 0.55,
+        "anchors": ["We need more efficient moderation tools, especially on mobile", "About 3% of mod actions come from third-party apps"],
+        "motives": ["replace third-party mod workflows with first-party ones"]
+      },
+      {
+        "name": "Large-scale data use",
+        "type": "topic",
+        "description": "High-volume consumption of Reddit data by commercial entities, which the announcement frames as no longer subsidised.",
+        "salience": 0.6,
+        "anchors": ["commercial entities that require large-scale data use"],
+        "motives": ["train models and aggregate Reddit content at scale"]
+      },
+      {
+        "name": "Data API Terms",
+        "type": "idea",
+        "description": "The contractual terms that govern API usage and were replaced alongside the Developer Terms.",
+        "salience": 0.65,
+        "anchors": ["Effective June 19, 2023, our updated Data API Terms", "together with our Developer Terms, replaced the existing Data API terms"],
+        "motives": []
+      },
+      {
+        "name": "Developers",
+        "type": "topic",
+        "description": "The people who build on Reddit's API and whose reaction the announcement tries to shape.",
+        "salience": 0.7,
+        "anchors": ["what these changes mean for moderators and developers", "expand the Reddit experience"],
+        "motives": ["keep building on a predictable, affordable API"]
+      }
+    ]
+  }
+}

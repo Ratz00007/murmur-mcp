@@ -1,0 +1,311 @@
+{
+  "result": {
+    "entities": [
+      {
+        "name": "Heroku",
+        "type": "org",
+        "description": "Cloud application platform and the subject of the announcement 'Heroku's Next Chapter'; Salesforce is restating its commitment to Heroku's future while refocusing the business on mission-critical paying customers.",
+        "salience": 1.0,
+        "anchors": [
+          "Announcement titled 'Heroku's Next Chapter' by Bob Wise",
+          "Heroku is prioritizing support for customers of all sizes betting projects, careers, and businesses on it",
+          "Salesforce has never been more focused on Heroku's future"
+        ],
+        "motives": [
+          "Preserve the developer experience while prioritizing security, reliability, regional availability, and compliance",
+          "Focus resources on mission-critical capabilities for paying customers",
+          "Write the next chapter of the Heroku story with greater transparency"
+        ]
+      },
+      {
+        "name": "Bob Wise",
+        "type": "person",
+        "description": "Author of the Heroku announcement; writes that he remains passionate about helping write the next chapter of the Heroku story after writing about his enthusiasm the previous May.",
+        "salience": 0.85,
+        "anchors": [
+          "Signed announcement 'Heroku's Next Chapter'",
+          "Wrote in May about enthusiasm to be part of the Heroku story",
+          "Invites direct feedback and contributions to the Heroku public roadmap project on GitHub"
+        ],
+        "motives": [
+          "Communicate where Heroku is headed after many customer meetings",
+          "Solicit feedback and engagement from the community"
+        ]
+      },
+      {
+        "name": "Salesforce",
+        "type": "org",
+        "description": "Parent company of Heroku; states it has never been more focused on Heroku's future and routes open source support through its Open Source Program Office.",
+        "salience": 0.8,
+        "anchors": [
+          "Salesforce has never been more focused on Heroku's future",
+          "Offering Heroku credits to select open source projects through Salesforce's Open Source Program Office",
+          "Committed to providing students with resources and experiences, announcing more on the student program at Dreamforce"
+        ],
+        "motives": [
+          "Concentrate Heroku investment on mission-critical customers",
+          "Maintain open source credibility and community goodwill"
+        ]
+      },
+      {
+        "name": "Heroku free product plans",
+        "type": "product",
+        "description": "The free tiers covering Heroku Dynos, Heroku Postgres, and Heroku Data for Redis, which Heroku is phasing out so it can focus resources on mission-critical capabilities.",
+        "salience": 0.95,
+        "anchors": [
+          "Free plan for Heroku Dynos, free plan for Heroku Postgres, and free plan for Heroku Data for Redis are being phased out",
+          "Starting November 28, 2022, Heroku plans to stop offering free product plans and start shutting down free dynos and data services",
+          "Product, engineering, and security teams spend extraordinary effort managing fraud and abuse of the free product plans"
+        ],
+        "motives": [
+          "Be retired so engineering and security effort can move to paid mission-critical capabilities",
+          "End the abuse that the free tiers attract"
+        ]
+      },
+      {
+        "name": "Heroku Dynos",
+        "type": "product",
+        "description": "Heroku's compute units; the paid tier starts at $7/month and adds certificate management plus the assurance that dynos do not sleep.",
+        "salience": 0.75,
+        "anchors": [
+          "Heroku Dynos starts at $7/month",
+          "Paid plans include additional certificate management and the assurance your dynos do not sleep",
+          "Free plan for Heroku Dynos is being phased out"
+        ],
+        "motives": [
+          "Keep applications responsive without sleeping",
+          "Provide low-cost compute after the free plan ends"
+        ]
+      },
+      {
+        "name": "Heroku Postgres",
+        "type": "product",
+        "description": "Heroku's managed PostgreSQL database service; paid plans start at $9/month and the free plan is being retired.",
+        "salience": 0.7,
+        "anchors": [
+          "Heroku Postgres starts at $9/month",
+          "Free plan for Heroku Postgres is being phased out"
+        ],
+        "motives": [
+          "Offer managed data storage to mission-critical customers at low cost"
+        ]
+      },
+      {
+        "name": "Heroku Data for Redis",
+        "type": "product",
+        "description": "Heroku's managed Redis data service; paid plans start at $15/month and the free plan is being retired.",
+        "salience": 0.65,
+        "anchors": [
+          "Heroku Data for Redis starts at $15/month",
+          "Free plan for Heroku Data for Redis is being phased out"
+        ],
+        "motives": [
+          "Offer managed caching and data services to paying customers"
+        ]
+      },
+      {
+        "name": "Inactive account deletion",
+        "type": "event",
+        "description": "Policy under which Heroku deletes accounts and associated storage that have been inactive for over a year, beginning October 26, 2022.",
+        "salience": 0.7,
+        "anchors": [
+          "Starting October 26, 2022, Heroku will begin deleting inactive accounts and associated storage for accounts inactive for over a year",
+          "Deletion of inactive accounts is paired with discontinuing free product plans"
+        ],
+        "motives": [
+          "Reduce storage and fraud/abuse exposure from dormant accounts",
+          "Sharpen focus on active mission-critical customers"
+        ]
+      },
+      {
+        "name": "Public roadmap on GitHub",
+        "type": "product",
+        "description": "An interactive Heroku product roadmap hosted live on GitHub, launched as a step toward greater transparency and open to community comments and feedback.",
+        "salience": 0.7,
+        "anchors": [
+          "Launch of an interactive product roadmap for Heroku on GitHub",
+          "Users are encouraged to give feedback and comment on the roadmap project",
+          "Contributions to the Heroku public roadmap project on GitHub are welcomed"
+        ],
+        "motives": [
+          "Make Heroku's direction visible and gather structured community input",
+          "Replace opaque planning with a public, commentable artifact"
+        ]
+      },
+      {
+        "name": "Student and nonprofit program",
+        "type": "event",
+        "description": "An upcoming program supporting students and nonprofits, developed with Salesforce's nonprofit team; student details were to be announced at Dreamforce.",
+        "salience": 0.6,
+        "anchors": [
+          "An upcoming program to support students and nonprofits in conjunction with the nonprofit team",
+          "More on the student program to be announced at Dreamforce",
+          "Heroku's legacy as a learning platform where many students first deploy into the wild is acknowledged"
+        ],
+        "motives": [
+          "Preserve access for learners and mission-driven organizations after the free tier ends",
+          "Maintain Heroku's reputation as a first deployment platform"
+        ]
+      },
+      {
+        "name": "Cloud Native Buildpacks",
+        "type": "product",
+        "description": "Open source project maintained by Heroku/Salesforce that turns application source code into runnable OCI images; contributed to CNCF Sandbox in 2018 and graduated to Incubation in 2020.",
+        "salience": 0.7,
+        "anchors": [
+          "Salesforce is proud of its contribution with Cloud Native Buildpacks",
+          "Heroku are maintainers of the Buildpacks project",
+          "Buildpacks were contributed to the CNCF Sandbox in 2018 and graduated to Incubation in 2020",
+          "Use of Buildpacks is expanding internally alongside the Kubernetes-based Hyperforce initiative"
+        ],
+        "motives": [
+          "Remove packaging worry for Heroku users",
+          "Serve as the concrete open source commitment cited in the announcement"
+        ]
+      },
+      {
+        "name": "Salesforce Open Source Program Office",
+        "type": "org",
+        "description": "Salesforce body through which Heroku credits are offered to selected open source projects and to which maintainers should direct support requests.",
+        "salience": 0.5,
+        "anchors": [
+          "Heroku credits offered to select open source projects through Salesforce's Open Source Program Office",
+          "Maintainers seeking Heroku support for their project contact the Salesforce Open Source Program office"
+        ],
+        "motives": [
+          "Channel open source goodwill and credits in a controlled way"
+        ]
+      },
+      {
+        "name": "Mutual TLS and private key protection for OAuth",
+        "type": "idea",
+        "description": "Security innovation announced in June 2022 based on RFC-8705, intended to give connected repositories more modular access privileges together with full fidelity between Heroku's GitHub OAuth integration and the GitHub App model.",
+        "salience": 0.55,
+        "anchors": [
+          "Mutual TLS and private key protection for OAuth announced in June",
+          "Based on RFC-8705",
+          "Intended to explore these paths with GitHub for more modular access privileges",
+          "Described as a good example of the security innovations customers asked to preserve"
+        ],
+        "motives": [
+          "Harden OAuth security for connected repositories",
+          "Align Heroku's GitHub integration with the GitHub App permission model"
+        ]
+      },
+      {
+        "name": "RFC-8705",
+        "type": "idea",
+        "description": "Specification underpinning the mutual TLS and private key protection Heroku announced for OAuth.",
+        "salience": 0.4,
+        "anchors": [
+          "RFC-8705 based mutual TLS and private key protection for OAuth"
+        ],
+        "motives": [
+          "Provide a standards basis for token-bound client authentication"
+        ]
+      },
+      {
+        "name": "GitHub OAuth integration",
+        "type": "topic",
+        "description": "Heroku's GitHub connection whose fidelity with the GitHub App model is part of the security discussion around mutual TLS and private key protection.",
+        "salience": 0.45,
+        "anchors": [
+          "Full fidelity between the Heroku GitHub OAuth integration and the GitHub App model is desired"
+        ],
+        "motives": [
+          "Give connected repositories modular access privileges"
+        ]
+      },
+      {
+        "name": "Hyperforce",
+        "type": "product",
+        "description": "Salesforce's Kubernetes-based initiative, with which internal use of Cloud Native Buildpacks is being expanded.",
+        "salience": 0.45,
+        "anchors": [
+          "Expanding use of Buildpacks internally in conjunction with the Kubernetes-based Hyperforce initiative"
+        ],
+        "motives": [
+          "Unify application packaging across Salesforce infrastructure"
+        ]
+      },
+      {
+        "name": "Fraud and abuse management",
+        "type": "topic",
+        "description": "Operational burden named as a reason for phasing out free plans: product, engineering, and security teams spend extraordinary effort managing fraud and abuse of the free tiers.",
+        "salience": 0.55,
+        "anchors": [
+          "Product, engineering, and security teams spend an extraordinary amount of effort managing fraud and abuse of the Heroku free product plans",
+          "Phasing out free plans is intended to focus resources on mission-critical capabilities"
+        ],
+        "motives": [
+          "Reduce the attack surface and operational load created by anonymous free usage"
+        ]
+      },
+      {
+        "name": "Mission-critical customers",
+        "type": "topic",
+        "description": "Segment Heroku says it is prioritizing: companies of all sizes betting projects, careers, and businesses on the platform, illustrated by named reference customers.",
+        "salience": 0.65,
+        "anchors": [
+          "Priority going forward is to support customers of all sizes who are betting projects, careers, and businesses on Heroku",
+          "Customers are asking Heroku to preserve the magically easy developer experience while prioritizing security, reliability, regional availability, and compliance"
+        ],
+        "motives": [
+          "Retain revenue from business-critical workloads",
+          "Justify retiring the free tier as a focus decision"
+        ]
+      },
+      {
+        "name": "PensionBee",
+        "type": "org",
+        "description": "Named Heroku customer that helps people manage their pensions.",
+        "salience": 0.35,
+        "anchors": ["Company like PensionBee, who help people manage their pensions"],
+        "motives": ["Run mission-critical workloads on Heroku"]
+      },
+      {
+        "name": "MX",
+        "type": "org",
+        "description": "Named Heroku customer that helps small businesses with loans.",
+        "salience": 0.35,
+        "anchors": ["MX, who help small businesses with loans"],
+        "motives": ["Run mission-critical workloads on Heroku"]
+      },
+      {
+        "name": "Furnished Quarters",
+        "type": "org",
+        "description": "Named Heroku customer that built a portal for corporate clients booking short-term rentals.",
+        "salience": 0.35,
+        "anchors": ["Furnished Quarters, who built a portal for corporate clients booking short-term rentals"],
+        "motives": ["Run mission-critical workloads on Heroku"]
+      },
+      {
+        "name": "EIGENSONNE",
+        "type": "org",
+        "description": "Named Heroku customer that built an app connecting customers with local solar craftsman on one platform.",
+        "salience": 0.35,
+        "anchors": ["EIGENSONNE, who built an app to connect with their customers and local solar craftsman on one platform"],
+        "motives": ["Run mission-critical workloads on Heroku"]
+      },
+      {
+        "name": "Dreamforce",
+        "type": "event",
+        "description": "Salesforce conference where more detail on the Heroku student program was to be announced.",
+        "salience": 0.35,
+        "anchors": ["More on the student program will be announced at Dreamforce"],
+        "motives": ["Use a major venue to reach students and educators"]
+      },
+      {
+        "name": "Paid-plan certificate management",
+        "type": "topic",
+        "description": "Capability included in the low-cost paid plans, alongside the assurance that dynos do not sleep, to help keep applications responsive.",
+        "salience": 0.4,
+        "anchors": [
+          "Low-cost solutions include all the features of the free plans with additional certificate management",
+          "Paid plans provide the assurance your dynos do not sleep to help ensure apps stay responsive"
+        ],
+        "motives": ["Give migrating free users a reason to pay rather than leave"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_bb014094",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: reddit-api",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3331,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 22,
+            "totalPosts": 22,
+            "totalEngagement": -3,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 3,
+                "reddit": 3,
+                "engagement": 1,
+                "sentimentByEntity": {
+                  "Reddit": 0.11,
+                  "Sync": 0,
+                  "Moderators": 0.58,
+                  "Mobile moderation": 0,
+                  "Third-party apps": 0,
+                  "Apollo": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 4,
+                "reddit": 5,
+                "engagement": -2,
+                "sentimentByEntity": {
+                  "Reddit": 0.03,
+                  "Reddit is Fun": 0,
+                  "Sync": 0,
+                  "Moderators": 0.58,
+                  "Mod bots": 0,
+                  "Data API": 0,
+                  "Data API Terms": 0,
+                  "Developers": 0.16,
+                  "Apollo": 0.14
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 4,
+                "reddit": 4,
+                "engagement": -2,
+                "sentimentByEntity": {
+                  "Reddit": 0.08,
+                  "Sync": 0.16,
+                  "Accessibility apps": 0.32,
+                  "Developers": 0.58,
+                  "API pricing": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "Reddit",
+                "type": "org",
+                "first": 0.11,
+                "last": 0.08,
+                "delta": -0.03,
+                "volume": 14,
+                "peakRound": 2,
+                "direction": "flat"
+              },
+              {
+                "entity": "Data API",
+                "type": "product",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 1,
+                "peakRound": 2,
+                "direction": "flat"
+              },
+              {
+                "entity": "API pricing",
+                "type": "topic",
+                "first": 0,
+                "last": 0,
+                "delta": 0,
+                "volume": 2,
+                "peakRound": 3,
+                "direction": "flat"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "Reddit",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.11
+                  },
+                  {
+                    "round": 2,
+                    "value": 0.03
+                  },
+                  {
+                    "round": 3,
+                    "value": 0.08
+                  }
+                ]
+              },
+              {
+                "entity": "Data API",
+                "type": "product",
+                "curve": [
+                  {
+                    "round": 2,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Premium Enterprise API",
+                "type": "product",
+                "curve": []
+              },
+              {
+                "entity": "API pricing",
+                "type": "topic",
+                "curve": [
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Free Data API",
+                "type": "product",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Reddit",
+              "slope": -0.02,
+              "direction": "flat",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": 0.04
+                },
+                {
+                  "round": 5,
+                  "value": 0.03
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0.11,
+                "p50": 0.11,
+                "p90": 0.11
+              },
+              {
+                "round": 2,
+                "p10": 0.03,
+                "p50": 0.03,
+                "p90": 0.03
+              },
+              {
+                "round": 3,
+                "p10": 0.08,
+                "p50": 0.08,
+                "p90": 0.08
+              },
+              {
+                "round": 4,
+                "p10": -0.07,
+                "p50": -0.02,
+                "p90": 0.08
+              },
+              {
+                "round": 5,
+                "p10": -0.14,
+                "p50": -0.07,
+                "p90": 0.07
+              }
+            ],
+            "momentum": {
+              "firstHalf": 1,
+              "secondHalf": -4,
+              "pct": -5,
+              "trend": "cooling"
+            },
+            "controversy": {
+              "score": 20,
+              "label": "simmering",
+              "drivers": [
+                {
+                  "label": "polarization 50/100",
+                  "value": 0.5,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts 0%",
+                  "value": 0,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Reddit",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Reddit",
+                  "size": 0,
+                  "share": 0,
+                  "avgStance": 0,
+                  "posts": 0,
+                  "engagement": 0,
+                  "leaders": [],
+                  "quotes": [],
+                  "sentimentByRound": []
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Reddit",
+                  "size": 8,
+                  "share": 1,
+                  "avgStance": -0.48,
+                  "posts": 22,
+                  "engagement": 3,
+                  "leaders": [
+                    {
+                      "handle": "@lenafischer",
+                      "archetype": "casual scroller",
+                      "stance": -0.4,
+                      "posts": 1,
+                      "engagement": 3
+                    },
+                    {
+                      "handle": "@priyanair",
+                      "archetype": "pragmatic skeptic",
+                      "stance": -0.39,
+                      "posts": 4,
+                      "engagement": 2
+                    },
+                    {
+                      "handle": "@inesduarte",
+                      "archetype": "industry professional",
+                      "stance": -0.37,
+                      "posts": 2,
+                      "engagement": 1
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_11",
+                      "by": "u/dariuscole",
+                      "name": "Darius Cole",
+                      "plat": "rd",
+                      "round": 2,
+                      "body": "I mod from my phone between shifts. So do thousands of others. When the third-party clients shut down, that traffic lands on first-party tools Reddit itself admits are not ready yet. That is not an ecosystem…",
+                      "sentiment": -0.09,
+                      "attrSentiment": -0.38,
+                      "engagement": 1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_5",
+                      "by": "@lenafischer",
+                      "name": "Lena Fischer",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "I only open Reddit because of Apollo. If Apollo dies I am not downloading the official app, I just will not be here. Charge the big apps all you like, you are still losing the people like me.",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 3,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0.19
+                    },
+                    {
+                      "round": 2,
+                      "value": 0.08
+                    },
+                    {
+                      "round": 3,
+                      "value": 0.11
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 0,
+                  "share": 0,
+                  "avgStance": 0,
+                  "posts": 0,
+                  "engagement": 0,
+                  "leaders": [],
+                  "quotes": [],
+                  "sentimentByRound": []
+                }
+              ],
+              "polarization": 0.5,
+              "verdict": "0 supporters vs 8 opponents around Reddit (0 still undecided) — the population is splitting into camps."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 11,
+                "redditPosts": 12,
+                "twitterEngagement": 3,
+                "redditEngagement": 0,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "Developers",
+                  "twitter": 0.45,
+                  "reddit": -0.16,
+                  "divergence": 0.61,
+                  "twPosts": 2,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "Apollo",
+                  "twitter": 0,
+                  "reddit": 0.11,
+                  "divergence": 0.11,
+                  "twPosts": 3,
+                  "rdPosts": 3
+                },
+                {
+                  "entity": "Reddit",
+                  "twitter": 0,
+                  "reddit": 0.11,
+                  "divergence": 0.11,
+                  "twPosts": 6,
+                  "rdPosts": 8
+                },
+                {
+                  "entity": "Accessibility apps",
+                  "twitter": null,
+                  "reddit": 0.32,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "API pricing",
+                  "twitter": null,
+                  "reddit": 0.05,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 2
+                }
+              ],
+              "maxDivergence": {
+                "entity": "Developers",
+                "value": 0.61
+              }
+            },
+            "timeline": [
+              {
+                "round": 1,
+                "kind": "rally",
+                "text": "First strong endorsement: u/samwhitfield — \"I run a moderation bot for a dozen small subs. It is non-commercial and free, so I appreciated the reassurance. Then I…\"",
+                "postIds": [
+                  "po_6"
+                ]
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_14",
+                  "by": "u/samwhitfield",
+                  "name": "Sam Whitfield",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "The announcement invites free bots to contact Reddit if they exceed the free limits. Contact-us is not a service level. My bot serves small subs that cannot pay a platform for the privilege of volunteer labour, and we…",
+                  "sentiment": 0.29,
+                  "attrSentiment": 0.58,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_20",
+                  "by": "u/marcusbell",
+                  "name": "Marcus Bell",
+                  "plat": "rd",
+                  "round": 3,
+                  "body": "I am the casual user this is about. Sync was the only Reddit app I liked and now it is gone before I got used to anything else. I do not understand why Reddit needs to charge for something that used to be free.",
+                  "sentiment": 0.16,
+                  "attrSentiment": 0.32,
+                  "engagement": 0,
+                  "kind": "comment"
+                },
+                {
+                  "id": "po_1",
+                  "by": "u/dariuscole",
+                  "name": "Darius Cole",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "Reddit says mod tools keep free access, but the API limits and the new terms pull the bots we rely on into scope. We run automod helpers, removal-reason bots and a wiki bot; if any of them crosses the free band the…",
+                  "sentiment": 0.16,
+                  "attrSentiment": 0.58,
+                  "engagement": -1,
+                  "kind": "post"
+                }
+              ],
+              "negative": [
+                {
+                  "id": "po_11",
+                  "by": "u/dariuscole",
+                  "name": "Darius Cole",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "I mod from my phone between shifts. So do thousands of others. When the third-party clients shut down, that traffic lands on first-party tools Reddit itself admits are not ready yet. That is not an ecosystem…",
+                  "sentiment": -0.09,
+                  "attrSentiment": -0.38,
+                  "engagement": 1,
+                  "kind": "post"
+                }
+              ],
+              "mixed": [
+                {
+                  "id": "po_5",
+                  "by": "@lenafischer",
+                  "name": "Lena Fischer",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "I only open Reddit because of Apollo. If Apollo dies I am not downloading the official app, I just will not be here. Charge the big apps all you like, you are still losing the people like me.",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 3,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_2",
+                  "by": "u/dariuscole",
+                  "name": "Darius Cole",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "A lot of mod work happens on phones. When the third-party clients die, the remaining first-party app has to carry all of it. Reddit says better mobile moderation is coming; communities cannot hold that thought for…",
+                  "sentiment": 0.12,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_13",
+                  "by": "@inesduarte",
+                  "name": "Ines Duarte",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Reddit can charge what it likes for a new tier. What it cannot do is tell developers the rules they built under were replaced mid-flight and expect them to keep investing. A platform that reserves the right to reprice…",
+                  "sentiment": -0.16,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@lenafischer",
+                "archetype": "casual scroller",
+                "posts": 1,
+                "engagement": 3
+              },
+              {
+                "handle": "@priyanair",
+                "archetype": "pragmatic skeptic",
+                "posts": 4,
+                "engagement": 2
+              },
+              {
+                "handle": "@inesduarte",
+                "archetype": "industry professional",
+                "posts": 2,
+                "engagement": 1
+              },
+              {
+                "handle": "u/dariuscole",
+                "archetype": "power user",
+                "posts": 4,
+                "engagement": 0
+              },
+              {
+                "handle": "u/tomokafor",
+                "archetype": "passionate advocate",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "u/marcusbell",
+                "archetype": "curious newcomer",
+                "posts": 2,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_4",
+                "by": "@priyanair",
+                "plat": "tw",
+                "round": 1,
+                "body": "The quiet part is the unauthenticated limit: 10 requests a minute. Small tools without OAuth are throttled before they start, while anything with a client id gets 100. That is a wall dressed up as a…",
+                "engagement": 3,
+                "sentiment": 0.2
+              },
+              {
+                "id": "po_5",
+                "by": "@lenafischer",
+                "plat": "tw",
+                "round": 1,
+                "body": "I only open Reddit because of Apollo. If Apollo dies I am not downloading the official app, I just will not be here. Charge the big apps all you like, you are still losing the people like me.",
+                "engagement": 3,
+                "sentiment": 0
+              },
+              {
+                "id": "po_11",
+                "by": "u/dariuscole",
+                "plat": "rd",
+                "round": 2,
+                "body": "I mod from my phone between shifts. So do thousands of others. When the third-party clients shut down, that traffic lands on first-party tools Reddit itself admits are not ready yet. That is not an…",
+                "engagement": 1,
+                "sentiment": -0.09
+              },
+              {
+                "id": "po_12",
+                "by": "@inesduarte",
+                "plat": "tw",
+                "round": 2,
+                "body": "The per-call price is defensible if heavy scraping should pay for itself. The credibility problem is that the free and paid lines were drawn after contracts were signed, and developers cannot verify…",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_10",
+                "by": "u/dariuscole",
+                "plat": "rd",
+                "round": 2,
+                "body": "The announcement says the tools communities rely on keep free access, but it replaces the Data API Terms and Developer Terms in the same breath. A promise that lives in a blog post and not in the…",
+                "engagement": 0,
+                "sentiment": 0.3
+              },
+              {
+                "id": "po_13",
+                "by": "@inesduarte",
+                "plat": "rd",
+                "round": 2,
+                "body": "Reddit can charge what it likes for a new tier. What it cannot do is tell developers the rules they built under were replaced mid-flight and expect them to keep investing. A platform that reserves…",
+                "engagement": 0,
+                "sentiment": -0.16
+              },
+              {
+                "id": "po_14",
+                "by": "u/samwhitfield",
+                "plat": "rd",
+                "round": 2,
+                "body": "The announcement invites free bots to contact Reddit if they exceed the free limits. Contact-us is not a service level. My bot serves small subs that cannot pay a platform for the privilege of…",
+                "engagement": 0,
+                "sentiment": 0.29
+              },
+              {
+                "id": "po_15",
+                "by": "u/samwhitfield",
+                "plat": "rd",
+                "round": 2,
+                "body": "This. The line about exempting mod tools never says which tools, at what volume, or for how long. We are one terms update away from our stack becoming a cost centre.",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_16",
+                "by": "@mayachen",
+                "plat": "tw",
+                "round": 3,
+                "body": "Charging scrapers is fine. Charging developers who cannot audit the meter is not. Whether this is defensible depends entirely on whose counter you trust.",
+                "engagement": 0,
+                "sentiment": 0.58
+              },
+              {
+                "id": "po_19",
+                "by": "@priyanair",
+                "plat": "tw",
+                "round": 3,
+                "body": "Genuine question for anyone who has priced API tiers: what is a developer supposed to do when the per-call bill scales with usage they do not control and the counter lives on the vendor's side?",
+                "engagement": 0,
+                "sentiment": 0
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_8",
+                "entity": "Reddit",
+                "from": -0.5,
+                "to": -0.39
+              },
+              {
+                "personaId": "p_2",
+                "entity": "Reddit",
+                "from": -0.7,
+                "to": -0.6
+              },
+              {
+                "personaId": "p_3",
+                "entity": "Developers",
+                "from": -0.2,
+                "to": -0.12
+              },
+              {
+                "personaId": "p_5",
+                "entity": "Developers",
+                "from": 0.2,
+                "to": 0.12
+              },
+              {
+                "personaId": "p_6",
+                "entity": "Reddit",
+                "from": -0.4,
+                "to": -0.33
+              },
+              {
+                "personaId": "p_1",
+                "entity": "Developers",
+                "from": 0,
+                "to": 0.06
+              },
+              {
+                "personaId": "p_2",
+                "entity": "Apollo",
+                "from": 0,
+                "to": 0.06
+              },
+              {
+                "personaId": "p_6",
+                "entity": "Sync",
+                "from": 0.8,
+                "to": 0.75
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "Reddit",
+              "posts": [
+                {
+                  "id": "po_1",
+                  "by": "u/dariuscole",
+                  "plat": "rd",
+                  "sentiment": 0.58,
+                  "engagement": -1,
+                  "body": "Reddit says mod tools keep free access, but the API limits and the new terms pull the bots we rely on into scope. We run automod helpers, removal-reason bots and a wiki bot; if any of them crosses…"
+                },
+                {
+                  "id": "po_14",
+                  "by": "u/samwhitfield",
+                  "plat": "rd",
+                  "sentiment": 0.58,
+                  "engagement": 0,
+                  "body": "The announcement invites free bots to contact Reddit if they exceed the free limits. Contact-us is not a service level. My bot serves small subs that cannot pay a platform for the privilege of…"
+                },
+                {
+                  "id": "po_11",
+                  "by": "u/dariuscole",
+                  "plat": "rd",
+                  "sentiment": -0.38,
+                  "engagement": 1,
+                  "body": "I mod from my phone between shifts. So do thousands of others. When the third-party clients shut down, that traffic lands on first-party tools Reddit itself admits are not ready yet. That is not an…"
+                }
+              ]
+            },
+            {
+              "entity": "Data API",
+              "posts": [
+                {
+                  "id": "po_10",
+                  "by": "u/dariuscole",
+                  "plat": "rd",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "The announcement says the tools communities rely on keep free access, but it replaces the Data API Terms and Developer Terms in the same breath. A promise that lives in a blog post and not in the…"
+                }
+              ]
+            },
+            {
+              "entity": "Premium Enterprise API",
+              "posts": []
+            },
+            {
+              "entity": "API pricing",
+              "posts": [
+                {
+                  "id": "po_21",
+                  "by": "u/marcusbell",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "I joined this year and picked Sync because it felt clean. Now it is shutting down over API pricing. Where do the people who just want to read go, and why did nobody ask us first?"
+                },
+                {
+                  "id": "po_22",
+                  "by": "u/samwhitfield",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": 0,
+                  "body": "Precedent is the right frame. Today it is API pricing; the same terms machinery can narrow the bot exemption, change what counts as commercial, or redefine moderator access. None of that needs a new…"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:24:49.781Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

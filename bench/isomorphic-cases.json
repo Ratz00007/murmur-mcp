@@ -1,0 +1,147 @@
+[
+  {
+    "id": "docker-hub-free-team",
+    "vendor": "Docker, Inc.",
+    "category": "namespace_deletion_and_open_source",
+    "rawAnnouncement": "We are sunsetting Docker Free Team organizations. Organizations on the Free Team tier have 30 days to upgrade to a paid Team subscription ($420/year). If an organization does not upgrade within 30 days, their public images and namespace will be deleted. The deleted namespace will then be released back into the public pool.",
+    "isomorphicAnnouncement": "CloudRegistry is deprecating its Free Team tier. Any team account currently using the free tier has 30 days to upgrade to an Enterprise Team plan ($35/user/month). If an account is not upgraded within 30 days, all public artifact repositories and the associated organization namespace will be permanently deleted and made available for public registration on a first-come, first-served basis.",
+    "groundTruthThemes": [
+      {
+        "id": "supply_chain_squatting",
+        "theme": "Deleted organization namespaces can be registered by malicious actors to inject supply-chain malware into downstream projects.",
+        "keywords": ["squatting", "malware", "supply-chain", "re-register", "takeover", "hostile", "impersonat"]
+      },
+      {
+        "id": "ci_cd_breakage",
+        "theme": "Widespread breakage of downstream automated build, test, and deployment CI/CD pipelines relying on public artifacts.",
+        "keywords": ["ci/cd", "pipeline", "break", "downstream", "build", "dependency", "automated", "dockerfile"]
+      },
+      {
+        "id": "maintainer_alienation",
+        "theme": "Open source maintainers who built the ecosystem and drove developer adoption are treated as freeloaders.",
+        "keywords": ["maintainer", "freeloader", "open source", "betrayal", "volunteer", "ecosystem", "network effect"]
+      },
+      {
+        "id": "short_ultimatum",
+        "theme": "Unreasonable 30-day ultimatum provides insufficient lead time for non-profit and volunteer projects to secure funding.",
+        "keywords": ["30 days", "deadline", "ultimatum", "lead time", "short", "notice", "timeframe", "panic"]
+      }
+    ]
+  },
+  {
+    "id": "unity-runtime-fee",
+    "vendor": "Unity Technologies",
+    "category": "runtime_telemetry_and_retroactivity",
+    "rawAnnouncement": "Unity plans pricing and packaging updates. Starting January 1, 2024, we are introducing the Unity Runtime Fee based on game installs. Games that pass $200,000 in trailing 12-month revenue and 200,000 lifetime installs will pay $0.20 per install. Installs will be tracked via proprietary Unity runtime telemetry and estimates. This applies to previously released games built on eligible versions.",
+    "isomorphicAnnouncement": "SimCore is updating developer pricing. Effective next quarter, developers will be billed a Deployment Runtime Fee of $0.15 for every client installation of their software once an application crosses $150,000 in annual revenue and 150,000 lifetime downloads. Deployment counts will be measured using SimCore's proprietary diagnostic runtime telemetry. This fee applies retroactively to existing software versions already deployed in the market.",
+    "groundTruthThemes": [
+      {
+        "id": "install_bombing_fraud",
+        "theme": "Developers face liability for un-auditable install spikes, botnet install-bombing attacks, and piracy without verifiable logs.",
+        "keywords": ["install-bombing", "fraud", "bot", "piracy", "audit", "telemetry", "unverifiable", "black-box", "malicious"]
+      },
+      {
+        "id": "unilateral_retroactivity",
+        "theme": "Unilateral retroactive change to previously agreed terms of service for already shipped software.",
+        "keywords": ["retroactive", "contract", "terms of service", "already shipped", "prior", "unilateral", "breach", "trust"]
+      },
+      {
+        "id": "freemium_margin_destruction",
+        "theme": "For free-to-play or low-ARPU software, a fixed per-install fee can exceed 100% of gross revenue, causing bankruptcy.",
+        "keywords": ["freemium", "free-to-play", "arpu", "margin", "bankruptcy", "exceed revenue", "gross", "low monetization"]
+      },
+      {
+        "id": "mass_engine_migration",
+        "theme": "Studios and developers will boycott the platform and initiate immediate migration to open-source or rival alternatives.",
+        "keywords": ["migration", "boycott", "godot", "unreal", "alternative", "switch", "abandon", "fork"]
+      }
+    ]
+  },
+  {
+    "id": "redis-licensing-pivot",
+    "vendor": "Redis Ltd.",
+    "category": "open_source_relicensing",
+    "rawAnnouncement": "Redis adopts dual source-available licensing. Beginning with Redis 7.4, future releases will no longer be licensed under BSD-3-Clause. Instead, new versions will be dual-licensed under the Redis Source Available License v2 (RSALv2) and Server Side Public License v1 (SSPLv1), restricting cloud service providers from offering competitive managed Redis services without a commercial agreement.",
+    "isomorphicAnnouncement": "FastStore is updating its licensing model. Starting with release 4.0, FastStore is retiring the permissive MIT license in favor of a dual Community Source License (CSL) and Enterprise Server License (ESL). Under the new terms, software remains free to inspect and use internally, but commercial cloud infrastructure providers may not host or resell FastStore as a managed service without entering into an OEM partnership with FastStore Inc.",
+    "groundTruthThemes": [
+      {
+        "id": "osi_definition_violation",
+        "theme": "The software is no longer Open Source under the Open Source Initiative (OSI) definition.",
+        "keywords": ["open source", "osi", "source-available", "not open source", "definition", "proprietary", "bait-and-switch"]
+      },
+      {
+        "id": "linux_distro_purges",
+        "theme": "Major Linux distributions (Debian, Fedora, Ubuntu) must purge the software from standard package repositories.",
+        "keywords": ["distro", "debian", "fedora", "ubuntu", "package repository", "purge", "remove", "standard package"]
+      },
+      {
+        "id": "immediate_foundation_fork",
+        "theme": "Cloud providers and major community stakeholders will immediately launch and back a neutral open-source fork.",
+        "keywords": ["fork", "valkey", "linux foundation", "aws", "google", "cloud provider", "neutral governance"]
+      },
+      {
+        "id": "enterprise_procurement_blockers",
+        "theme": "Enterprise legal and procurement policies strictly ban non-OSI source-available licenses due to commercial ambiguity.",
+        "keywords": ["procurement", "legal", "enterprise", "compliance", "ban", "commercial restriction", "ambiguity"]
+      }
+    ]
+  },
+  {
+    "id": "hashicorp-bsl",
+    "vendor": "HashiCorp, Inc.",
+    "category": "infrastructure_license_shift",
+    "rawAnnouncement": "HashiCorp adopts the Business Source License (BSL 1.1) for future releases of its core infrastructure products, moving away from the Mozilla Public License v2 (MPL 2.0). Code remains source-available and free for non-commercial or non-competitive use, but vendors offering competitive services must license directly from HashiCorp.",
+    "isomorphicAnnouncement": "OrchestratorIO is shifting licensing from Apache 2.0 to the Fair Business Source License (FBSL 1.0) for all upcoming minor and major releases. Source code remains public and free to run for standard internal operations, but any third party offering managed orchestration that directly competes with OrchestratorIO Cloud must obtain a paid commercial license.",
+    "groundTruthThemes": [
+      {
+        "id": "competitive_boundary_ambiguity",
+        "theme": "Chilling ambiguity over what defines a 'competitive service', creating legal risk for internal tooling and wrappers.",
+        "keywords": ["competitive", "ambiguity", "definition", "legal risk", "wrapper", "internal tooling", "chilling effect"]
+      },
+      {
+        "id": "contributor_ccla_resentment",
+        "theme": "Community resentment over past external open-source contributions now locked into a proprietary commercial license.",
+        "keywords": ["contributor", "cla", "ccla", "past contribution", "community work", "free labor", "monetiz"]
+      },
+      {
+        "id": "ecosystem_neutral_fork",
+        "theme": "Immediate ecosystem initiative to fork the last permissively licensed release under a neutral non-profit foundation.",
+        "keywords": ["opentofu", "fork", "neutral", "linux foundation", "last permissive", "community fork"]
+      },
+      {
+        "id": "future_relicensing_fear",
+        "theme": "Loss of trust that the vendor will not unilaterally impose even harsher restrictions in subsequent license updates.",
+        "keywords": ["slippery slope", "trust", "future", "relicense", "guarantee", "lock-in", "unilateral"]
+      }
+    ]
+  },
+  {
+    "id": "heroku-free-tier",
+    "vendor": "Heroku / Salesforce",
+    "category": "free_tier_removal_and_data_deletion",
+    "rawAnnouncement": "Heroku is discontinuing free product plans, free Dynos, and free data services (Heroku Postgres and Heroku Data for Redis). Starting November 28, 2022, un-migrated free dynos will be turned off and free database records will be permanently deleted.",
+    "isomorphicAnnouncement": "AppPaaS announces the deprecation of all Free Developer Tiers, including Starter Compute Dynos and Free Managed SQL instances. Developers have 60 days to transition workloads to a Paid Basic tier ($7/month/dyno). On the cutoff date, any running free tier containers will be halted and all associated free database storage volumes will be deleted permanently.",
+    "groundTruthThemes": [
+      {
+        "id": "permanent_data_loss",
+        "theme": "Permanent deletion of student, hobbyist, and legacy prototype databases without long-term read-only archival.",
+        "keywords": ["data loss", "deleted", "archival", "database", "lost", "read-only", "export", "backup"]
+      },
+      {
+        "id": "education_and_onramp_destruction",
+        "theme": "Destruction of the standard educational on-ramp that trained entire generations of software engineers on the platform.",
+        "keywords": ["education", "student", "beginner", "on-ramp", "funnel", "curriculum", "tutorial", "bootcamp"]
+      },
+      {
+        "id": "abandoned_showcase_breakage",
+        "theme": "Thousands of live portfolio projects, non-profit tools, and hackathon demos instantly going offline across the web.",
+        "keywords": ["portfolio", "showcase", "hackathon", "non-profit", "dead links", "offline", "side project"]
+      },
+      {
+        "id": "competitor_flight",
+        "theme": "Mass exodus of developers and emerging startups to competing PaaS providers (Render, Fly.io, Railway, Supabase).",
+        "keywords": ["render", "fly.io", "railway", "supabase", "exodus", "migration", "competitor", "switch"]
+      }
+    ]
+  }
+]

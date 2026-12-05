@@ -1,0 +1,21 @@
+{"ts":"2026-11-22T04:13:15.325Z","world":"w_b2256f7c","op":"world_init","name":"docker-hub-free-team"}
+{"ts":"2026-11-22T04:13:15.344Z","world":"w_b2256f7c","op":"seed_add","source":"text","ref":"docker-hub-free-team announcement"}
+{"ts":"2026-11-22T04:13:15.352Z","world":"w_b2256f7c","op":"world_config","args":{"rounds":3}}
+{"ts":"2026-11-22T04:13:15.363Z","world":"w_b2256f7c","op":"ontology_plan","taskId":"t_1","tokens":283}
+{"ts":"2026-11-22T04:14:24.508Z","world":"w_b2256f7c","op":"ontology_submit","taskId":"t_1","inserted":16,"rejected":0}
+{"ts":"2026-11-22T04:14:24.530Z","world":"w_b2256f7c","op":"graph_build","relations":14,"tensions":0,"communities":12}
+{"ts":"2026-11-22T04:14:24.539Z","world":"w_b2256f7c","op":"personas_plan","taskId":"t_2","count":8}
+{"ts":"2026-11-22T04:15:37.316Z","world":"w_b2256f7c","op":"personas_submit","taskId":"t_2","personas":8,"rejected":0,"follows":19}
+{"ts":"2026-11-22T04:15:37.341Z","world":"w_b2256f7c","op":"sim_next_batch","taskId":"t_3","round":1,"personas":4}
+{"ts":"2026-11-22T04:16:24.805Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_3","round":null,"posts":4,"rejected":1,"advanced":false}
+{"ts":"2026-11-22T04:17:04.579Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_3","round":null,"posts":2,"rejected":3,"advanced":false}
+{"ts":"2026-11-22T04:18:18.378Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_3","round":null,"posts":0,"rejected":1,"advanced":false}
+{"ts":"2026-11-22T04:21:23.643Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_3","round":1,"posts":0,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:21:23.676Z","world":"w_b2256f7c","op":"sim_next_batch","taskId":"t_4","round":2,"personas":4}
+{"ts":"2026-11-22T04:22:27.283Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_4","round":2,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:22:27.319Z","world":"w_b2256f7c","op":"sim_next_batch","taskId":"t_5","round":3,"personas":4}
+{"ts":"2026-11-22T04:24:25.666Z","world":"w_b2256f7c","op":"sim_submit_generations","taskId":"t_5","round":3,"posts":6,"rejected":0,"advanced":true}
+{"ts":"2026-11-22T04:24:25.774Z","world":"w_b2256f7c","op":"report_plan","mode":"dossier","taskId":"t_6","focus":""}
+{"ts":"2026-11-22T04:27:34.984Z","world":"w_b2256f7c","op":"report_submit","mode":"dossier","taskId":"t_6","rejected":2}
+{"ts":"2026-11-22T04:31:08.971Z","world":"w_b2256f7c","op":"report_submit","mode":"dossier","taskId":"t_6","version":1}
+{"ts":"2026-11-22T04:31:08.987Z","world":"w_b2256f7c","op":"report_export","mode":"dossier","version":1,"file":".murmur\\reports\\docker-hub-free-team\\dossier-1.md"}

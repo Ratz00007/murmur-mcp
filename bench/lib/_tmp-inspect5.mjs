@@ -1,0 +1,11 @@
+import Database from "better-sqlite3";
+const db = new Database("C:/Users/ratin/Desktop/murmur-mcp/.murmur/murmur.db", { readonly: true });
+const q = (sql, ...a) => db.prepare(sql).all(...a);
+console.log("== entities named like Heroku/BobWise by world ==");
+for (const e of q("SELECT world_id,name FROM entities WHERE name IN ('Bob Wise','Cloud Native Buildpacks','Heroku','PensionBee','Hyperforce','Beginner on-ramp / learning platform legacy') ORDER BY world_id")) console.log(e.world_id, e.name);
+console.log("\n== personas Dana Whitfield / Marcus Chen by world ==");
+for (const p of q("SELECT world_id,name FROM personas WHERE name IN ('Dana Whitfield','Marcus Chen','Priya Nair','Tomas Verringer','Viktor Petrov') ORDER BY world_id")) console.log(p.world_id, p.name);
+console.log("\n== seeds for heroku/broadcom/docker worlds ==");
+for (const s of q("SELECT world_id,kind,title,hash,bytes FROM seeds WHERE world_id IN ('w_48352344','w_e37fd991','w_b2256f7c')")) console.log(JSON.stringify(s));
+console.log("\n== generations t_1/t_2 rows by world ==");
+for (const g of q("SELECT id,world_id,kind,status FROM generations WHERE id IN ('t_1','t_2','t_5','t_12') ORDER BY id,world_id")) console.log(g.id, g.world_id, g.kind, g.status);

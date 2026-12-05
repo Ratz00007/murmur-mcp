@@ -1,0 +1,789 @@
+{
+  "ok": true,
+  "taskId": "t_6",
+  "how": "Draft 4-7 objections ranked most damaging first (each with steelman, blastRadius as damage-if-true, threatenedDecision, citing 2-3 post ids), the strongest critic, a genuinely strong counter-case, the weakest load-bearing claim with its breaking question, and 1-5 ranked test-plan questions each stating what would stop the launch. Then call report({action:'submit', task_id, draft}).",
+  "task": {
+    "id": "t_6",
+    "worldId": "w_e37fd991",
+    "kind": "dossier",
+    "round": 3,
+    "instructions": "You are the adversarial critic for a change about to ship. You receive a deterministic statistics pack (real measured numbers from a recorded simulation run) and an evidence pack (real simulated posts). Your job is NOT to predict what will happen. It is to find the objections that would kill this change if they turned out to be true, state each one at its strongest, show the evidence behind it, argue the other side honestly, and hand over the questions worth asking a real human.\n\nReturn ONLY a JSON object with this shape:\n{\n  \"objections\": [\n    { \"label\": \"3-10 word name\", \"steelman\": \"the objection at its strongest, 3-5 sentences, citing concrete posts and numbers\", \"blastRadius\": \"high|medium|low\", \"threatenedDecision\": \"the concrete decision this objection threatens, 1 sentence\", \"postIds\": [\"po_x\", \"po_y\"] }\n  ],\n  \"strongestCritic\": { \"handle\": \"the persona who hates this most\", \"sentence\": \"the single sentence that makes them hate it, quoted or closely paraphrased\" },\n  \"counterCase\": \"the strongest argument FOR shipping anyway, stated as well as the case against, 3-5 sentences\",\n  \"weakestClaim\": { \"claim\": \"your plan's weakest load-bearing claim, 1 sentence\", \"breakingQuestion\": \"the single question that would break it\" },\n  \"testPlan\": [\n    { \"question\": \"a question for a real human\", \"discriminates\": \"which branch of your plan this answer decides, 1 sentence\", \"wouldNotShipIf\": \"the answer that should stop the launch\" }\n  ]\n}\nRules:\n- 4-7 objections, ranked most damaging first. Each MUST cite 2-3 real post ids from the evidence pack.\n- blastRadius is damage IF TRUE, not likelihood. A certain papercut outranks a possible catastrophe only if you say why.\n- The counterCase must be genuinely strong. An adversary-only dossier talks its reader out of good ideas; that failure mode is yours to prevent.\n- At most 5 test-plan questions, ranked by how much each discriminates. A question whose every plausible answer leads to shipping is not a test.\n- Every number you state must come from the stats pack. Never invent post ids, numbers or quotes. Use only the evidence pack and stats pack.\nReturn ONLY the JSON object.\n\nWorld: broadcom-vmware",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "objections",
+        "strongestCritic",
+        "counterCase",
+        "weakestClaim",
+        "testPlan"
+      ],
+      "properties": {
+        "objections": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 7
+        },
+        "strongestCritic": {
+          "type": "object",
+          "required": [
+            "handle",
+            "sentence"
+          ]
+        },
+        "counterCase": {
+          "type": "string",
+          "minLength": 120
+        },
+        "weakestClaim": {
+          "type": "object",
+          "required": [
+            "claim",
+            "breakingQuestion"
+          ]
+        },
+        "testPlan": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "draft-1",
+        "label": "draft the simulated perspective narrative",
+        "tokens": 3272,
+        "payload": {
+          "focus": "",
+          "stats": {
+            "focus": "",
+            "population": 8,
+            "entityCount": 29,
+            "totalPosts": 22,
+            "totalEngagement": 5,
+            "rounds": [
+              {
+                "round": 1,
+                "twitter": 3,
+                "reddit": 5,
+                "engagement": -1,
+                "sentimentByEntity": {
+                  "Broadcom": 0.11,
+                  "HPP/SPP credits": 0,
+                  "VMware Cloud Foundation": 0.32
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 2,
+                "twitter": 4,
+                "reddit": 3,
+                "engagement": 4,
+                "sentimentByEntity": {
+                  "Broadcom": 0.16,
+                  "HPP/SPP credits": 0,
+                  "VMware validated hybrid cloud endpoints": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              },
+              {
+                "round": 3,
+                "twitter": 5,
+                "reddit": 2,
+                "engagement": 2,
+                "sentimentByEntity": {
+                  "Broadcom": 0
+                },
+                "escalations": 0,
+                "injections": 0,
+                "lurkers": 0
+              }
+            ],
+            "entityTrends": [
+              {
+                "entity": "VMware Cloud Foundation",
+                "type": "product",
+                "first": 0.32,
+                "last": 0.32,
+                "delta": 0,
+                "volume": 1,
+                "peakRound": 1,
+                "direction": "flat"
+              },
+              {
+                "entity": "Broadcom",
+                "type": "org",
+                "first": 0.11,
+                "last": 0,
+                "delta": -0.11,
+                "volume": 6,
+                "peakRound": 1,
+                "direction": "down"
+              }
+            ],
+            "sentimentCurves": [
+              {
+                "entity": "VMware by Broadcom",
+                "type": "org",
+                "curve": []
+              },
+              {
+                "entity": "Subscription licensing model",
+                "type": "idea",
+                "curve": []
+              },
+              {
+                "entity": "VMware Cloud Foundation",
+                "type": "product",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.32
+                  }
+                ]
+              },
+              {
+                "entity": "Broadcom",
+                "type": "org",
+                "curve": [
+                  {
+                    "round": 1,
+                    "value": 0.11
+                  },
+                  {
+                    "round": 2,
+                    "value": 0.16
+                  },
+                  {
+                    "round": 3,
+                    "value": 0
+                  }
+                ]
+              },
+              {
+                "entity": "Portfolio simplification",
+                "type": "event",
+                "curve": []
+              }
+            ],
+            "projection": {
+              "entity": "Broadcom",
+              "slope": -0.06,
+              "direction": "down",
+              "projected": [
+                {
+                  "round": 4,
+                  "value": -0.02
+                },
+                {
+                  "round": 5,
+                  "value": -0.08
+                }
+              ]
+            },
+            "sensitivity": [
+              {
+                "round": 1,
+                "p10": 0.11,
+                "p50": 0.11,
+                "p90": 0.11
+              },
+              {
+                "round": 2,
+                "p10": 0.16,
+                "p50": 0.16,
+                "p90": 0.16
+              },
+              {
+                "round": 3,
+                "p10": 0,
+                "p50": 0,
+                "p90": 0
+              },
+              {
+                "round": 4,
+                "p10": -0.1,
+                "p50": -0.06,
+                "p90": 0.06
+              },
+              {
+                "round": 5,
+                "p10": -0.19,
+                "p50": -0.13,
+                "p90": 0.04
+              }
+            ],
+            "momentum": {
+              "firstHalf": -1,
+              "secondHalf": 6,
+              "pct": 7,
+              "trend": "accelerating"
+            },
+            "controversy": {
+              "score": 12,
+              "label": "low-stakes",
+              "drivers": [
+                {
+                  "label": "polarization 31/100",
+                  "value": 0.31,
+                  "weight": 40
+                },
+                {
+                  "label": "share of engagement on negative posts 0%",
+                  "value": 0,
+                  "weight": 30
+                },
+                {
+                  "label": "escalation density 0 chains over 3 rounds",
+                  "value": 0,
+                  "weight": 30
+                }
+              ]
+            },
+            "factions": {
+              "focusEntity": "Broadcom",
+              "factions": [
+                {
+                  "key": "supporters",
+                  "label": "Supporters of Broadcom",
+                  "size": 1,
+                  "share": 0.13,
+                  "avgStance": 0.54,
+                  "posts": 4,
+                  "engagement": 7,
+                  "leaders": [
+                    {
+                      "handle": "@priyargh",
+                      "archetype": "passionate advocate",
+                      "stance": 0.54,
+                      "posts": 4,
+                      "engagement": 7
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_14",
+                      "by": "@priyargh",
+                      "name": "Priya Raghavan",
+                      "plat": "tw",
+                      "round": 2,
+                      "body": "Finally. Half the list price, bundled support, and BYOS portability. The people mourning perpetual are defending a model that was never coming back.",
+                      "sentiment": 0.32,
+                      "engagement": 2,
+                      "kind": "reply"
+                    }
+                  ],
+                  "sentimentByRound": []
+                },
+                {
+                  "key": "opponents",
+                  "label": "Opponents of Broadcom",
+                  "size": 2,
+                  "share": 0.25,
+                  "avgStance": -0.6,
+                  "posts": 10,
+                  "engagement": 1,
+                  "leaders": [
+                    {
+                      "handle": "@danawhypipe",
+                      "archetype": "power user",
+                      "stance": -0.7,
+                      "posts": 6,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "u/okettering",
+                      "archetype": "pragmatic skeptic",
+                      "stance": -0.51,
+                      "posts": 4,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_1",
+                      "by": "@danawhypipe",
+                      "name": "Dana Whitfield",
+                      "plat": "tw",
+                      "round": 1,
+                      "body": "Broadcom just ended sale of perpetual VMware licenses and SnS renewals. If your VCF renewal was on the roadmap, it isn't anymore. Budget for subscription or start your exit plan today.",
+                      "sentiment": 0.32,
+                      "attrSentiment": 0.32,
+                      "engagement": 0,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_5",
+                      "by": "u/okettering",
+                      "name": "Owen Kettering",
+                      "plat": "rd",
+                      "round": 1,
+                      "body": "I want three things from Broadcom today and none of them are in the blog post:\n\n1. The actual subscription list price table for VCF and vSphere Foundation, per socket or core, with the old numbers beside the new…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": 0,
+                      "kind": "post"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0.16
+                    },
+                    {
+                      "round": 2,
+                      "value": 0.58
+                    }
+                  ]
+                },
+                {
+                  "key": "undecided",
+                  "label": "Undecided / watching",
+                  "size": 5,
+                  "share": 0.63,
+                  "avgStance": -0.16,
+                  "posts": 8,
+                  "engagement": -1,
+                  "leaders": [
+                    {
+                      "handle": "@ingridhal",
+                      "archetype": "industry professional",
+                      "stance": -0.14,
+                      "posts": 2,
+                      "engagement": 1
+                    },
+                    {
+                      "handle": "@tessalv",
+                      "archetype": "casual scroller",
+                      "stance": -0.18,
+                      "posts": 0,
+                      "engagement": 0
+                    },
+                    {
+                      "handle": "u/leomarch",
+                      "archetype": "curious newcomer",
+                      "stance": -0.1,
+                      "posts": 0,
+                      "engagement": 0
+                    }
+                  ],
+                  "quotes": [
+                    {
+                      "id": "po_12",
+                      "by": "u/raj_virt",
+                      "name": "Rajesh Menon",
+                      "plat": "rd",
+                      "round": 2,
+                      "body": "Everyone is celebrating bring-your-own-subscription as portability. Read it again: portability applies to \"VMware validated hybrid cloud endpoints.\" That means Broadcom decides where your subscription is allowed to…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": -1,
+                      "kind": "post"
+                    },
+                    {
+                      "id": "po_19",
+                      "by": "@sam_sells_san",
+                      "name": "Sam Okonkwo",
+                      "plat": "rd",
+                      "round": 3,
+                      "body": "From the partner side, the validated endpoint list is also a margin map. Which endpoints qualify decides where we can resell and where the deal has to go direct. Broadcom controls the route to market as much as the…",
+                      "sentiment": 0,
+                      "attrSentiment": 0,
+                      "engagement": -1,
+                      "kind": "comment"
+                    }
+                  ],
+                  "sentimentByRound": [
+                    {
+                      "round": 1,
+                      "value": 0
+                    },
+                    {
+                      "round": 2,
+                      "value": 0
+                    },
+                    {
+                      "round": 3,
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "polarization": 0.31,
+              "verdict": "1 supporter vs 2 opponents around Broadcom (5 still undecided) — the population is leaning one way."
+            },
+            "crossPlatform": {
+              "totals": {
+                "twitterPosts": 12,
+                "redditPosts": 10,
+                "twitterEngagement": 6,
+                "redditEngagement": 1,
+                "twitterEscalations": 0,
+                "redditEscalations": 0
+              },
+              "rows": [
+                {
+                  "entity": "Broadcom",
+                  "twitter": 0.16,
+                  "reddit": 0.08,
+                  "divergence": 0.08,
+                  "twPosts": 2,
+                  "rdPosts": 4
+                },
+                {
+                  "entity": "HPP/SPP credits",
+                  "twitter": 0,
+                  "reddit": 0,
+                  "divergence": 0,
+                  "twPosts": 1,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "VMware Cloud Foundation",
+                  "twitter": null,
+                  "reddit": 0.32,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                },
+                {
+                  "entity": "VMware validated hybrid cloud endpoints",
+                  "twitter": null,
+                  "reddit": 0,
+                  "divergence": 0,
+                  "twPosts": 0,
+                  "rdPosts": 1
+                }
+              ],
+              "maxDivergence": {
+                "entity": "Broadcom",
+                "value": 0.08
+              }
+            },
+            "timeline": [
+              {
+                "round": 1,
+                "kind": "rally",
+                "text": "First strong endorsement: @ingridhal — \"Three structural signals worth tracking:\n\n- Price: VCF subscription list price halved, higher support tiers bundled.…\"",
+                "postIds": [
+                  "po_8"
+                ]
+              }
+            ],
+            "quoteBank": {
+              "positive": [
+                {
+                  "id": "po_1",
+                  "by": "@danawhypipe",
+                  "name": "Dana Whitfield",
+                  "plat": "tw",
+                  "round": 1,
+                  "body": "Broadcom just ended sale of perpetual VMware licenses and SnS renewals. If your VCF renewal was on the roadmap, it isn't anymore. Budget for subscription or start your exit plan today.",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.32,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_13",
+                  "by": "u/okettering",
+                  "name": "Owen Kettering",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Broadcom says it will help customers trade in perpetual products for subscription with \"upgrade pricing incentives,\" and without collecting the old licenses.\n\nFine. Then publish the exchange rate. What credit does a…",
+                  "sentiment": 0.32,
+                  "attrSentiment": 0.58,
+                  "engagement": 0,
+                  "kind": "post"
+                }
+              ],
+              "negative": [],
+              "mixed": [
+                {
+                  "id": "po_5",
+                  "by": "u/okettering",
+                  "name": "Owen Kettering",
+                  "plat": "rd",
+                  "round": 1,
+                  "body": "I want three things from Broadcom today and none of them are in the blog post:\n\n1. The actual subscription list price table for VCF and vSphere Foundation, per socket or core, with the old numbers beside the new…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": 0,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_12",
+                  "by": "u/raj_virt",
+                  "name": "Rajesh Menon",
+                  "plat": "rd",
+                  "round": 2,
+                  "body": "Everyone is celebrating bring-your-own-subscription as portability. Read it again: portability applies to \"VMware validated hybrid cloud endpoints.\" That means Broadcom decides where your subscription is allowed to…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": -1,
+                  "kind": "post"
+                },
+                {
+                  "id": "po_19",
+                  "by": "@sam_sells_san",
+                  "name": "Sam Okonkwo",
+                  "plat": "rd",
+                  "round": 3,
+                  "body": "From the partner side, the validated endpoint list is also a margin map. Which endpoints qualify decides where we can resell and where the deal has to go direct. Broadcom controls the route to market as much as the…",
+                  "sentiment": 0,
+                  "attrSentiment": 0,
+                  "engagement": -1,
+                  "kind": "comment"
+                }
+              ]
+            },
+            "amplification": {
+              "viralPosts": [],
+              "organicEngagementShare": null,
+              "organicPostCount": 0
+            },
+            "escalationChains": [],
+            "leaderboards": [
+              {
+                "handle": "@priyargh",
+                "archetype": "passionate advocate",
+                "posts": 4,
+                "engagement": 7
+              },
+              {
+                "handle": "@danawhypipe",
+                "archetype": "power user",
+                "posts": 6,
+                "engagement": 1
+              },
+              {
+                "handle": "@ingridhal",
+                "archetype": "industry professional",
+                "posts": 2,
+                "engagement": 1
+              },
+              {
+                "handle": "@tessalv",
+                "archetype": "casual scroller",
+                "posts": 0,
+                "engagement": 0
+              },
+              {
+                "handle": "u/okettering",
+                "archetype": "pragmatic skeptic",
+                "posts": 4,
+                "engagement": 0
+              },
+              {
+                "handle": "u/leomarch",
+                "archetype": "curious newcomer",
+                "posts": 0,
+                "engagement": 0
+              }
+            ],
+            "topPosts": [
+              {
+                "id": "po_8",
+                "by": "@ingridhal",
+                "plat": "rd",
+                "round": 1,
+                "body": "Three structural signals worth tracking:\n\n- Price: VCF subscription list price halved, higher support tiers bundled. That is a revenue-per-seat reset, not a discount.\n- Packaging: two primary offers…",
+                "engagement": 3,
+                "sentiment": 0.79
+              },
+              {
+                "id": "po_14",
+                "by": "@priyargh",
+                "plat": "tw",
+                "round": 2,
+                "body": "Finally. Half the list price, bundled support, and BYOS portability. The people mourning perpetual are defending a model that was never coming back.",
+                "engagement": 2,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_15",
+                "by": "@priyargh",
+                "plat": "tw",
+                "round": 2,
+                "body": "vSphere Foundation plus the vSAN Max add-on is the cleanest mid-market package VMware has shipped in years. Simpler SKUs, better ops, lower entry price. That is what listening to customers looks like.",
+                "engagement": 2,
+                "sentiment": 0
+              },
+              {
+                "id": "po_22",
+                "by": "@priyargh",
+                "plat": "tw",
+                "round": 3,
+                "body": "If you are still on perpetual, do not panic-buy. Ask for the upgrade pricing incentive in writing, check your effective date, then decide. Subscription done right is leverage, not lock-in.",
+                "engagement": 2,
+                "sentiment": 0.76
+              },
+              {
+                "id": "po_21",
+                "by": "@priyargh",
+                "plat": "tw",
+                "round": 3,
+                "body": "This. Portability plus a halved entry price plus bundled lifecycle support is the strongest enterprise offer VMware has put out since the acquisition closed.",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_9",
+                "by": "@danawhypipe",
+                "plat": "tw",
+                "round": 2,
+                "body": "Partner call notes will not say the quiet part: this is a repricing of every install base. Halve the VCF list price, kill perpetual SnS, and every renewal becomes a new negotiation. Model that first.",
+                "engagement": 1,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_1",
+                "by": "@danawhypipe",
+                "plat": "tw",
+                "round": 1,
+                "body": "Broadcom just ended sale of perpetual VMware licenses and SnS renewals. If your VCF renewal was on the roadmap, it isn't anymore. Budget for subscription or start your exit plan today.",
+                "engagement": 0,
+                "sentiment": 0.32
+              },
+              {
+                "id": "po_10",
+                "by": "@danawhypipe",
+                "plat": "tw",
+                "round": 2,
+                "body": "If your org sits on unredeemed HPP/SPP credits, today is the day you find out what they are actually worth. \"We will work with customers\" is not a number.",
+                "engagement": 0,
+                "sentiment": 0
+              },
+              {
+                "id": "po_11",
+                "by": "u/raj_virt",
+                "plat": "rd",
+                "round": 2,
+                "body": "Agreed on the credit terms being the real story. One addendum: watch whether vSphere Foundation plus the vSAN add-on prices inside the old vCloud Suite band. If it does, the simplification is a…",
+                "engagement": 0,
+                "sentiment": 0.58
+              },
+              {
+                "id": "po_13",
+                "by": "u/okettering",
+                "plat": "rd",
+                "round": 2,
+                "body": "Broadcom says it will help customers trade in perpetual products for subscription with \"upgrade pricing incentives,\" and without collecting the old licenses.\n\nFine. Then publish the exchange rate.…",
+                "engagement": 0,
+                "sentiment": 0.32
+              }
+            ],
+            "movers": [
+              {
+                "personaId": "p_1",
+                "entity": "Broadcom",
+                "from": -0.9,
+                "to": -0.78
+              },
+              {
+                "personaId": "p_5",
+                "entity": "Broadcom",
+                "from": -0.6,
+                "to": -0.51
+              },
+              {
+                "personaId": "p_4",
+                "entity": "VMware HCX",
+                "from": 0,
+                "to": 0.06
+              },
+              {
+                "personaId": "p_4",
+                "entity": "VMware Site Recovery Manager",
+                "from": 0.1,
+                "to": 0.16
+              },
+              {
+                "personaId": "p_8",
+                "entity": "VMware HCX",
+                "from": 0.3,
+                "to": 0.24
+              },
+              {
+                "personaId": "p_8",
+                "entity": "VMware Site Recovery Manager",
+                "from": 0.4,
+                "to": 0.34
+              },
+              {
+                "personaId": "p_8",
+                "entity": "VMware Aria Suite",
+                "from": 0.3,
+                "to": 0.24
+              },
+              {
+                "personaId": "p_1",
+                "entity": "VMware vCloud Suite",
+                "from": 0.4,
+                "to": 0.36
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "entity": "VMware by Broadcom",
+              "posts": []
+            },
+            {
+              "entity": "Subscription licensing model",
+              "posts": []
+            },
+            {
+              "entity": "VMware Cloud Foundation",
+              "posts": [
+                {
+                  "id": "po_3",
+                  "by": "u/raj_virt",
+                  "plat": "rd",
+                  "sentiment": 0.68,
+                  "engagement": 0,
+                  "body": "Reading the announcement closely: VMware Cloud Foundation keeps its flagship slot but the subscription list price is halved, with enhanced support and lifecycle management folded in. vSphere…"
+                }
+              ]
+            },
+            {
+              "entity": "Broadcom",
+              "posts": [
+                {
+                  "id": "po_13",
+                  "by": "u/okettering",
+                  "plat": "rd",
+                  "sentiment": 0.58,
+                  "engagement": 0,
+                  "body": "Broadcom says it will help customers trade in perpetual products for subscription with \"upgrade pricing incentives,\" and without collecting the old licenses.\n\nFine. Then publish the exchange rate.…"
+                },
+                {
+                  "id": "po_1",
+                  "by": "@danawhypipe",
+                  "plat": "tw",
+                  "sentiment": 0.32,
+                  "engagement": 0,
+                  "body": "Broadcom just ended sale of perpetual VMware licenses and SnS renewals. If your VCF renewal was on the roadmap, it isn't anymore. Budget for subscription or start your exit plan today."
+                },
+                {
+                  "id": "po_12",
+                  "by": "u/raj_virt",
+                  "plat": "rd",
+                  "sentiment": 0,
+                  "engagement": -1,
+                  "body": "Everyone is celebrating bring-your-own-subscription as portability. Read it again: portability applies to \"VMware validated hybrid cloud endpoints.\" That means Broadcom decides where your…"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "createdAt": "2026-11-22T04:20:54.788Z"
+  },
+  "next": "report({action:\"submit\", task_id, draft})"
+}

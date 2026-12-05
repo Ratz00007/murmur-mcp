@@ -1,0 +1,52 @@
+{
+  "generations": [
+    {
+      "persona": "p_1",
+      "actions": [
+        {
+          "type": "post",
+          "body": "New Unity Runtime Fee: $0.20 per install for Personal/Plus once you hit $200k revenue AND 200k lifetime installs. Pro runs $0.15 down to $0.02 at volume. Billed monthly, forever. That is not a subscription, it is a tax on distribution."
+        },
+        {
+          "type": "post",
+          "body": "The emerging-market rate of $0.02 looks generous until you notice it still scales with every single install. A discount on a meter that never stops is still a meter that never stops."
+        }
+      ]
+    },
+    {
+      "persona": "p_2",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "Running the numbers on Unity's Runtime Fee from an Indian mobile studio",
+          "body": "We're a small hyper-casual port shop in Bengaluru. On the Personal/Plus side we'd eventually cross $200k revenue and 200k lifetime installs, then owe $0.20 per new install. At 50k new installs a month that's $10k/month, every month, indefinitely. The emerging-market rate of $0.02 brings it to $1k, which is survivable but still a permanent line item. Has anyone modeled what this does to thin-margin catalog titles?"
+        }
+      ]
+    },
+    {
+      "persona": "p_3",
+      "actions": [
+        {
+          "type": "post",
+          "body": "A runtime fee is just a revenue share wearing a trenchcoat. Same money leaving the studio, except now it is counted per install by the platform that owns the runtime. Call it rent."
+        },
+        {
+          "type": "post",
+          "body": "The volume discounts are the tell. You only need a four-tier rate card when the opening ask was absurd. Nobody needs a whole table to say we'll take less money."
+        }
+      ]
+    },
+    {
+      "persona": "p_4",
+      "actions": [
+        {
+          "type": "post",
+          "platform": "reddit",
+          "title": "What does Unity's runtime fee actually cost a mid-size PC studio?",
+          "body": "Trying to build the worksheet before we react. Ambiguities I want pinned down: is the $1M revenue threshold trailing-12-months or calendar year? Lifetime installs counted from launch, and does a reinstall count? The emerging-market rate has no published country list. Is the fee truly only on new installs after Jan 1, or does back-catalog traffic get re-counted? Anyone got Unity's actual FAQ language on these?"
+        }
+      ]
+    }
+  ]
+}
