@@ -32,6 +32,16 @@ export { openDatabase, Storage } from "./store/storage.js";
 export { SCHEMA_VERSION, MIGRATIONS } from "./store/schema.js";
 export { Workspace, findWorkspaceRoot } from "./worlddir.js";
 export { extractPdfText } from "./ingest/pdf.js";
+export {
+  seedPersonasFromCorpus,
+  cosineSim,
+  dedupeByCosine,
+  stripTemplatePrefix,
+  TEMPLATE_PREFIXES,
+  type SeedFromCorpusOpts,
+  type SeedFromCorpusResult,
+  type SeededPersona,
+} from "./ingest/seed-from-corpus.js";
 export { makeDigest, coverageStats, MAX_SEED_BYTES } from "./ingest/digest.js";
 export * from "./ingest/discourse/index.js";
 export * from "./ingest/corpus/index.js";
